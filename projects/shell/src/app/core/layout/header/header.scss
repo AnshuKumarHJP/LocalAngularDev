@@ -1,0 +1,232 @@
+.header {
+  background:  var(--color-primary);;
+  border-bottom: none;
+  z-index: 1100;
+  color: var(--color-white);
+  position: fixed;
+  top: 0;
+  left: 64px;
+  width: calc(100% - 64px);
+  height: 56px;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header.scrolled {
+  background: rgba(15, 23, 42, 0.75); /* Dark slate semi-transparent */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header.with-sidebar {
+  left: 220px;
+  width: calc(100% - 220px);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 100%;
+  gap: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.menu-button {
+  display: none;
+}
+
+.back-button {
+  margin-right: -8px;
+}
+
+:host ::ng-deep .back-button .p-button {
+  width: 32px;
+  height: 32px;
+  color: var(--color-white);
+}
+
+:host ::ng-deep .back-button .p-button:hover {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 36px;
+  width: 250px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.header-search:focus-within {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.header-search i {
+  color: var(--color-white);
+  font-size: var(--font-size-base);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-menu-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-avatar {
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+
+:host ::ng-deep .header-search .p-inputtext,
+:host ::ng-deep .header-search input {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font-size: var(--font-size-sm) !important;
+  width: 100% !important;
+  color: var(--color-white) !important;
+  outline: none !important;
+}
+:host ::ng-deep .header-search .p-inputtext:enabled:focus,
+:host ::ng-deep .header-search .p-inputtext:focus,
+:host ::ng-deep .header-search input:focus,
+:host ::ng-deep .header-search input:enabled:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-color: transparent !important;
+}
+:host ::ng-deep .header-search .p-inputtext::placeholder,
+:host ::ng-deep .header-search input::placeholder {
+  color: rgba(255,255,255,0.7) !important;
+}
+
+:host ::ng-deep .role-select,
+:host ::ng-deep .role-select.p-select {
+  min-width: unset !important;
+  width: auto !important;
+  height: 36px !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: inline-flex !important;
+}
+
+:host ::ng-deep .role-select .p-select-label {
+  font-size: var(--font-size-sm) !important;
+  color: var(--color-white) !important;
+  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+}
+
+:host ::ng-deep .role-select .p-select-dropdown,
+:host ::ng-deep .role-select .p-select-trigger {
+  color: var(--color-white) !important;
+  background: transparent !important;
+  border: none !important;
+  width: auto !important;
+  padding-right: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+:host ::ng-deep .role-select .p-select-dropdown i,
+:host ::ng-deep .role-select .p-select-trigger i {
+  color: var(--color-white) !important;
+  font-size: var(--font-size-sm) !important;
+}
+
+:host ::ng-deep .menu-button .p-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--color-white);
+}
+
+:host ::ng-deep .icon-button .p-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--color-white);
+}
+
+:host ::ng-deep .icon-button .p-button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+:host ::ng-deep .profile-menu {
+  margin-top: 8px;
+  z-index: 1200;
+}
+
+:host ::ng-deep .profile-menu.p-menu-overlay {
+  top: calc(100% + 8px) !important;
+  right: 0 !important;
+  left: auto !important;
+}
+
+:host ::ng-deep .profile-menu .p-menuitem-link {
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 768px) {
+  .header,
+  .header.with-sidebar {
+    left: 0;
+    width: 100%;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .header-search {
+    width: 100%;
+  }
+}

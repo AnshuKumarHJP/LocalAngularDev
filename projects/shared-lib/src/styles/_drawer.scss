@@ -1,0 +1,35 @@
+.p-drawer-right.location-master-form-dialog {
+    width: min(800px, 100vw) !important;
+    max-width: min(800px, 100vw) !important;
+}
+
+.p-drawer-right.location-master-details-dialog {
+    width: min(500px, 100vw) !important;
+    max-width: min(500px, 100vw) !important;
+}
+
+.p-drawer-right.emp-shift-overview-drawer {
+    width: min(860px, 100vw) !important;
+    max-width: min(860px, 100vw) !important;
+}
+
+.p-drawer-right.emp-leave-overview-drawer {
+    width: min(500px, 100vw) !important;
+    max-width: min(500px, 100vw) !important;
+}
+
+.p-drawer-right.emp-punch-history-drawer {
+    width: min(560px, 100vw) !important;
+    max-width: min(560px, 100vw) !important;
+}
+
+@media (max-width: 768px) {
+    .p-drawer-right.location-master-form-dialog,
+    .p-drawer-right.location-master-details-dialog,
+    .p-drawer-right.emp-shift-overview-drawer,
+    .p-drawer-right.emp-leave-overview-drawer,
+    .p-drawer-right.emp-punch-history-drawer {
+        width: 100vw !important;
+        max-width: 100vw !important;
+    }
+}

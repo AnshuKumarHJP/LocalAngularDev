@@ -1,0 +1,9 @@
+{
+  "name": "@local-angular-dev/shared-lib",
+  "version": "1.0.0",
+  "main": "src/public-api.ts",
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./styles/*": "./src/styles/*"
+  }
+}

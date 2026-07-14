@@ -1,0 +1,56 @@
+.retention-container {
+  background-color: var(--surface-ground);
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: var(--p-text-color);
+}
+
+.retention-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 1.25rem 1.5rem;
+  background-color: white;
+  border-bottom: 1px solid var(--p-content-border-color);
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+    align-items: flex-start;
+  }
+
+  .header-left {
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--p-text-color);
+    }
+    .subtext {
+      font-size: 0.875rem;
+      color: var(--p-text-muted-color);
+      margin-top: 0.25rem;
+      display: block;
+    }
+  }
+
+  .header-right {
+    .record-info {
+      font-size: 0.875rem;
+      color: var(--p-text-muted-color);
+    }
+  }
+}
+
+.retention-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+    gap: 1rem;
+  }
+}

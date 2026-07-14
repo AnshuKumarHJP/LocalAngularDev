@@ -1,0 +1,161 @@
+@layer primeng-defaults {
+  :root {
+    /* Core */
+    --p-font-family: var(--font-family-base);
+    --p-font-size: var(--font-size-base);
+    --p-border-radius: var(--border-radius-normal);
+    --p-transition-duration: var(--transition-speed);
+
+    /* Primary + text */
+    --p-primary-color: var(--primary-color);
+    --p-primary-contrast-color: var(--color-white);
+    --p-primary-hover-color: color-mix(in srgb, var(--primary-color) 85%, var(--color-white));
+    --p-primary-active-color: color-mix(in srgb, var(--primary-color) 70%, var(--color-white));
+
+    --p-text-color: var(--color-text-primary);
+    --p-text-muted-color: var(--color-text-secondary);
+    --p-text-hover-color: var(--color-text-primary);
+    --p-text-hover-muted-color: var(--color-text-secondary);
+
+    /* Surfaces */
+    --p-surface-0: var(--color-bg-card);
+    --p-surface-50: var(--color-bg-light);
+    --p-surface-100: var(--color-bg-light-gray);
+    --p-surface-200: var(--color-border);
+    --p-surface-300: color-mix(in srgb, var(--color-border) 70%, var(--color-text-secondary));
+    --p-surface-400: var(--color-text-secondary);
+    --p-surface-500: var(--color-text-secondary);
+    --p-surface-600: color-mix(in srgb, var(--color-text-secondary) 60%, var(--color-text-primary));
+    --p-surface-700: var(--color-text-primary);
+    --p-surface-800: var(--color-text-primary);
+    --p-surface-900: var(--color-text-primary);
+
+    /* Content */
+    --p-content-background: var(--color-bg-card);
+    --p-content-hover-background: var(--color-bg-light);
+    --p-content-border-color: var(--color-border);
+    --p-content-color: var(--color-text-primary);
+    --p-content-hover-color: var(--color-text-primary);
+    --p-content-border-radius: var(--border-radius-md);
+
+    /* Highlight + focus */
+    --p-highlight-background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    --p-highlight-focus-background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+    --p-highlight-color: var(--primary-color);
+    --p-highlight-focus-color: var(--primary-color);
+
+    --p-focus-ring-color: color-mix(in srgb, var(--primary-color) 35%, transparent);
+    --p-focus-ring-width: 2px;
+    --p-focus-ring-style: solid;
+    --p-focus-ring-offset: 0px;
+    --p-focus-ring-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--primary-color) 25%, transparent);
+
+    --p-disabled-opacity: 0.6;
+    --p-icon-size: 1rem;
+
+    /* Form fields */
+    --p-form-field-background: var(--color-bg-card);
+    --p-form-field-disabled-background: var(--color-bg-light);
+    --p-form-field-filled-background: var(--color-bg-light);
+    --p-form-field-border-color: var(--color-border);
+    --p-form-field-hover-border-color: color-mix(in srgb, var(--primary-color) 30%, var(--color-border));
+    --p-form-field-focus-border-color: var(--primary-color);
+    --p-form-field-invalid-border-color: var(--p-danger-color);
+    --p-form-field-color: var(--color-text-primary);
+    --p-form-field-disabled-color: var(--color-text-secondary);
+    --p-form-field-placeholder-color: var(--color-text-secondary);
+    --p-form-field-shadow: none;
+    --p-form-field-border-radius: var(--border-radius-normal);
+    --p-form-field-padding-x: 0.75rem;
+    --p-form-field-padding-y: 0.5rem;
+    --p-form-field-focus-ring-width: 0px;
+    --p-form-field-focus-ring-style: none;
+    --p-form-field-focus-ring-color: transparent;
+    --p-form-field-focus-ring-offset: 0px;
+    --p-form-field-focus-ring-shadow: none;
+
+    /* Overlays */
+    --p-overlay-select-background: var(--color-bg-card);
+    --p-overlay-select-border-color: var(--color-border);
+    --p-overlay-select-color: var(--color-text-primary);
+    --p-overlay-select-shadow: var(--shadow-md);
+    --p-overlay-select-border-radius: var(--border-radius-md);
+
+    --p-overlay-popover-background: var(--color-bg-card);
+    --p-overlay-popover-border-color: var(--color-border);
+    --p-overlay-popover-color: var(--color-text-primary);
+    --p-overlay-popover-shadow: var(--shadow-md);
+    --p-overlay-popover-border-radius: var(--border-radius-md);
+
+    --p-overlay-modal-background: var(--color-bg-card);
+    --p-overlay-modal-border-color: var(--color-border);
+    --p-overlay-modal-color: var(--color-text-primary);
+    --p-overlay-modal-shadow: var(--shadow-lg);
+    --p-overlay-modal-border-radius: var(--border-radius-lg);
+
+    --p-mask-background: rgba(0, 0, 0, 0.4);
+
+    /* Table + paginator */
+    --p-datatable-header-background: var(--table-header-bg);
+    --p-datatable-header-color: var(--table-header-text);
+    --p-datatable-row-hover-background: var(--table-row-hover);
+    --p-datatable-border-color: var(--table-border);
+
+    --p-paginator-background: var(--paginator-bg);
+    --p-paginator-color: var(--paginator-text);
+    --p-paginator-border-color: var(--table-border);
+    --p-paginator-active-background: var(--paginator-active-bg);
+    --p-paginator-active-color: var(--paginator-active-text);
+    --p-paginator-hover-background: var(--paginator-btn-hover);
+    --p-paginator-primary-background: var(--paginator-primary-btn-bg);
+    --p-paginator-primary-hover-background: var(--paginator-primary-btn-hover);
+
+    /* Component-specific */
+    --p-dialog-content-padding: 0;
+    --p-overlay-modal-padding: 0;
+    --p-inputtext-focus-border-color: var(--p-primary-color);
+    --p-inputtext-hover-border-color: var(--p-primary-color);
+    --p-checkbox-checked-background: var(--p-primary-color);
+    --p-checkbox-checked-border-color: var(--p-primary-color);
+    --p-checkbox-checked-hover-background: var(--p-primary-color);
+    --p-checkbox-checked-hover-border-color: var(--p-primary-color);
+    --p-checkbox-checked-hover-focus-ring-color: var(--p-primary-color);
+    --p-checkbox-focus-ring-color: var(--p-primary-color);
+    --p-select-option-selected-color: var(--p-primary-color);
+    --p-select-option-selected-focus-color: var(--p-primary-color);
+
+    /* Status/Accent helpers */
+    --p-info-color: var(--info-color);
+    --p-info-contrast-color: var(--color-white);
+    --p-info-hover-color: color-mix(in srgb, var(--info-color) 85%, var(--color-white));
+    --p-info-soft-background: color-mix(in srgb, var(--info-color) 12%, transparent);
+    --p-success-color: var(--success-color);
+    --p-success-contrast-color: var(--color-white);
+    --p-warning-color: var(--warning-color);
+    --p-warning-contrast-color: var(--color-text-primary);
+    --p-danger-color: var(--danger-color);
+    --p-danger-contrast-color: var(--color-white);
+
+    /* Drawer */
+    --p-drawer-header-background: var(--drawer-header-bg);
+    --p-drawer-approve-button-color: var(--approve-btn-color);
+    --p-drawer-header-padding: var(--spacing-md);
+  }
+
+  [data-theme="dark"] {
+    --p-primary-contrast-color: var(--color-white);
+    --p-primary-hover-color: color-mix(in srgb, var(--primary-color) 85%, var(--color-white));
+    --p-primary-active-color: color-mix(in srgb, var(--primary-color) 70%, var(--color-white));
+
+    --p-highlight-background: color-mix(in srgb, var(--primary-color) 24%, transparent);
+    --p-highlight-focus-background: color-mix(in srgb, var(--primary-color) 32%, transparent);
+
+    --p-focus-ring-color: color-mix(in srgb, var(--primary-color) 45%, transparent);
+    --p-mask-background: rgba(0, 0, 0, 0.6);
+    --p-overlay-select-shadow: var(--shadow-lg);
+    --p-overlay-popover-shadow: var(--shadow-lg);
+    --p-overlay-modal-shadow: var(--shadow-lg);
+    --p-info-hover-color: color-mix(in srgb, var(--info-color) 80%, var(--color-white));
+    --p-info-soft-background: color-mix(in srgb, var(--info-color) 18%, transparent);
+  }
+}

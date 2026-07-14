@@ -1,0 +1,18 @@
+<div class="emp-master-container">
+  <div class="emp-master-header">
+    <div class="header-left">
+      <h1>Employee Master</h1>
+      <span class="subtext">Active employees</span>
+    </div>
+    <div class="header-right">
+      <span class="record-info">{{ recordCount }} records &middot; {{ currentDate | date:'dd MMM, hh:mm a' }}</span>
+    </div>
+  </div>
+
+  <div class="emp-master-content">
+    <app-emp-filters></app-emp-filters>
+    <app-emp-kpis></app-emp-kpis>
+    <app-emp-charts></app-emp-charts>
+    <app-emp-table></app-emp-table>
+  </div>
+</div>

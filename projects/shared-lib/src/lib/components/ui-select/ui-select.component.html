@@ -1,0 +1,23 @@
+<div class="filter-group">
+  <label *ngIf="label">{{ label }}</label>
+  <div class="custom-select" [class.open]="isOpen">
+    <div class="selected-value" (click)="toggleOpen()">
+      <span>{{ getSelectedLabel() }}</span>
+      <i class="pi pi-chevron-down chevron"></i>
+    </div>
+    
+    <div class="dropdown-menu" *ngIf="isOpen">
+      <div class="dropdown-item" 
+           [class.selected]="!value"
+           (click)="selectOption('')">
+        {{ placeholder }}
+      </div>
+      <div class="dropdown-item" 
+           *ngFor="let opt of options"
+           [class.selected]="opt.value === value"
+           (click)="selectOption(opt.value)">
+        {{ opt.label }}
+      </div>
+    </div>
+  </div>
+</div>

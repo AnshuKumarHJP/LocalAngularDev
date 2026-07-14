@@ -1,0 +1,235 @@
+// ============================================================
+// Style-Guide Color Palette — Light Theme
+// ============================================================
+:root {
+  // ── Core Brand Colors ──────────────────────────────────────
+  --color-primary: #130F40;
+  --color-secondary: #3F459F;
+  --color-pastel-sky-bg: #F5F7FF;
+  --color-dark-gray: #3B3B4D;
+  --color-gray: #9B9B9C;
+  --color-gray-100: #ECECEC;
+  --color-gray-150: #F5F5F5;
+  --color-gray-200: #333333;
+  --color-light-gray: #A8A8AD;
+  --color-stroke-gray: #DADADA;
+  --color-warning: #FFB54D;
+  --color-success: #25B4B0;
+  --color-success-50: #DFF4EC;
+  --color-success-100: #92D5BD;
+  --color-success-200: #25B480;
+  --color-danger: #FE6C6C;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+
+
+  // ── Primary Color Shades (Default = 500) ───────────────────
+  --color-primary-50: #E7E7EC;
+  --color-primary-100: #D0CFD9;
+  --color-primary-200: #A19FB3;
+  --color-primary-250: #59596C;
+  --color-primary-300: #716F8C;
+  --color-primary-350: #31314D;
+  --color-primary-400: #423F66;
+  --color-primary-500: #130F40; // = Primary
+  --color-primary-600: #0F0C33;
+  --color-primary-700: #0B0926;
+  --color-primary-800: #08061A;
+  --color-primary-900: #04030D;
+
+  // ── Pastel Colors ──────────────────────────────────────────
+  --color-pastel-mint: #CBF4C9;
+  --color-pastel-blush: #F9DAF5;
+  --color-pastel-periwinkle: #CBD8FF;
+  --color-pastel-sky: #96CCFF;
+  --color-pastel-lavender: #BCB1FF;
+  --color-pastel-purple: #5C67FD;
+  --color-pastel-candy: #FFB9DF;
+  --color-pastel-seafoam: #A8EACF;
+  --color-pastel-lagoon: #AAD5E3;
+  --color-pastel-peach: #FFD2AD;
+  --color-pastel-frost: #F0F7FC;
+
+  // ── Backward-Compatible Semantic Aliases ───────────────────
+  --primary-color: var(--color-primary);
+  --secondary-color: var(--color-secondary);
+  --success-color: var(--color-success);
+  --warning-color: var(--color-warning);
+  --danger-color: var(--color-danger);
+  --info-color: var(--color-secondary);
+
+  // ── Neutral / Background Colors ────────────────────────────
+  --color-bg-light: var(--color-pastel-sky-bg);
+  --color-bg-card: var(--color-white);
+  --color-text-primary: var(--color-dark-gray);
+  --color-text-secondary: var(--color-gray);
+  --color-border: var(--color-stroke-gray);
+  --color-bg-light-gray: var(--color-pastel-sky-bg);
+
+  // ── Table & Paginator ──────────────────────────────────────
+  --table-header-bg: var(--color-pastel-sky-bg);
+  --table-header-text: var(--color-black);
+  --table-row-hover: var(--color-pastel-sky-bg);
+  --table-border: var(--color-stroke-gray);
+  --paginator-bg: transparent;
+  --paginator-text: var(--color-gray);
+  --paginator-active-bg: var(--color-primary);
+  --paginator-active-text: var(--color-white);
+  --paginator-btn-hover: var(--color-primary-50);
+  --paginator-primary-btn-bg: var(--color-primary);
+  --paginator-primary-btn-hover: var(--color-primary-600);
+
+  // ── Component Colors ───────────────────────────────────────
+  --drawer-header-bg: var(--color-primary-300);
+  --approve-btn-color: var(--color-success);
+  --approve-btn-hover-bg: var(--color-pastel-mint);
+
+  // ── Proxy Request Colors ───────────────────────────────────
+  --proxy-header-bg: var(--color-secondary);
+  --proxy-approve-bg: var(--color-success);
+  --proxy-approve-hover: var(--color-success);
+  --proxy-status-approved-bg: var(--color-pastel-mint);
+  --proxy-status-approved-text: var(--color-success);
+  --proxy-status-approved-border: var(--color-pastel-seafoam);
+  --proxy-status-rejected-bg: #FFF5F5;
+  --proxy-existing-card-bg: var(--color-pastel-sky-bg);
+  --proxy-regularized-card-bg: var(--color-pastel-sky-bg);
+  --proxy-heading-dark: var(--color-primary);
+
+  // ── Status Badge Colors ────────────────────────────────────
+  --status-present-bg: var(--color-pastel-mint);
+  --status-present-text: var(--color-success);
+  --status-absent-bg: #FEE2E2;
+  --status-absent-text: var(--color-danger);
+
+  // ── Attendance Badge Colors ────────────────────────────────
+  --badge-present-bg: var(--color-pastel-mint);
+  --badge-present-text: var(--color-success);
+  --badge-absent-bg: #FEE2E2;
+  --badge-absent-text: var(--color-danger);
+  --badge-holiday-bg: var(--color-pastel-lavender);
+  --badge-holiday-text: var(--color-secondary);
+  --badge-weekoff-bg: var(--color-primary-50);
+  --badge-weekoff-text: var(--color-dark-gray);
+  --badge-leave-bg: var(--color-pastel-peach);
+  --badge-leave-text: var(--color-warning);
+
+  // ── Carousel Indicator Colors ──────────────────────────────
+  --carousel-indicator-bg: var(--color-light-gray);
+  --carousel-indicator-active-bg: var(--color-secondary);
+
+  // ── Spacing ────────────────────────────────────────────────
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  // ── Typography ─────────────────────────────────────────────
+  --font-family-base: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  // Full type-scale (matches _typography.scss classes)
+  --font-size-h1: 28px;
+  --font-size-h2: 24px;
+  --font-size-h3: 22px;
+  --font-size-h4: 20px;
+  --font-size-h5: 18px;
+  --font-size-h6: 16px;
+  --font-size-lead: 16px;
+  --font-size-base: 14px; // default body / .p
+  --font-size-sm: 13px; // .p-small
+  --font-size-xs: 12px; // .tiny
+  --font-size-2xs: 11px; // .p11
+  --font-size-3xs: 10px; // .p10
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  // ── Border Radius ──────────────────────────────────────────
+  --border-radius-sm: 4px;
+  --border-radius-normal: 6px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+
+  // ── Shadows ────────────────────────────────────────────────
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.1);
+
+  // ── Transitions ────────────────────────────────────────────
+  --transition-speed: 0.3s;
+  --transition-ease: ease-in-out;
+
+
+}
+
+// Theme Overrides
+[data-theme="red"] {
+  --color-primary: #b91c1c;
+  --primary-color: #b91c1c;
+  --color-primary-500: #b91c1c;
+  --color-primary-700: #991b1b;
+  --color-secondary: #7f1d1d;
+  --secondary-color: #7f1d1d;
+  --paginator-active-bg: #b91c1c;
+  --paginator-primary-btn-bg: #b91c1c;
+  --paginator-primary-btn-hover: #991b1b;
+  --drawer-header-bg: #7f1d1d;
+}
+
+[data-theme="green"] {
+  --color-primary: #15803d;
+  --primary-color: #15803d;
+  --color-primary-500: #15803d;
+  --color-primary-700: #166534;
+  --color-secondary: #065f46;
+  --secondary-color: #065f46;
+  --paginator-active-bg: #15803d;
+  --paginator-primary-btn-bg: #15803d;
+  --paginator-primary-btn-hover: #166534;
+  --drawer-header-bg: #065f46;
+}
+
+[data-theme="orange"] {
+  --color-primary: #c2410c;
+  --primary-color: #c2410c;
+  --color-primary-500: #c2410c;
+  --color-primary-700: #9a3412;
+  --color-secondary: #9a3412;
+  --secondary-color: #9a3412;
+  --paginator-active-bg: #c2410c;
+  --paginator-primary-btn-bg: #c2410c;
+  --paginator-primary-btn-hover: #9a3412;
+  --drawer-header-bg: #9a3412;
+}
+
+[data-theme="purple"] {
+  --color-primary: #6d28d9;
+  --primary-color: #6d28d9;
+  --color-primary-500: #6d28d9;
+  --color-primary-700: #5b21b6;
+  --color-secondary: #4c1d95;
+  --secondary-color: #4c1d95;
+  --paginator-active-bg: #6d28d9;
+  --paginator-primary-btn-bg: #6d28d9;
+  --paginator-primary-btn-hover: #5b21b6;
+  --drawer-header-bg: #4c1d95;
+}
+
+// Dark Mode Overrides
+[data-color-scheme="dark"] {
+  --p-content-background: #1e293b;
+  --p-surface-0: #1e293b;
+  --p-surface-50: #0f172a;
+  --p-text-color: #f8fafc;
+  --p-text-muted-color: #94a3b8;
+  --p-content-hover-background: #334155;
+  --p-content-border-color: #334155;
+  --color-white: #0f172a; // Dark panels
+  --surface-ground: #0f172a;
+  
+  // Base text color for whole document
+  color: var(--p-text-color);
+  background-color: var(--p-surface-50);
+}

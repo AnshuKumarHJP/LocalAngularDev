@@ -1,0 +1,7 @@
+<div class="tabs-container">
+  <div class="tab-item" *ngFor="let tab of tabs" 
+       [class.active]="tab === activeTab"
+       (click)="selectTab(tab)">
+    {{ tab }}
+  </div>
+</div>

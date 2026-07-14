@@ -1,0 +1,68 @@
+    <!-- Backdrop overlay for modal view with modern glass blur -->
+    <div *ngIf="isExpanded" class="fixed inset-0 bg-black/40 backdrop-blur-[6px] z-[999] transition-all duration-300" (click)="toggleExpand()"></div>
+
+    <div class="bg-surface-0 rounded-lg shadow-sm border border-surface p-5 h-full flex flex-col transition-all duration-300"
+         [ngClass]="{ 'expanded-widget': isExpanded }">
+      <div class="flex justify-between items-center mb-4 w-full">
+        <h4 class="font-semibold text-color text-lg">Heat Map</h4>
+        <div class="flex items-center justify-end gap-4 text-xs font-medium text-color-secondary ml-auto">
+          <!-- Custom Metric Select -->
+          <div class="relative flex items-center cursor-pointer hover:opacity-80 transition-opacity whitespace-nowrap">
+            <div class="absolute inset-0 opacity-0 z-10 w-full h-full cursor-pointer">
+              <p-select [options]="metrics" [(ngModel)]="selectedMetric" (onChange)="onFilterChange()" appendTo="body"
+                        styleClass="w-full h-full"></p-select>
+            </div>
+            <span class="text-[15px] whitespace-nowrap">{{ getSelectedMetricLabel() }}</span>
+            <i class="pi pi-chevron-down text-[10px] ml-1.5 opacity-80"></i>
+          </div>
+
+          <!-- Custom Month Picker -->
+          <div class="relative flex items-center cursor-pointer hover:opacity-80 transition-opacity whitespace-nowrap">
+            <div class="absolute inset-0 opacity-0 z-10 w-full h-full cursor-pointer">
+              <p-datepicker [(ngModel)]="selectedMonth" (ngModelChange)="onFilterChange()" view="month" dateFormat="M yy" 
+                            appendTo="body" panelStyleClass="min-w-[280px]"
+                            styleClass="w-full h-full"></p-datepicker>
+            </div>
+            <span class="text-[15px] whitespace-nowrap">{{ selectedMonth | date:'MMM yyyy' }}</span>
+            <i class="pi pi-chevron-down text-[10px] ml-1.5 opacity-80"></i>
+          </div>
+          <button (click)="toggleExpand()" class="h-8 w-8 hover:bg-gray-100 active:bg-gray-200 rounded-lg transition-all duration-200 outline-none flex items-center justify-center border-none bg-transparent cursor-pointer ml-1">
+            <i class="pi text-color-secondary" [ngClass]="isExpanded ? 'pi-directions-alt text-lg' : 'pi-external-link text-base font-semibold'"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Map Container -->
+      <div class="flex-grow flex items-center justify-center relative min-h-[300px] w-full pt-4 pb-2 overflow-hidden">
+        <svg [attr.viewBox]="indiaMap.viewBox" class="w-full h-full max-h-[360px] drop-shadow-sm transition-all duration-500 scale-[1.1] origin-center">
+          <g>
+            @for (location of indiaMap.locations; track location.id) {
+              <path [attr.d]="location.path" [attr.id]="location.id"
+                    [attr.fill]="getStateColor(location.id)"
+                    stroke="#ffffff" stroke-width="0.8"
+                    class="transition-colors duration-500 cursor-pointer hover:opacity-80">
+                <title>{{ location.name }}</title>
+              </path>
+            }
+          </g>
+          <g>
+            @for (marker of markers; track marker.x) {
+              <circle [attr.cx]="marker.x" [attr.cy]="marker.y" r="3.5" fill="#ef7e74" stroke="#ffffff" stroke-width="1.5" class="drop-shadow-md" />
+            }
+          </g>
+        </svg>
+      </div>
+      
+      <!-- Legend -->
+      <div class="flex items-center justify-center gap-3 mt-4">
+        <span class="text-xs text-color-secondary font-medium">Low</span>
+        <div class="flex h-2.5 w-40 rounded-full overflow-hidden">
+          <div class="flex-1 bg-[#e6f4ea]"></div>
+          <div class="flex-1 bg-[#ceeedb]"></div>
+          <div class="flex-1 bg-[#a4e2c1]"></div>
+          <div class="flex-1 bg-[#7ccea0]"></div>
+          <div class="flex-1 bg-[#276d57]"></div>
+        </div>
+        <span class="text-xs text-color-secondary font-medium">High</span>
+      </div>
+    </div>

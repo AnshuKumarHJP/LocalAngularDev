@@ -1,0 +1,41 @@
+<div class="diversity-card">
+  <h3 class="card-title">Gender Diversity</h3>
+  
+  <div class="chart-wrapper">
+    <p-chart type="doughnut" [data]="chartData" [options]="chartOptions" height="156px" width="156px"></p-chart>
+    <div class="chart-center">
+      <span class="total-number">3108</span>
+      <span class="total-label">Total Employees</span>
+    </div>
+  </div>
+  
+  <div class="status-cards">
+    <!-- Male Card -->
+    <div class="status-card male">
+      <p class="label">
+        <i class="pi pi-mars text-[11px]"></i> Male
+      </p>
+      <p class="value">
+        1958 <span class="percentage">(63%)</span>
+      </p>
+    </div>
+    <!-- Female Card -->
+    <div class="status-card female">
+      <p class="label">
+        <i class="pi pi-venus text-[11px]"></i> Female
+      </p>
+      <p class="value">
+        870 <span class="percentage">(28%)</span>
+      </p>
+    </div>
+    <!-- Others Card -->
+    <div class="status-card others">
+      <p class="label">
+        <i class="pi pi-user text-[11px]"></i> Others
+      </p>
+      <p class="value">
+        280 <span class="percentage">(9%)</span>
+      </p>
+    </div>
+  </div>
+</div>

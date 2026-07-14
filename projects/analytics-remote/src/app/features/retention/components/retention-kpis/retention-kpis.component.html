@@ -1,0 +1,44 @@
+<div class="kpis-container" *ngIf="kpiData">
+  
+  <div class="kpi-card">
+    <div class="kpi-icon"><i class="pi pi-check-square text-green"></i></div>
+    <div class="kpi-value">{{ kpiData.activeHeadcount }}</div>
+    <div class="kpi-label">Active Headcount</div>
+    <div class="kpi-sub">Overall HC</div>
+  </div>
+
+  <div class="kpi-card border-top-blue">
+    <div class="kpi-icon"><i class="pi pi-chart-line text-blue"></i></div>
+    <div class="kpi-value">{{ kpiData.attritionRate }}</div>
+    <div class="kpi-label">Attrition Rate</div>
+    <div class="kpi-sub">213 exits - 1509 active HC</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-icon"><i class="pi pi-file text-blue"></i></div>
+    <div class="kpi-value">{{ kpiData.newJoinersYtd }}</div>
+    <div class="kpi-label">New Joiners YTD</div>
+    <div class="kpi-sub">Last 12 months</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-icon"><i class="pi pi-clock text-gray"></i></div>
+    <div class="kpi-value">{{ kpiData.avgTenure }}</div>
+    <div class="kpi-label">Avg Tenure</div>
+    <div class="kpi-sub">Active employees</div>
+  </div>
+
+  <div class="kpi-card border-top-purple">
+    <div class="kpi-icon"><i class="pi pi-user text-purple"></i></div>
+    <div class="kpi-value">{{ kpiData.femalePercentage }}</div>
+    <div class="kpi-label">Female %</div>
+    <div class="kpi-sub">780 / 1509</div>
+  </div>
+
+  <div class="kpi-card border-top-red">
+    <div class="kpi-icon"><i class="pi pi-map-marker text-red"></i></div>
+    <div class="kpi-value">{{ kpiData.locations }}</div>
+    <div class="kpi-label">Locations</div>
+  </div>
+
+</div>

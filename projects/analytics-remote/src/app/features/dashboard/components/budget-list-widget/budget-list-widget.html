@@ -1,0 +1,55 @@
+    <div class="bg-surface-0 rounded-xl shadow-sm border border-surface p-5 h-full">
+      <div class="flex justify-between items-center mb-5">
+        <h4 class="font-semibold text-color">Under & Over Budgeted Stores</h4>
+        <span class="text-sm text-color-secondary cursor-pointer flex items-center gap-1 hover:text-color transition-colors">Lowest First <i class="pi pi-filter"></i></span>
+      </div>
+      
+      <!-- Tabs -->
+      <div class="flex border-b border-surface mb-5">
+        @for (tab of tabs; track tab.id) {
+          <button class="flex-1 py-2 text-[13px] font-medium flex justify-center items-center gap-2 transition-colors"
+            [ngClass]="activeTab === tab.id ? 'text-color border-b-2 border-color' : 'text-color-secondary hover:text-color-secondary border-b-2 border-transparent'"
+            (click)="setTab(tab.id)">
+            <i class="pi" [ngClass]="[tab.icon, activeTab === tab.id ? 'text-color' : 'text-color-secondary']"></i> {{ tab.label }} ({{ tab.count }})
+          </button>
+        }
+      </div>
+      
+      <!-- List -->
+      <div class="flex flex-col gap-3">
+        @for (store of currentStores; track store.id) {
+          <div class="flex flex-col gap-2 p-2 px-3 border border-surface rounded-lg bg-surface-0">
+            <div class="flex justify-between items-center">
+              <span class="text-[15px] text-color-secondary">{{ store.id }} {{ store.name }}</span>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-2.5 bg-[#e5e7eb] rounded-full overflow-hidden flex">
+                  <div class="h-full rounded-full" 
+                       [ngClass]="activeTab === 'under' ? 'bg-[#ff8a8a]' : 'bg-[#21c586]'" 
+                       [style.width]="(store.score / store.total * 100) + '%'"></div>
+                </div>
+                <span class="text-sm font-medium text-color">{{ store.score }}/{{ store.total }} <span class="font-normal" [ngClass]="activeTab === 'under' ? 'text-[#ff6b6b]' : 'text-[#21c586]'">({{ store.diff }})</span></span>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-[13px] text-color-secondary">
+              <div class="flex gap-4">
+                <span>RM: {{ store.rm }} <i class="pi pi-phone ml-0.5 text-color-secondary cursor-pointer hover:text-[color:var(--color-primary)]"></i></span>
+                <span>ARM: {{ store.arm }} <i class="pi pi-phone ml-0.5 text-color-secondary cursor-pointer hover:text-[color:var(--color-primary)]"></i></span>
+              </div>
+              <div class="bg-surface-50 rounded-md px-2.5 py-1 flex items-center gap-2 text-xs font-medium text-color-secondary">
+                <span class="relative flex items-center justify-center w-[18px] h-[18px] cursor-pointer hover:text-color">
+                  <i class="pi pi-replay text-[12px]"></i>
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <i class="pi pi-reply text-[#ffa25b] text-[12px] transform -scale-x-100 font-semibold"></i>
+                  <span class="text-[13px]">0</span>
+                  <span class="text-color-secondary text-[10px]">●</span>
+                  <span class="text-[13px]">1</span>
+                  <i class="pi pi-reply text-[#21c586] text-[12px] font-semibold"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>

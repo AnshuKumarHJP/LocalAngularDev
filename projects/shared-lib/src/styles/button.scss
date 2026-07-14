@@ -1,0 +1,268 @@
+// ============================================================
+// Buttons — Style Guide
+// ============================================================
+// 5 variants × 3 sizes + icon support
+// All colors reference _variables.scss CSS custom properties.
+// ============================================================
+
+// ── Base Button Reset ────────────────────────────────────────
+// Applied to any .btn-* class or PrimeNG p-button within a wrapper.
+%btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  font-family: var(--font-family-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  line-height: 1;
+
+  &:disabled,
+  &[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+// ── Size Modifiers ───────────────────────────────────────────
+// Default = medium. Add .btn-lg or .btn-sm to override.
+%btn-md {
+  height: 36px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+%btn-lg {
+  height: 44px;
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+%btn-sm {
+  height: 30px;
+  padding: 6px 16px;
+  font-size: 13px;
+}
+
+// ============================================================
+// VARIANT 1 — PRIMARY (filled dark)
+// ============================================================
+.btn-primary,
+.btn-primary .p-button,
+.btn-primary.p-button {
+  @extend %btn-base;
+  @extend %btn-md;
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--color-white) !important;
+
+  &:hover {
+    background-color: var(--color-primary-700) !important;
+    border-color: var(--color-primary-700) !important;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+}
+
+// ============================================================
+// VARIANT 2 — OUTLINED (primary border, transparent bg)
+// ============================================================
+.btn-outlined,
+.btn-outlined .p-button,
+.btn-outlined.p-button,
+.btn-outline-primary,
+.btn-outline-primary .p-button {
+  @extend %btn-base;
+  @extend %btn-md;
+  background-color: var(--color-white) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+
+  // &:hover {
+  //   // background-color: var(--color-primary) !important;
+  //   // border-color: var(--color-primary) !important;
+  //   // color: var(--color-white) !important;
+  // }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+}
+
+// ============================================================
+// VARIANT 3 — DANGER (filled)
+// ============================================================
+.btn-danger,
+.btn-danger .p-button,
+.btn-danger.p-button {
+  @extend %btn-base;
+  @extend %btn-md;
+  background-color: var(--color-danger) !important;
+  border-color: var(--color-danger) !important;
+  color: var(--color-white) !important;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-danger) 85%, black) !important;
+    border-color: color-mix(in srgb, var(--color-danger) 85%, black) !important;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 25%, transparent);
+  }
+}
+
+// ============================================================
+// VARIANT 4 — SUCCESS (filled)
+// ============================================================
+.btn-success,
+.btn-success .p-button,
+.btn-success.p-button {
+  @extend %btn-base;
+  @extend %btn-md;
+  background-color: var(--color-success) !important;
+  border-color: var(--color-success) !important;
+  color: var(--color-white) !important;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-success) 85%, black) !important;
+    border-color: color-mix(in srgb, var(--color-success) 85%, black) !important;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 25%, transparent);
+  }
+}
+
+// ============================================================
+// VARIANT 5 — DANGER OUTLINE
+// ============================================================
+.btn-danger-outline,
+.btn-danger-outline .p-button,
+.btn-danger-outline.p-button,
+.btn-outline-danger,
+.btn-outline-danger .p-button,
+.btn-outline-danger.p-button {
+  @extend %btn-base;
+  @extend %btn-md;
+  background-color: var(--color-white) !important;
+  border-color: var(--color-danger) !important;
+  color: var(--color-danger) !important;
+
+  &:hover {
+    background-color: var(--color-danger) !important;
+    border-color: var(--color-danger) !important;
+    color: var(--color-white) !important;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 25%, transparent);
+  }
+}
+
+.btn-grey .p-button {
+  @extend %btn-base;
+  @extend %btn-md;
+  background-color: var(--color-gray-100) !important;
+  border-color: var(--color-gray-100) !important;
+  color: var(--color-primary-250) !important;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-stroke-gray) 85%, black) !important;
+    border-color: color-mix(in srgb, var(--color-stroke-gray) 85%, black) !important;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-stroke-gray) 25%, transparent);
+  }
+}
+
+// ============================================================
+// BACKWARD COMPAT — SUCCESS OUTLINE (keep for existing usage)
+// ============================================================
+.btn-outline-success,
+.btn-outline-success .p-button,
+.btn-outline-success.p-button {
+  @extend %btn-base;
+  @extend %btn-md;
+  background-color: var(--color-white) !important;
+  border-color: var(--color-success) !important;
+  color: var(--color-success) !important;
+
+  &:hover {
+    background-color: var(--color-success) !important;
+    border-color: var(--color-success) !important;
+    color: var(--color-white) !important;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 25%, transparent);
+  }
+}
+
+// ============================================================
+// SIZE MODIFIER CLASSES
+// ============================================================
+// Apply alongside any variant: e.g. class="btn-primary btn-lg"
+.btn-lg,
+.btn-lg .p-button,
+.btn-lg.p-button {
+  height: 44px !important;
+  padding: 12px 24px !important;
+  font-size: 15px !important;
+}
+
+.btn-sm,
+.btn-sm .p-button,
+.btn-sm.p-button {
+  height: 30px !important;
+  padding: 6px 16px !important;
+  font-size: 13px !important;
+}
+
+// ============================================================
+// ICON SUPPORT
+// ============================================================
+// Icon-only button (square)
+.btn-icon,
+.btn-icon .p-button,
+.btn-icon.p-button {
+  padding: 0 !important;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+
+  &.btn-lg {
+    width: 44px;
+    height: 44px;
+  }
+
+  &.btn-sm {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+// Icon + text (already handled by gap in %btn-base)
+.btn-icon-text i,
+.btn-icon-text .p-button-icon {
+  font-size: 1em;
+}
+
+// ============================================================
+// FULL-WIDTH UTILITY
+// ============================================================
+.w-full,
+.w-full .p-button {
+  width: 100% !important;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
+}

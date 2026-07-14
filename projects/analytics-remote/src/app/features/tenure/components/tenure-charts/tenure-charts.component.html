@@ -1,0 +1,47 @@
+<div class="charts-container" *ngIf="chartsData">
+  
+  <div class="charts-row">
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Tenure Brackets'" 
+        [data]="chartsData.brackets" 
+        colorClass="bg-blue-dark">
+      </app-ui-bar-chart>
+    </div>
+    
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Avg Tenure by Entity'" 
+        [data]="chartsData.entity" 
+        colorClass="bg-blue-light"
+        [showPercentage]="false"
+        [widthMultiplier]="10">
+      </app-ui-bar-chart>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Avg Tenure by Gender'" 
+        [data]="chartsData.gender" 
+        colorClass="bg-purple"
+        [compact]="true"
+        [showPercentage]="false"
+        [widthMultiplier]="30">
+      </app-ui-bar-chart>
+    </div>
+
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Avg Tenure by Type'" 
+        [data]="chartsData.type" 
+        colorClass="bg-orange"
+        [compact]="true"
+        [showPercentage]="false"
+        [widthMultiplier]="30">
+      </app-ui-bar-chart>
+    </div>
+  </div>
+
+</div>

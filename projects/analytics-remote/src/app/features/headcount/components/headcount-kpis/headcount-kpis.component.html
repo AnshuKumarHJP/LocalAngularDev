@@ -1,0 +1,28 @@
+<div class="kpis-container" *ngIf="kpiData">
+  
+  <div class="kpi-card">
+    <div class="kpi-label">ACTIVE</div>
+    <div class="kpi-value text-[color:var(--color-primary-700)]">{{ kpiData.active }}</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">ENTITIES</div>
+    <div class="kpi-value text-blue-light">{{ kpiData.entities }}</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">LOCATIONS</div>
+    <div class="kpi-value text-orange">{{ kpiData.locations }}</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">DEPARTMENTS</div>
+    <div class="kpi-value text-purple">{{ kpiData.departments }}</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">TYPES</div>
+    <div class="kpi-value text-dark">{{ kpiData.types }}</div>
+  </div>
+
+</div>

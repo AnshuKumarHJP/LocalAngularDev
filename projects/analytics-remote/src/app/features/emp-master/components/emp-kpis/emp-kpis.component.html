@@ -1,0 +1,41 @@
+<div class="kpis-container" *ngIf="kpiData">
+  
+  <div class="kpi-card">
+    <div class="kpi-block">
+      <div class="kpi-label">ACTIVE HC</div>
+      <div class="kpi-value text-[color:var(--color-primary-700)]">{{ kpiData.activeHc }}</div>
+    </div>
+  </div>
+
+  <div class="kpi-card dual-block">
+    <div class="kpi-block border-right">
+      <div class="kpi-label">MALE</div>
+      <div class="kpi-value text-blue-light">{{ kpiData.male.count }}</div>
+      <div class="kpi-sub">{{ kpiData.male.percentage }}%</div>
+    </div>
+    <div class="kpi-block">
+      <div class="kpi-label">FEMALE</div>
+      <div class="kpi-value text-purple">{{ kpiData.female.count }}</div>
+      <div class="kpi-sub">{{ kpiData.female.percentage }}%</div>
+    </div>
+  </div>
+
+  <div class="kpi-card dual-block">
+    <div class="kpi-block border-right">
+      <div class="kpi-label">ENTITIES</div>
+      <div class="kpi-value text-orange">{{ kpiData.entities }}</div>
+    </div>
+    <div class="kpi-block">
+      <div class="kpi-label">ZONES</div>
+      <div class="kpi-value text-green">{{ kpiData.zones }}</div>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-block">
+      <div class="kpi-label">LOCATIONS</div>
+      <div class="kpi-value text-dark">{{ kpiData.locations }}</div>
+    </div>
+  </div>
+
+</div>

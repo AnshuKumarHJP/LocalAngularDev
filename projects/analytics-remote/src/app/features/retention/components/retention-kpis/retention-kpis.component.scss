@@ -1,0 +1,54 @@
+.kpis-container {
+  display: flex;
+  gap: 1rem;
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  &.border-top-blue { border-top: 4px solid var(--color-primary); }
+  &.border-top-purple { border-top: 4px solid #8b5cf6; }
+  &.border-top-red { border-top: 4px solid #ef4444; }
+}
+
+.kpi-icon {
+  margin-bottom: 0.5rem;
+  i {
+    font-size: 1.25rem;
+    padding: 0.25rem;
+    border-radius: 4px;
+    background-color: var(--p-content-hover-background);
+  }
+}
+
+.kpi-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--p-text-color);
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--p-text-color);
+  margin-top: 0.25rem;
+}
+
+.kpi-sub {
+  font-size: 0.65rem;
+  color: var(--p-text-muted-color);
+  margin-top: 0.25rem;
+}
+
+.text-green { color: #10b981; }
+.text-blue { color: var(--color-primary); }
+.text-gray { color: var(--p-text-muted-color); }
+.text-purple { color: #8b5cf6; }
+.text-red { color: #ef4444; }

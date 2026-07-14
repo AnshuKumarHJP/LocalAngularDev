@@ -1,0 +1,44 @@
+<header class="header" [class.with-sidebar]="globalStore.sidebarExpanded()" [class.scrolled]="isScrolled">
+  <div class="header-content">
+    <div class="header-left">
+      <p-button size="small" class="menu-button" icon="pi pi-bars" (click)="toggleSidebar()">
+      </p-button>
+
+    @if(showBackButton) {
+      <p-button *ngIf="showBackButton" icon="pi pi-arrow-left" [text]="true" severity="secondary" (click)="goBack()"
+        class="back-button">
+      </p-button>
+    }
+    
+    <div class="header-search ml-4">
+      <i class="pi pi-search"></i>
+      <input pInputText type="text" placeholder="Search here..." />
+    </div>
+  </div>
+
+    <div class="header-right">
+
+      <p-select *ngIf="LstAccessRoles.length > 1" class="role-select" [options]="LstAccessRoles" optionLabel="Name"
+        optionValue="Id" [(ngModel)]="selectedRole" (onChange)="onChangeRole($event.value)" placeholder="Manager">
+        <ng-template #dropdownicon>
+          <i class="pi pi-user"></i>
+        </ng-template>
+      </p-select>
+      <!-- Theme Settings Button -->
+      <p-button class="icon-button mr-2" icon="pi pi-cog" (click)="openThemeSettings()"></p-button>
+
+      <p-button class="icon-button" icon="pi pi-bell"></p-button>
+
+      <div class="profile-menu-wrapper" #profileMenuWrapper>
+        <p-menu #profileMenu [popup]="true" [model]="menuItems" [appendTo]="profileMenuWrapper"
+          styleClass="profile-menu"></p-menu>
+        <p-avatar class="profile-avatar" shape="circle" size="normal" label="{{ userInitials }}"
+          (click)="profileMenu.toggle($event)">
+        </p-avatar>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Theme Settings Drawer -->
+<app-theme-settings #themeSettings></app-theme-settings>

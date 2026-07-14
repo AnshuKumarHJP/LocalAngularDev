@@ -1,0 +1,18 @@
+<div class="attrition-container">
+  <div class="attrition-header">
+    <div class="header-left">
+      <h1>Attrition Analysis</h1>
+      <span class="subtext">Employee exits</span>
+    </div>
+    <div class="header-right">
+      <span class="record-info">1509 records &middot; {{ currentDate | date:'dd MMM, hh:mm a' }}</span>
+    </div>
+  </div>
+
+  <div class="attrition-content">
+    <app-attrition-filters></app-attrition-filters>
+    <app-attrition-kpis></app-attrition-kpis>
+    <app-attrition-charts></app-attrition-charts>
+    <app-attrition-table></app-attrition-table>
+  </div>
+</div>

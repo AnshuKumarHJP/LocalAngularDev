@@ -1,0 +1,145 @@
+// All reusable UI patterns as classes
+.card-base {
+  background: var(--p-content-background);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-md);
+  transition: box-shadow var(--transition-speed) var(--transition-ease);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.leave_attendance-card {
+  @extend .card-base;
+  border: 1px solid var(--p-content-border-color);
+}
+
+.metric-card {
+  @extend .card-base;
+  text-align: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Button variants
+.btn-primary-custom {
+  background-color: var(--p-primary-color);
+  color: var(--p-primary-contrast-color);
+  border: none;
+
+  &:hover {
+    background-color: var(--p-primary-hover-color);
+  }
+}
+
+// Status badges
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  &.status-active {
+    background-color: var(--p-success-color);
+    color: var(--p-success-contrast-color);
+  }
+
+  &.status-draft {
+    background-color: var(--p-warning-color);
+    color: var(--p-warning-contrast-color);
+  }
+
+  &.status-archived {
+    background-color: var(--p-text-muted-color);
+    color: var(--p-primary-contrast-color);
+  }
+}
+
+// Question group styles
+.question-group-header {
+  background: var(--p-content-hover-background);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--p-content-border-color);
+  }
+}
+
+// Layout utilities
+.container-fluid {
+  width: 100%;
+  padding-right: var(--spacing-md);
+  padding-left: var(--spacing-md);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: calc(var(--spacing-sm) * -0.5);
+  margin-left: calc(var(--spacing-sm) * -0.5);
+}
+
+.col {
+  flex: 1 0 0%;
+  padding-right: calc(var(--spacing-sm) * 0.5);
+  padding-left: calc(var(--spacing-sm) * 0.5);
+}
+
+// Text utilities
+.text-primary {
+  color: var(--p-text-color);
+}
+
+.text-secondary {
+  color: var(--p-text-muted-color);
+}
+
+.text-center {
+  text-align: center;
+}
+
+// Spacing utilities
+.mb-3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.mt-3 {
+  margin-top: var(--spacing-md);
+}
+
+.p-3 {
+  padding: var(--spacing-md);
+}
+
+// Animation utilities
+.fade-in {
+  animation: fadeIn var(--transition-speed) var(--transition-ease);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

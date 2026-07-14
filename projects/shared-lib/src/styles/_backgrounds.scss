@@ -1,0 +1,88 @@
+// ── Background Utility Classes (Style-Guide Palette) ─────────
+.bg-primary-500 {
+    background-color: var(--color-primary-500);
+}
+.bg-light-gray {
+    background-color: var(--p-surface-100) !important;
+}
+
+.bg-pastel-mint {
+    background-color: var(--color-pastel-mint);
+}
+
+.bg-pastel-blush {
+    background-color: var(--color-pastel-blush) !important;
+}
+
+.bg-pastel-periwinkle {
+    background-color: var(--color-pastel-periwinkle) !important;
+}
+
+.bg-pastel-sky {
+    background-color: var(--color-pastel-sky);
+}
+
+.bg-pastel-lavender {
+    background-color: var(--color-pastel-lavender);
+}
+
+.bg-pastel-candy {
+    background-color: var(--color-pastel-candy);
+}
+
+.bg-pastel-seafoam {
+    background-color: var(--color-pastel-seafoam);
+}
+
+.bg-pastel-lagoon {
+    background-color: var(--color-pastel-lagoon);
+}
+
+.bg-pastel-peach {
+    background-color: var(--color-pastel-peach) !important;
+}
+
+.bg-pastel-frost {
+    background-color: var(--color-pastel-frost);
+}
+
+.bg-pastel-sky-bg {
+    background-color: var(--color-pastel-sky-bg);
+}
+
+.bg-success {
+    background-color: var(--color-success);
+}
+
+.bg-danger {
+    background-color: var(--color-danger);
+}
+
+.bg-warning {
+    background-color: var(--color-warning);
+}
+
+// ── Text Color Utility Classes ───────────────────────────────
+.text-color-primary {
+    color: var(--color-primary);
+}
+
+.text-color-secondary {
+    color: var(--color-secondary);
+}
+
+.text-color-success {
+    color: var(--color-success);
+}
+
+.text-color-danger {
+    color: var(--color-danger);
+}
+
+.text-color-warning {
+    color: var(--color-warning);
+}
+
+.text-color-dark-gray {
+    color: var(--color-dark-gray);
+}

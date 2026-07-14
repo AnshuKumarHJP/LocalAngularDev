@@ -1,0 +1,19 @@
+<div class="filter-group date-group">
+  <label *ngIf="label">{{ label }}</label>
+  
+  <input *ngIf="type !== 'date'"
+    [type]="type" 
+    [placeholder]="placeholder" 
+    [ngModel]="value" 
+    (ngModelChange)="onValueChange($event)">
+
+  <div *ngIf="type === 'date'" class="date-picker-wrapper">
+    <app-custom-datepicker 
+      [dateValue]="value"
+      (dateValueChange)="onValueChange($event)"
+      [placeholder]="placeholder || 'Select Date'"
+      labelClass="picker-text"
+      iconClass="picker-icon">
+    </app-custom-datepicker>
+  </div>
+</div>

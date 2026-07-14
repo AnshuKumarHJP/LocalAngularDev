@@ -1,0 +1,85 @@
+<div class="sidebar" [class.open]="isOpen()" [class.collapsed]="!isOpen()">
+  <div class="sidebar-brand">
+    @if (isOpen()) {
+    <div class="brand-text">
+      <span class="go">GO</span> <span class="colors">COLORS</span><span class="exclaim">!</span>
+    </div>
+    } @else {
+    <div class="brand-text-mini">
+      <span class="go">G</span><span class="colors">C</span>
+    </div>
+    }
+  </div>
+
+  <div class="menu-search">
+    <i class="pi pi-search"></i>
+    <input pInputText [formControl]="searchControl" type="text" placeholder="Search menu..." />
+  </div>
+
+  <nav class="sidebar-nav" aria-label="Primary" (mouseleave)="onSidebarNavLeave()">
+    <ul class="menu-list" role="menu">
+      @for (item of filteredMenuItems(); track item.id) {
+      <li class="menu-item" [class.menu-item--active]="activeMenuId === item.id || activeParentId === item.id || floatingSubmenu()?.parentId === item.id">
+        <button type="button" class="menu-link" 
+          [pTooltip]="!isOpen() ? item.label : ''" 
+          tooltipPosition="right"
+          [showDelay]="200"
+          (mouseenter)="onRootItemEnter(item, $event)"
+          (mouseleave)="onRootItemLeave(item)"
+          (click)="onRootItemClick(item, $event)">
+          <i [class]="'menu-icon ' + resolveMenuIcon(item.icon)"></i>
+          @if (isOpen()) {
+          <span class="menu-text">{{ item.label }}</span>
+          @if (hasChildren(item)) {
+          <i class="pi pi-angle-right menu-arrow"></i>
+          }
+          }
+        </button>
+      </li>
+      } @empty {
+        <li class="no-results">
+          <i class="pi pi-search"></i>
+          @if (isOpen()) {
+            <span>No menu items found</span>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
+  @if (floatingSubmenu(); as submenu) {
+  <div class="submenu-panel" [style.top.px]="submenu.top" [style.left.px]="submenu.left"
+    [style.--arrow-top]="submenu.arrowTop + 'px'"
+    (mouseenter)="onFloatingSubmenuEnter()" (mouseleave)="onFloatingSubmenuLeave()">
+    <ul class="submenu-list" role="menu">
+      @for (item of submenu.items; track item.id) {
+      <li class="submenu-item" [class.submenu-item--active]="activeMenuId === item.id">
+        <button type="button" class="submenu-link" (click)="onSubmenuItemClick(item)">
+          <i [class]="'submenu-icon ' + resolveMenuIcon(item.icon)"></i>
+          <span class="submenu-text">{{ item.label }}</span>
+          @if (hasChildren(item)) {
+          <i class="pi pi-angle-right submenu-arrow"></i>
+          }
+        </button>
+      </li>
+      }
+    </ul>
+  </div>
+  }
+
+  <div class="sidebar-footer">
+    @if(isOpen()) {
+    <p-button class="support-button btn-outline-blue" icon="pi pi-question-circle" label="Support"></p-button>
+    } @else {
+    <i class="pi pi-question-circle cursor-pointer btn-outline-blue"></i>
+    }
+    <p-button 
+      class="collapse-button btn-outline-blue"
+      pTooltip="Close Sidebar"
+      tooltipPosition="top"
+      [showDelay]="200"
+      [hideDelay]="200"
+      [icon]="isOpen() ? 'pi pi-angle-double-left' : 'pi pi-angle-double-right'"
+      (onClick)="toggleSidebar()"></p-button>
+  </div>
+</div>

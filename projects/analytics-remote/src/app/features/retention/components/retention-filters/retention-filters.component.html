@@ -1,0 +1,21 @@
+<app-ui-card>
+  <div class="filter-row">
+    <app-ui-select label="ENTITY" placeholder="Select Entity" [(value)]="filters.entity" [options]="filterOptions.entity"></app-ui-select>
+    <app-ui-select label="GENDER" placeholder="All" [(value)]="filters.gender" [options]="filterOptions.gender"></app-ui-select>
+    <app-ui-select label="EMPLOYEE TYPE" placeholder="All Types" [(value)]="filters.type" [options]="filterOptions.type"></app-ui-select>
+    <app-ui-select label="LOCATION" placeholder="All Locations" [(value)]="filters.location" [options]="filterOptions.location"></app-ui-select>
+    <app-ui-select label="ZONE" placeholder="All Zones" [(value)]="filters.zone" [options]="filterOptions.zone"></app-ui-select>
+    <app-ui-select label="LEVEL" placeholder="All Levels" [(value)]="filters.level" [options]="filterOptions.level"></app-ui-select>
+  </div>
+
+  <div class="filter-row">
+    <app-ui-select label="DEPARTMENT" placeholder="All Departments" [(value)]="filters.department" [options]="filterOptions.department"></app-ui-select>
+    <app-ui-select label="MANAGER" placeholder="All Managers" [(value)]="filters.manager" [options]="filterOptions.manager"></app-ui-select>
+    <app-ui-input label="DOJ FROM" type="date" [(value)]="filters.dojFrom"></app-ui-input>
+    <app-ui-input label="DOJ TO" type="date" [(value)]="filters.dojTo"></app-ui-input>
+    
+    <div class="filter-group reset-group">
+      <button class="btn-reset" (click)="resetFilters()">&#x21bb; Reset</button>
+    </div>
+  </div>
+</app-ui-card>

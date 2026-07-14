@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  &:last-child { margin-bottom: 0; }
+}
+
+.reset-group {
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+  align-items: flex-end;
+
+  .btn-reset {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--p-content-border-color);
+    background-color: white;
+    color: var(--p-text-muted-color);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    height: 34px;
+    &:hover { background-color: var(--p-content-hover-background); color: var(--p-text-color); }
+  }
+}

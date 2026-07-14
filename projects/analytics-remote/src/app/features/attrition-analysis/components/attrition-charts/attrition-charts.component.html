@@ -1,0 +1,63 @@
+<div class="charts-container" *ngIf="chartsData">
+  
+  <div class="charts-row">
+    <!-- Exits by Month -->
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Exits by Month'" 
+        [data]="chartsData.month" 
+        colorClass="bg-red">
+      </app-ui-bar-chart>
+    </div>
+    
+    <!-- Exits by Entity -->
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Exits by Entity'" 
+        [data]="chartsData.entity" 
+        colorClass="bg-orange"
+        [compact]="true">
+      </app-ui-bar-chart>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <!-- Exits by Gender -->
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Exits by Gender'" 
+        [data]="chartsData.gender" 
+        colorClass="bg-blue-light">
+      </app-ui-bar-chart>
+    </div>
+
+    <!-- Exits by Tenure Bracket -->
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Exits by Tenure Bracket'" 
+        [data]="chartsData.tenure" 
+        colorClass="bg-purple"
+        [compact]="true">
+      </app-ui-bar-chart>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <!-- MoM Attrition -->
+    <div class="chart-wrapper w-full">
+      <app-ui-card>
+        <div class="chart-title">MoM Attrition &mdash; Last 24 Months</div>
+        <div class="v-bar-chart">
+          <div class="v-bar-col" *ngFor="let item of chartsData.momAttrition">
+            <div class="v-bar-value">{{ item.value }}</div>
+            <div class="v-bar-track">
+              <div class="v-bar-fill bg-red" [style.height.%]="item.value"></div>
+            </div>
+            <div class="v-bar-label">{{ item.label }}</div>
+          </div>
+        </div>
+      </app-ui-card>
+    </div>
+  </div>
+
+</div>

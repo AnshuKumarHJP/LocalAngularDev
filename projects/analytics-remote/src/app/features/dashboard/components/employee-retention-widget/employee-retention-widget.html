@@ -1,0 +1,63 @@
+<div class="retention-card">
+  <h3 class="card-title">Employee Retention</h3>
+  
+  <div class="card-content">
+    <!-- Left Side: Pie Chart & Total Count -->
+    <div class="chart-wrapper">
+      <div class="chart-container">
+        <p-chart type="pie" [data]="chartData" [options]="chartOptions" height="144px" width="144px"></p-chart>
+      </div>
+      
+      <div class="chart-total">
+        <span class="total-number">3108</span>
+        <p class="total-label">Total Employees</p>
+      </div>
+    </div>
+    
+    <!-- Right Side: Legends -->
+    <div class="legends-container">
+      <div class="legend-item">
+        <div class="color-indicator bg-[#6383fa]"></div>
+        <div class="legend-info">
+          <p class="legend-name">0 - 6 months</p>
+          <p class="legend-count">311 Employees</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-indicator bg-[#f25aa2]"></div>
+        <div class="legend-info">
+          <p class="legend-name">6 - 12 months</p>
+          <p class="legend-count">435 Employees</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-indicator bg-[#6c5eff]"></div>
+        <div class="legend-info">
+          <p class="legend-name">1 - 3 years</p>
+          <p class="legend-count">902 Employees</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-indicator bg-[#ffa34e]"></div>
+        <div class="legend-info">
+          <p class="legend-name">3 - 5 years</p>
+          <p class="legend-count">839 Employees</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-indicator bg-[#63b4d4]"></div>
+        <div class="legend-info">
+          <p class="legend-name">5 - 7 years</p>
+          <p class="legend-count">466 Employees</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="color-indicator bg-[#60d4a0]"></div>
+        <div class="legend-info">
+          <p class="legend-name">7+ years</p>
+          <p class="legend-count">155 Employees</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

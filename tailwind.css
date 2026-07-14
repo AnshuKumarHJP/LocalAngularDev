@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@source "./projects/shell/src";
+@source "./projects/analytics-remote/src";
+@source "./projects/onboarding-remote/src";
+@source "./projects/operations-remote/src";
+@source "./projects/shared-lib/src/lib";

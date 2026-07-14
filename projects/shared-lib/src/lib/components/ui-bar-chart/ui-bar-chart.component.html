@@ -1,0 +1,13 @@
+<app-ui-card>
+  <div class="chart-title">{{ title }}</div>
+  <div class="h-bar-chart" [class.compact]="compact">
+    <div class="bar-row" *ngFor="let item of data">
+      <div class="bar-label" [title]="item.label">{{ item.label }}</div>
+      <div class="bar-track bg-transparent">
+        <div class="bar-fill" [ngClass]="colorClass" [style.width.%]="item.percentage || (item.value * widthMultiplier)"></div>
+      </div>
+      <div class="bar-value">{{ item.value }}</div>
+      <div class="bar-pct" *ngIf="showPercentage && item.percentage !== undefined">{{ item.percentage }}%</div>
+    </div>
+  </div>
+</app-ui-card>

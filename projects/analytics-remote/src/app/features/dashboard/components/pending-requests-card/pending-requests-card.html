@@ -1,0 +1,13 @@
+<div class="pending-card shadow-sm rounded-xl p-4 flex justify-between items-center relative transition-all duration-300 h-full"
+     [ngClass]="value === 0 ? 'success-state' : 'pending-state'">
+  <div class="metric-info flex flex-col gap-1 z-10">
+    <span class="text-xl font-semibold">{{ value }}</span>
+    <span class="text-sm font-medium opacity-90">{{ label }}</span>
+  </div>
+  
+  <!-- 3D Avatar Illustration -->
+  <img class="avatar-img" 
+       [ngClass]="value === 0 ? 'success-avatar' : 'pending-avatar'"
+       [src]="value === 0 ? '/assets/images/approved_avatar.png' : '/assets/images/pendding_avatar.png'" 
+       alt="Pending requests" />
+</div>

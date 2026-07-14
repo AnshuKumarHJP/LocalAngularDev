@@ -1,0 +1,21 @@
+<div class="headcount-container">
+  <div class="headcount-header">
+    <div class="header-left">
+      <h1>Headcount</h1>
+      <span class="subtext">Active headcount breakdown</span>
+    </div>
+    <div class="header-right">
+      <span class="record-info">1509 records &middot; {{ currentDate | date:'dd MMM, hh:mm a' }}</span>
+    </div>
+  </div>
+
+  <div class="headcount-content">
+    <div class="filters-section">
+      <app-headcount-filters></app-headcount-filters>
+      <app-headcount-tabs (tabChange)="onTabChange($event)"></app-headcount-tabs>
+    </div>
+    <app-headcount-kpis></app-headcount-kpis>
+    <app-headcount-chart [activeTab]="activeTab"></app-headcount-chart>
+    <app-headcount-table></app-headcount-table>
+  </div>
+</div>

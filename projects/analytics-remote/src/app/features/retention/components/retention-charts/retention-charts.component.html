@@ -1,0 +1,113 @@
+<div class="charts-container" *ngIf="chartsData">
+  
+  <!-- Row 1 -->
+  <div class="charts-row">
+    <div class="chart-wrapper flex-2">
+      <app-ui-bar-chart 
+        [title]="'Active Headcount by Entity'" 
+        [data]="chartsData.activeHeadcountByEntity" 
+        colorClass="bg-blue-dark">
+      </app-ui-bar-chart>
+    </div>
+    <div class="chart-wrapper flex-1">
+      <app-ui-card>
+        <div class="chart-title">Hiring Trend - Last 12 Months</div>
+        <div class="v-bar-chart">
+          <div class="v-bar-col" *ngFor="let item of chartsData.hiringTrend">
+            <div class="v-bar-value">{{ item.value }}</div>
+            <div class="v-bar-track"><div class="v-bar-fill bg-blue-dark" [style.height.%]="item.value"></div></div>
+            <div class="v-bar-label">{{ item.label }}</div>
+          </div>
+        </div>
+      </app-ui-card>
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="charts-row">
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Gender Distribution'" 
+        [data]="chartsData.genderDistribution" 
+        colorClass="bg-purple"
+        [compact]="true">
+      </app-ui-bar-chart>
+    </div>
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Employee Type'" 
+        [data]="chartsData.employeeType" 
+        colorClass="bg-orange"
+        [compact]="true">
+      </app-ui-bar-chart>
+    </div>
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Annual CTC Bands'" 
+        [data]="chartsData.annualCtcBands" 
+        colorClass="bg-teal"
+        [compact]="true">
+      </app-ui-bar-chart>
+    </div>
+  </div>
+
+  <!-- Row 3 -->
+  <div class="charts-row">
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Tenure Distribution'" 
+        [data]="chartsData.tenureDistribution" 
+        colorClass="bg-blue-dark">
+      </app-ui-bar-chart>
+    </div>
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Sub-Entity Breakdown'" 
+        [data]="chartsData.subEntityBreakdown" 
+        colorClass="bg-blue-light">
+      </app-ui-bar-chart>
+    </div>
+  </div>
+
+  <!-- Row 4 -->
+  <div class="charts-row">
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Top Departments'" 
+        [data]="chartsData.topDepartments" 
+        colorClass="bg-orange">
+      </app-ui-bar-chart>
+    </div>
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Top Locations'" 
+        [data]="chartsData.topLocations" 
+        colorClass="bg-purple">
+      </app-ui-bar-chart>
+    </div>
+  </div>
+
+  <!-- Row 5 -->
+  <div class="charts-row">
+    <div class="chart-wrapper flex-1">
+      <app-ui-card>
+        <div class="chart-title">Exits by Month - Last 12 Months</div>
+        <div class="v-bar-chart">
+          <div class="v-bar-col" *ngFor="let item of chartsData.exitsByMonth">
+            <div class="v-bar-value">{{ item.value }}</div>
+            <div class="v-bar-track"><div class="v-bar-fill bg-red" [style.height.%]="item.value * 2"></div></div>
+            <div class="v-bar-label">{{ item.label }}</div>
+          </div>
+        </div>
+      </app-ui-card>
+    </div>
+    <div class="chart-wrapper flex-1">
+      <app-ui-bar-chart 
+        [title]="'Joiners by Quarter'" 
+        [data]="chartsData.joinersByQuarter" 
+        colorClass="bg-teal">
+      </app-ui-bar-chart>
+    </div>
+  </div>
+
+</div>

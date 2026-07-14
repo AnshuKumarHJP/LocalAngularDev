@@ -1,0 +1,111 @@
+<div class="charts-container" *ngIf="chartsData">
+  
+  <div class="charts-row">
+    <!-- By Entity -->
+    <div class="chart-card flex-1">
+      <div class="chart-title">By Entity</div>
+      <div class="h-bar-chart">
+        <div class="bar-row" *ngFor="let item of chartsData.entity">
+          <div class="bar-label">{{ item.label }}</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-dark" [style.width.%]="item.percentage"></div>
+          </div>
+          <div class="bar-value">{{ item.value }}</div>
+          <div class="bar-pct">{{ item.percentage }}%</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- By Location -->
+    <div class="chart-card flex-1">
+      <div class="chart-title">By Location</div>
+      <div class="h-bar-chart">
+        <div class="bar-row" *ngFor="let item of chartsData.location">
+          <div class="bar-label">{{ item.label }}</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-light" [style.width.%]="item.percentage"></div>
+          </div>
+          <div class="bar-value">{{ item.value }}</div>
+          <div class="bar-pct">{{ item.percentage }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <!-- By Zone -->
+    <div class="chart-card flex-1">
+      <div class="chart-title">By Zone</div>
+      <div class="h-bar-chart">
+        <div class="bar-row" *ngFor="let item of chartsData.zone">
+          <div class="bar-label">{{ item.label }}</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-teal" [style.width.%]="item.percentage"></div>
+          </div>
+          <div class="bar-value">{{ item.value }}</div>
+          <div class="bar-pct">{{ item.percentage }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- By Level -->
+    <div class="chart-card flex-1">
+      <div class="chart-title">By Level</div>
+      <div class="h-bar-chart">
+        <div class="bar-row" *ngFor="let item of chartsData.level">
+          <div class="bar-label">{{ item.label }}</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-purple" [style.width.%]="item.percentage"></div>
+          </div>
+          <div class="bar-value">{{ item.value }}</div>
+          <div class="bar-pct">{{ item.percentage }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- By Age Group -->
+    <div class="chart-card flex-1">
+      <div class="chart-title">By Age Group</div>
+      <div class="h-bar-chart">
+        <div class="bar-row" *ngFor="let item of chartsData.age">
+          <div class="bar-label">{{ item.label }}</div>
+          <div class="bar-track">
+            <div class="bar-fill bg-orange" [style.width.%]="item.percentage"></div>
+          </div>
+          <div class="bar-value">{{ item.value }}</div>
+          <div class="bar-pct">{{ item.percentage }}%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <!-- MoM Joiners -->
+    <div class="chart-card flex-2">
+      <div class="chart-title">MoM Joiners</div>
+      <div class="v-bar-chart">
+        <div class="v-bar-col" *ngFor="let item of chartsData.momJoiners">
+          <div class="v-bar-value">{{ item.value }}</div>
+          <div class="v-bar-track">
+            <div class="v-bar-fill bg-blue-dark" [style.height.%]="item.value * 2"></div>
+          </div>
+          <div class="v-bar-label">{{ item.label }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MoM Exits -->
+    <div class="chart-card flex-1">
+      <div class="chart-title">MoM Exits</div>
+      <div class="v-bar-chart sparkline">
+        <div class="v-bar-col" *ngFor="let item of chartsData.momExits">
+          <div class="v-bar-track">
+            <div class="v-bar-fill bg-red" style="height: 4px; margin-bottom: 2px;"></div>
+          </div>
+          <div class="v-bar-label">{{ item.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

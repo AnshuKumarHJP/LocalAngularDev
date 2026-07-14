@@ -1,0 +1,18 @@
+<div class="tenure-container">
+  <div class="tenure-header">
+    <div class="header-left">
+      <h1>Tenure Distribution</h1>
+      <span class="subtext">Active employees</span>
+    </div>
+    <div class="header-right">
+      <span class="record-info">1509 records &middot; {{ currentDate | date:'dd MMM, hh:mm a' }}</span>
+    </div>
+  </div>
+
+  <div class="tenure-content">
+    <app-tenure-filters></app-tenure-filters>
+    <app-tenure-kpis></app-tenure-kpis>
+    <app-tenure-charts></app-tenure-charts>
+    <app-tenure-table></app-tenure-table>
+  </div>
+</div>

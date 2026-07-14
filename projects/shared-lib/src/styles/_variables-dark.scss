@@ -1,0 +1,40 @@
+// Dark Theme Variables
+[data-theme="dark"] {
+  --primary-color: #1a1555;
+  --secondary-color: #252052;
+  --success-color: #34d058;
+  --warning-color: #f9c74f;
+  --danger-color: #f85149;
+  --info-color: #58a6ff;
+
+  // Neutral Colors - Dark
+  --color-white: #ffffff;
+  --color-bg-light: #0d1117;
+  --color-bg-card: #161b22;
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-border: #30363d;
+
+  // Table & Paginator - Dark
+  --table-header-bg: #161b22;
+  --table-header-text: #e6edf3;
+  --table-row-hover: #1c2128;
+  --table-border: #30363d;
+  --paginator-bg: transparent;
+  --paginator-text: #8b949e;
+  --paginator-active-bg: #312e81;
+  --paginator-active-text: #ffffff;
+  --paginator-btn-hover: #21262d;
+  --paginator-primary-btn-bg: #312e81;
+  --paginator-primary-btn-hover: #3730a3;
+
+  // Specific Component Colors - Dark
+  --drawer-header-bg: #1e1e4b;
+  --approve-btn-color: #34d058;
+  --approve-btn-hover-bg: #161b22;
+
+  // Shadows for dark mode
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.4);
+}

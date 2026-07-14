@@ -1,0 +1,77 @@
+    <div class="dashboard-container relative p-4 min-h-screen">
+      <!-- Dark Blue Background Extension (Seamless with header) -->
+      <div class="absolute -top-[56px] left-0 w-full h-[250px] z-0 overflow-hidden" 
+           style="background-image: url('/assets/images/network_bg.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat;">
+      </div>
+      
+      <!-- Welcome Header Section -->
+      <div class="dashboard-header mb-10 relative z-10">
+        <h3 class="text-lg font-semibold text-white mb-4">Welcome back, Ravi Varma!</h3>
+        <!-- Top Metrics Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 px-2">
+          <app-metric-card 
+            [value]="data().reportees.value" 
+            [label]="data().reportees.label" 
+            [subLabel]="data().reportees.subLabel"
+            [icon]="data().reportees.icon"
+            [colorScheme]="data().reportees.color">
+          </app-metric-card>
+          
+          <app-metric-card 
+            [value]="data().arms.value" 
+            [label]="data().arms.label" 
+            [icon]="data().arms.icon"
+            [colorScheme]="data().arms.color">
+          </app-metric-card>
+          
+          <app-metric-card 
+            [value]="data().stores.value" 
+            [label]="data().stores.label" 
+            [icon]="data().stores.icon"
+            [colorScheme]="data().stores.color">
+          </app-metric-card>
+          
+          <app-metric-card 
+            [value]="data().employees.value" 
+            [label]="data().employees.label" 
+            [icon]="data().employees.icon"
+            [colorScheme]="data().employees.color">
+          </app-metric-card>
+          
+          <!-- Special Pending Requests Card -->
+          <app-pending-requests-card 
+            [value]="data().pendingRequests.value" 
+            [label]="data().pendingRequests.label">
+          </app-pending-requests-card>
+        </div>
+      </div>
+      
+      <!-- Dashboard Content Wrapper to stay above background -->
+      <div class="relative z-10 mt-20">
+        <!-- Main Grid Layout (60% / 40% on md and up, full width below md) -->
+        <div class="dashboard-grid grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
+          <!-- Attendance Widget (60% width) -->
+          <div class="col-span-1 md:col-span-3">
+            <app-attendance-widget></app-attendance-widget>
+          </div>
+          
+          <!-- Analytics Widget (40% width) -->
+          <div class="col-span-1 md:col-span-2">
+            <app-analytics-widget></app-analytics-widget>
+          </div>
+        </div>
+      
+      <!-- Middle Grid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <app-heat-map-widget></app-heat-map-widget>
+        <app-budget-list-widget></app-budget-list-widget>
+      </div>
+
+      <!-- Bottom Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <app-pending-requests-chart-widget></app-pending-requests-chart-widget>
+        <div class="relative"><app-employee-retention-widget></app-employee-retention-widget></div>
+        <app-gender-diversity-widget></app-gender-diversity-widget>
+      </div>
+      </div>
+    </div>

@@ -1,0 +1,36 @@
+<div class="kpis-container" *ngIf="kpiData">
+  
+  <div class="kpi-card highlight-card">
+    <div class="kpi-label">ATTRITION RATE - LAST 12 MONTHS</div>
+    <div class="kpi-value">{{ kpiData.attritionRate }}</div>
+    <div class="kpi-sub">{{ kpiData.totalExits }} exits - {{ kpiData.activeHc }} active HC</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">TOTAL EXITS</div>
+    <div class="kpi-value text-red">{{ kpiData.totalExits }}</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">ACTIVE HC</div>
+    <div class="kpi-value text-[color:var(--color-primary-700)]">{{ kpiData.activeHc }}</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-label">AVG EXIT TENURE</div>
+    <div class="kpi-value text-blue-light">{{ kpiData.avgExitTenure }}</div>
+    <div class="kpi-sub">months</div>
+  </div>
+
+  <div class="kpi-card dual-block">
+    <div class="kpi-block border-right">
+      <div class="kpi-label">MALE EXITS</div>
+      <div class="kpi-value text-orange">{{ kpiData.maleExits }}</div>
+    </div>
+    <div class="kpi-block">
+      <div class="kpi-label">FEMALE EXITS</div>
+      <div class="kpi-value text-purple">{{ kpiData.femaleExits }}</div>
+    </div>
+  </div>
+
+</div>

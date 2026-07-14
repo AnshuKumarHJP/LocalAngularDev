@@ -1,0 +1,25 @@
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+.main-content {
+  flex: 1;
+  background: var(--p-content-background);
+  padding-top: 56px;
+  transition: margin-left 0.25s ease;
+}
+
+  /* Shift content to the right when sidebar is open (desktop only) */
+@media (min-width: 769px) {
+  .main-content {
+    margin-left: 64px; /* collapsed sidebar width */
+  }
+
+  .app-container.sidebar-open .main-content {
+    margin-left: 220px; /* match sidebar width */
+  }
+}

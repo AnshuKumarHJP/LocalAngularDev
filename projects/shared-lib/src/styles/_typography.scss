@@ -1,0 +1,172 @@
+// ============================================================
+// Typography — DM Sans
+// https://fonts.google.com/specimen/DM+Sans
+// ============================================================
+
+// ── Headings ─────────────────────────────────────────────────
+h1,
+.h1 {
+    font-family: var(--font-family-base);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+h2,
+.h2 {
+    font-family: var(--font-family-base);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+h3,
+.h3 {
+    font-family: var(--font-family-base);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+h4,
+.h4 {
+    font-family: var(--font-family-base);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+h5,
+.h5 {
+    font-family: var(--font-family-base);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+h6,
+.h6 {
+    font-family: var(--font-family-base);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+// variable
+%letter-spacing-small {
+    letter-spacing: 0.3% !important;
+}
+
+// ── Paragraph Variants ───────────────────────────────────────
+.p-lead {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+p,
+.p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.p-bold {
+    @extend %letter-spacing-small;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.p-small {
+    @extend %letter-spacing-small;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.p-small-bold {
+    @extend %letter-spacing-small;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+// ── Small / Tiny Sizes ───────────────────────────────────────
+.tiny {
+    @extend %letter-spacing-small;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.tiny-bold {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.p11 {
+    @extend %letter-spacing-small;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.p11-bold {
+    @extend %letter-spacing-small;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.p10 {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.p10-bold {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+
+// text color
+
+.text-primary-500 {
+    color: var(--color-primary-500);
+}
+
+.text-primary-350 {
+    color: var(--color-primary-350);
+}
+
+.text-primary-300 {
+    color: var(--color-primary-300);
+}
+
+.text-primary-250 {
+    color: var(--color-primary-250);
+}
+
+.text-danger {
+    color: var(--color-danger);
+}
+
+
+//text -green
+.text-success {
+    color: var(--color-success);
+}
+
+//text -warning
+.text-warning {
+    color: var(--color-warning);
+}
+
+//text -purple
+.text-purple {
+    color: var(--color-pastel-purple);
+}

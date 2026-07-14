@@ -1,0 +1,50 @@
+<app-ui-card>
+  <div class="table-header-row">
+    <div class="chart-title" *ngIf="title">{{ title }}</div>
+    <div class="table-actions">
+      <span class="record-info" *ngIf="subtitle">{{ subtitle }}</span>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th *ngFor="let col of columns">{{ col.label }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of data">
+          <td *ngFor="let col of columns" [ngClass]="col.class || ''">
+            
+            <ng-container *ngIf="!col.type || col.type === 'text'">
+              {{ row[col.key] }}
+            </ng-container>
+
+            <ng-container *ngIf="col.type === 'number'">
+              <span class="font-bold">{{ row[col.key] }}</span>
+            </ng-container>
+            
+            <ng-container *ngIf="col.type === 'percentage'">
+              <span class="text-gray">{{ row[col.key] }}%</span>
+            </ng-container>
+
+            <ng-container *ngIf="col.type === 'badge-gender'">
+              <span class="badge" 
+                    [class.badge-male]="row[col.key] === 'MALE' || row[col.key] === 'Male'" 
+                    [class.badge-female]="row[col.key] === 'FEMALE' || row[col.key] === 'Female'">
+                {{ row[col.key] }}
+              </span>
+            </ng-container>
+
+          </td>
+        </tr>
+        <tr *ngIf="data.length === 0">
+          <td [attr.colspan]="columns.length" class="text-center text-gray py-4">
+            {{ noDataMessage }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</app-ui-card>

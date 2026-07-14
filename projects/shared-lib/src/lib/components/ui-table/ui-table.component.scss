@@ -1,0 +1,88 @@
+:host {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+.table-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.chart-title {
+  font-weight: 700;
+  color: var(--p-text-color);
+  font-size: 0.875rem;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+}
+
+.record-info {
+  font-size: 0.75rem;
+  color: var(--p-text-muted-color);
+}
+
+.table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    
+    th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      color: var(--p-text-muted-color);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background-color: var(--p-content-hover-background);
+      border-bottom: 1px solid var(--p-content-border-color);
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--p-content-hover-background);
+      color: var(--p-text-color);
+      white-space: nowrap;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    tr:hover td {
+      background-color: var(--p-content-hover-background);
+    }
+  }
+}
+
+.font-bold { font-weight: 600; color: var(--p-text-color); }
+.text-gray { color: var(--p-text-muted-color); }
+.text-center { text-align: center; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  
+  &.badge-male {
+    background-color: #e0f2fe;
+    color: #0284c7;
+  }
+  
+  &.badge-female {
+    background-color: #f3e8ff;
+    color: #9333ea;
+  }
+}

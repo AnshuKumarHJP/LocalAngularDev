@@ -1,0 +1,490 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": "d0e1006f-e2d7-4b9b-aff1-656722e84bf2"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "shell": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/shell",
+      "sourceRoot": "projects/shell/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "shell:esbuild:production",
+            "federationConfigPath": "projects/shell/federation.config.js",
+            "entryPoints": [
+              "projects/shell/src/main.ts"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "target": "shell:esbuild:production"
+            },
+            "development": {
+              "target": "shell:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "shell:serve-original:development",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0,
+            "federationConfigPath": "projects/shell/federation.config.js",
+            "entryPoints": [
+              "projects/shell/src/main.ts"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "target": "shell:serve-original:production"
+            },
+            "development": {
+              "target": "shell:serve-original:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/shell/src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/shell/src/assets",
+                "output": "/assets"
+              }
+            ],
+            "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "tailwind.css",
+              "projects/shared-lib/src/styles/styles.scss"
+            ],
+            "index": "projects/shell/src/index.html",
+            "polyfills": [
+              "zone.js",
+              "es-module-shims",
+              "@angular/compiler"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "projects/shared-lib/src/styles"
+              ]
+            }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1MB",
+                  "maximumError": "3MB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4201
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "shell:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "shell:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "analytics-remote": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/analytics-remote",
+      "sourceRoot": "projects/analytics-remote/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "analytics-remote:esbuild:production",
+            "federationConfigPath": "projects/analytics-remote/federation.config.js",
+            "entryPoints": [
+              "projects/analytics-remote/src/main.ts"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "target": "analytics-remote:esbuild:production"
+            },
+            "development": {
+              "target": "analytics-remote:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "analytics-remote:serve-original:development",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0,
+            "federationConfigPath": "projects/analytics-remote/federation.config.js",
+            "entryPoints": [
+              "projects/analytics-remote/src/main.ts"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "target": "analytics-remote:serve-original:production"
+            },
+            "development": {
+              "target": "analytics-remote:serve-original:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/analytics-remote/src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/shell/src/assets",
+                "output": "/assets"
+              }
+            ],
+            "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "tailwind.css",
+              "projects/shared-lib/src/styles/styles.scss"
+            ],
+            "index": "projects/analytics-remote/src/index.html",
+            "polyfills": [
+              "zone.js",
+              "es-module-shims",
+              "@angular/compiler"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "projects/shared-lib/src/styles"
+              ]
+            }
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4202
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "analytics-remote:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "analytics-remote:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "onboarding-remote": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/onboarding-remote",
+      "sourceRoot": "projects/onboarding-remote/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "onboarding-remote:esbuild:production",
+            "federationConfigPath": "projects/onboarding-remote/federation.config.js",
+            "entryPoints": [
+              "projects/onboarding-remote/src/main.ts"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "target": "onboarding-remote:esbuild:production"
+            },
+            "development": {
+              "target": "onboarding-remote:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "onboarding-remote:serve-original:development",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0,
+            "federationConfigPath": "projects/onboarding-remote/federation.config.js",
+            "entryPoints": [
+              "projects/onboarding-remote/src/main.ts"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "target": "onboarding-remote:serve-original:production"
+            },
+            "development": {
+              "target": "onboarding-remote:serve-original:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/onboarding-remote/src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/shell/src/assets",
+                "output": "/assets"
+              }
+            ],
+            "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "tailwind.css",
+              "projects/shared-lib/src/styles/styles.scss"
+            ],
+            "index": "projects/onboarding-remote/src/index.html",
+            "polyfills": [
+              "zone.js",
+              "es-module-shims",
+              "@angular/compiler"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "projects/shared-lib/src/styles"
+              ]
+            }
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4203
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "onboarding-remote:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "onboarding-remote:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "operations-remote": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/operations-remote",
+      "sourceRoot": "projects/operations-remote/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "operations-remote:esbuild:production",
+            "federationConfigPath": "projects/operations-remote/federation.config.js",
+            "entryPoints": [
+              "projects/operations-remote/src/main.ts"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "target": "operations-remote:esbuild:production"
+            },
+            "development": {
+              "target": "operations-remote:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "operations-remote:serve-original:development",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0,
+            "federationConfigPath": "projects/operations-remote/federation.config.js",
+            "entryPoints": [
+              "projects/operations-remote/src/main.ts"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "target": "operations-remote:serve-original:production"
+            },
+            "development": {
+              "target": "operations-remote:serve-original:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "esbuild": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/operations-remote/src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/shell/src/assets",
+                "output": "/assets"
+              }
+            ],
+            "styles": [
+              "node_modules/primeicons/primeicons.css",
+              "tailwind.css",
+              "projects/shared-lib/src/styles/styles.scss"
+            ],
+            "index": "projects/operations-remote/src/index.html",
+            "polyfills": [
+              "zone.js",
+              "es-module-shims",
+              "@angular/compiler"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "projects/shared-lib/src/styles"
+              ]
+            }
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve-original": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "port": 4204
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "operations-remote:esbuild:production"
+            },
+            "development": {
+              "buildTarget": "operations-remote:esbuild:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+.pending-card {
+  position: relative;
+  overflow: visible !important;
+  min-height: 110px;
+  
+  &.pending-state {
+    background: linear-gradient(135deg, #FFE4C4 0%, #FFB973 100%) !important;
+    color: #4A3E3D !important;
+    
+    .metric-info {
+      color: #4A3E3D !important;
+      span {
+        color: #4A3E3D !important;
+      }
+    }
+  }
+
+  &.success-state {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%) !important;
+    color: #1e293b !important;
+    
+    .metric-info {
+      color: #1e293b !important;
+      span {
+        color: #1e293b !important;
+      }
+      span:last-child {
+        color: #475569 !important;
+      }
+    }
+  }
+
+  .avatar-img {
+    position: absolute;
+    width: auto;
+    z-index: 10;
+    transition: all 0.3s ease;
+    
+    &.success-avatar {
+       right: -15px;
+      bottom: 0px;
+      height: 160px;
+    }
+
+    &.pending-avatar {
+      right: -15px;
+      bottom: -8px; /* Pulls the image down to hide the transparent gap at the bottom of the PNG */
+      height: 160px;
+    }
+  }
+}

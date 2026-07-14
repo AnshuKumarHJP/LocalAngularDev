@@ -1,0 +1,16 @@
+.charts-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.chart-wrapper {
+  &.flex-1 { flex: 1; }
+  &.flex-2 { flex: 2; }
+  &.w-full { width: 100%; }
+
+  @media (max-width: 768px) {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+}

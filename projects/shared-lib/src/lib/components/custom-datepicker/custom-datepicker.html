@@ -1,0 +1,16 @@
+<div class="custom-datepicker-container relative inline-flex items-center gap-1.5 cursor-pointer" (click)="onClick($event)">
+  <!-- Visual display layer -->
+  <span [class]="labelClass" [ngClass]="{'is-placeholder': !dateValue}">
+    {{ (dateValue | date: displayFormat) || placeholder }}
+  </span>
+  <i class="pi pi-calendar" [class]="iconClass"></i>
+  
+  <!-- Interactive hidden datepicker layer -->
+  <p-datepicker [ngModel]="dateValue" 
+                (ngModelChange)="onDateChange($event)"
+                [view]="view" 
+                [dateFormat]="dateFormat" 
+                appendTo="body"
+                class="hidden-datepicker-element">
+  </p-datepicker>
+</div>
