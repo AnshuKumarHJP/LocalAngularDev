@@ -1,7 +1,7 @@
     <!-- Backdrop overlay for modal view with modern glass blur -->
     <div *ngIf="isExpanded" class="fixed inset-0 bg-black/40 backdrop-blur-[6px] z-[999] transition-all duration-300" (click)="toggleExpand()"></div>
 
-    <div class="bg-surface-0 rounded-lg shadow-sm border border-surface p-5 h-full flex flex-col transition-all duration-300"
+    <div class="bg-surface-0 rounded-lg shadow-sm border border-slate-100 p-5 h-full flex flex-col transition-all duration-300"
          [ngClass]="{ 'expanded-widget': isExpanded }">
       <div class="flex justify-between items-center mb-4 w-full">
         <h4 class="font-semibold text-color text-lg">Heat Map</h4>

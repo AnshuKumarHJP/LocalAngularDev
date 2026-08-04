@@ -31,6 +31,7 @@
     "@angular/router": "^22.0.0",
     "@local-angular-dev/shared-lib": "file:projects/shared-lib",
     "@primeuix/themes": "^2.0.3",
+    "angular-gridster2": "^22.0.0",
     "chart.js": "^4.5.1",
     "es-module-shims": "^2.8.2",
     "primeicons": "^7.0.0",

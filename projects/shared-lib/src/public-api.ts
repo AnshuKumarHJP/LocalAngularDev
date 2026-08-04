@@ -10,5 +10,6 @@ export * from './lib/components/custom-datepicker/custom-datepicker';
 // Constants
 export * from './lib/constants/dummy-filters';
 
-// Services
+// Models
 export * from './lib/services/global-store.service';
+

@@ -1,14 +1,14 @@
-    <div class="bg-surface-0 rounded-xl shadow-sm border border-surface p-5 h-full">
+    <div class="bg-surface-0 rounded-xl shadow-sm border border-slate-100 p-5 h-full">
       <div class="flex justify-between items-center mb-5">
         <h4 class="font-semibold text-color">Under & Over Budgeted Stores</h4>
         <span class="text-sm text-color-secondary cursor-pointer flex items-center gap-1 hover:text-color transition-colors">Lowest First <i class="pi pi-filter"></i></span>
       </div>
       
       <!-- Tabs -->
-      <div class="flex border-b border-surface mb-5">
+      <div class="flex border-b border-slate-100 mb-5">
         @for (tab of tabs; track tab.id) {
           <button class="flex-1 py-2 text-[13px] font-medium flex justify-center items-center gap-2 transition-colors"
-            [ngClass]="activeTab === tab.id ? 'text-color border-b-2 border-color' : 'text-color-secondary hover:text-color-secondary border-b-2 border-transparent'"
+            [ngClass]="activeTab === tab.id ? 'text-color border-b-2 border-slate-100' : 'text-color-secondary hover:text-color-secondary border-b-2 border-transparent'"
             (click)="setTab(tab.id)">
             <i class="pi" [ngClass]="[tab.icon, activeTab === tab.id ? 'text-color' : 'text-color-secondary']"></i> {{ tab.label }} ({{ tab.count }})
           </button>
@@ -18,7 +18,7 @@
       <!-- List -->
       <div class="flex flex-col gap-3">
         @for (store of currentStores; track store.id) {
-          <div class="flex flex-col gap-2 p-2 px-3 border border-surface rounded-lg bg-surface-0">
+          <div class="flex flex-col gap-2 p-2 px-3 border border-slate-100 rounded-lg bg-surface-0">
             <div class="flex justify-between items-center">
               <span class="text-[15px] text-color-secondary">{{ store.id }} {{ store.name }}</span>
               <div class="flex items-center gap-3">

@@ -1,0 +1,117 @@
+<div class="w-80 h-full bg-white border-l border-slate-200 flex flex-col shadow-[-4px_0_15px_rgba(0,0,0,0.02)] z-20" *ngIf="selectedItem">
+  
+  <!-- Settings Header -->
+  <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+    <div>
+      <h3 class="font-bold text-slate-800 text-base m-0">Widget Settings</h3>
+      <p class="text-xs text-slate-500 m-0">Selected: {{selectedItem['type'] || 'Widget'}}</p>
+    </div>
+    <button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500 transition-colors" (click)="closePanel.emit()">
+      <i class="pi pi-times text-sm"></i>
+    </button>
+  </div>
+
+  <!-- Settings Tabs -->
+  <div class="flex border-b border-slate-100">
+    <button class="flex-1 py-3 text-xs font-bold border-b-2" 
+      [class.text-indigo-700]="activeTab === 'content'" [class.border-indigo-600]="activeTab === 'content'" [class.bg-indigo-50]="activeTab === 'content'"
+      [class.text-slate-500]="activeTab !== 'content'" [class.border-transparent]="activeTab !== 'content'" [class.hover:text-slate-800]="activeTab !== 'content'"
+      (click)="activeTab = 'content'">Content</button>
+    
+    <button class="flex-1 py-3 text-xs font-bold border-b-2"
+      [class.text-indigo-700]="activeTab === 'data'" [class.border-indigo-600]="activeTab === 'data'" [class.bg-indigo-50]="activeTab === 'data'"
+      [class.text-slate-500]="activeTab !== 'data'" [class.border-transparent]="activeTab !== 'data'" [class.hover:text-slate-800]="activeTab !== 'data'"
+      (click)="activeTab = 'data'">Data</button>
+
+    <button class="flex-1 py-3 text-xs font-bold border-b-2"
+      [class.text-indigo-700]="activeTab === 'style'" [class.border-indigo-600]="activeTab === 'style'" [class.bg-indigo-50]="activeTab === 'style'"
+      [class.text-slate-500]="activeTab !== 'style'" [class.border-transparent]="activeTab !== 'style'" [class.hover:text-slate-800]="activeTab !== 'style'"
+      (click)="activeTab = 'style'">Style</button>
+
+    <button class="flex-1 py-3 text-xs font-bold border-b-2"
+      [class.text-indigo-700]="activeTab === 'advanced'" [class.border-indigo-600]="activeTab === 'advanced'" [class.bg-indigo-50]="activeTab === 'advanced'"
+      [class.text-slate-500]="activeTab !== 'advanced'" [class.border-transparent]="activeTab !== 'advanced'" [class.hover:text-slate-800]="activeTab !== 'advanced'"
+      (click)="activeTab = 'advanced'">Advanced</button>
+  </div>
+
+  <!-- Settings Content Area -->
+  <div class="flex-1 overflow-y-auto p-5 flex flex-col gap-6">
+    
+    <ng-container *ngIf="activeTab === 'content'">
+      <div class="flex flex-col gap-4">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Content</label>
+        
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs text-slate-700 font-bold">Title</label>
+          <input type="text" [(ngModel)]="selectedItem['title']" (ngModelChange)="onSettingsChange()" class="w-full p-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 bg-white text-slate-800" placeholder="Enter title">
+        </div>
+        
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs text-slate-700 font-bold">Value</label>
+          <input type="text" [(ngModel)]="selectedItem['value']" (ngModelChange)="onSettingsChange()" class="w-full p-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 bg-white text-slate-800" placeholder="e.g. 1,000">
+        </div>
+      </div>
+
+      <div class="h-px w-full bg-slate-100"></div>
+
+      <div class="flex flex-col gap-4">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Layout Configuration</label>
+        
+        <div class="flex items-center gap-2">
+          <div class="flex-1 flex flex-col gap-1.5">
+            <label class="text-xs text-slate-700 font-bold">Cols (W)</label>
+            <input type="number" [(ngModel)]="selectedItem.cols" (ngModelChange)="onSettingsChange()" class="w-full p-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 bg-white text-slate-800">
+          </div>
+          <div class="flex-1 flex flex-col gap-1.5">
+            <label class="text-xs text-slate-700 font-bold">Rows (H)</label>
+            <input type="number" [(ngModel)]="selectedItem.rows" (ngModelChange)="onSettingsChange()" class="w-full p-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 bg-white text-slate-800">
+          </div>
+        </div>
+        
+        <div class="flex items-center justify-between mt-2">
+          <label class="text-xs text-slate-700 font-bold">Show Trend</label>
+          <div class="w-9 h-5 bg-indigo-500 rounded-full relative cursor-pointer">
+            <div class="w-4 h-4 bg-white rounded-full absolute top-0.5 right-0.5 shadow-sm"></div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeTab === 'data'">
+      <div class="flex flex-col gap-4">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Data Source</label>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs text-slate-700 font-bold">Metric</label>
+          <select class="w-full p-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500 bg-white text-slate-800">
+            <option>Total Employees</option>
+            <option>Attrition Rate</option>
+            <option>New Joiners</option>
+          </select>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeTab === 'style'">
+      <div class="flex flex-col gap-4">
+        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Appearance</label>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs text-slate-700 font-bold">Theme Style</label>
+          <div class="flex gap-2">
+            <button class="flex-1 py-1 text-xs border border-indigo-500 bg-indigo-50 text-indigo-700 rounded">Light</button>
+            <button class="flex-1 py-1 text-xs border border-slate-200 bg-white text-slate-600 rounded">Dark</button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+</div>
+
+<!-- Right Sidebar Empty State (when nothing is selected) -->
+<div class="w-80 h-full bg-slate-50 border-l border-slate-200 flex flex-col items-center justify-center p-6 text-center z-20" *ngIf="!selectedItem">
+  <div class="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center mb-4 text-slate-400">
+    <i class="pi pi-cog text-2xl"></i>
+  </div>
+  <h3 class="text-slate-600 font-bold text-sm mb-2">No Widget Selected</h3>
+  <p class="text-xs text-slate-500">Click on any widget in the canvas to view and edit its properties.</p>
+</div>

@@ -1,0 +1,354 @@
+<!-- Dashboard Builder UI -->
+<div class="flex flex-col h-full bg-slate-50 font-sans text-slate-800">
+  
+  <div class="flex flex-1 overflow-hidden relative">
+    
+    <!-- Left Sidebar: Widget Library -->
+    <div class="w-72 bg-white border-r border-slate-200 flex flex-col shadow-[4px_0_15px_rgba(0,0,0,0.02)] z-20">
+      <div class="p-5 border-b border-slate-100">
+        <h3 class="font-bold text-slate-800 text-base m-0 mb-1">Widget Library</h3>
+        <p class="text-xs text-slate-500 m-0">Drag & drop widgets to canvas</p>
+      </div>
+      <div class="p-4 border-b border-slate-100">
+        <div class="flex gap-4 text-xs font-semibold text-slate-500 mb-4 px-1">
+          <button class="text-indigo-600 border-b-2 border-indigo-600 pb-1">All</button>
+          <button class="hover:text-slate-800 pb-1 border-b-2 border-transparent">Data</button>
+          <button class="hover:text-slate-800 pb-1 border-b-2 border-transparent">Chart</button>
+          <button class="hover:text-slate-800 pb-1 border-b-2 border-transparent">Others</button>
+        </div>
+        <div class="relative">
+          <i class="pi pi-search absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+          <input type="text" placeholder="Search widgets..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-50 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4">
+        <div class="mb-6">
+          <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">Data Widgets</h4>
+          <div class="grid grid-cols-3 gap-3">
+            <div draggable="true" (dragstart)="dragStart($event, 'KPI')" class="flex flex-col items-center justify-center p-3 border border-slate-200 rounded-xl hover:border-indigo-400 hover:shadow-md cursor-grab bg-white transition-all">
+              <i class="pi pi-percentage text-indigo-500 text-xl mb-2"></i>
+              <span class="text-[10px] font-semibold text-slate-600 text-center leading-tight">KPI Card</span>
+            </div>
+            <div draggable="true" (dragstart)="dragStart($event, 'STAT')" class="flex flex-col items-center justify-center p-3 border border-slate-200 rounded-xl hover:border-indigo-400 hover:shadow-md cursor-grab bg-white transition-all">
+              <i class="pi pi-chart-bar text-emerald-500 text-xl mb-2"></i>
+              <span class="text-[10px] font-semibold text-slate-600 text-center leading-tight">Stat Card</span>
+            </div>
+            <div draggable="true" (dragstart)="dragStart($event, 'PROGRESS')" class="flex flex-col items-center justify-center p-3 border border-slate-200 rounded-xl hover:border-indigo-400 hover:shadow-md cursor-grab bg-white transition-all">
+              <i class="pi pi-spinner text-blue-500 text-xl mb-2"></i>
+              <span class="text-[10px] font-semibold text-slate-600 text-center leading-tight">Progress</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-6">
+          <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-1">Charts</h4>
+          <div class="grid grid-cols-3 gap-3">
+            <div draggable="true" (dragstart)="dragStart($event, 'AREA')" class="flex flex-col items-center justify-center p-3 border border-slate-200 rounded-xl hover:border-indigo-400 hover:shadow-md cursor-grab bg-white transition-all">
+              <i class="pi pi-chart-line text-purple-500 text-xl mb-2"></i>
+              <span class="text-[10px] font-semibold text-slate-600 text-center leading-tight">Area Chart</span>
+            </div>
+            <div draggable="true" (dragstart)="dragStart($event, 'DONUT')" class="flex flex-col items-center justify-center p-3 border border-slate-200 rounded-xl hover:border-indigo-400 hover:shadow-md cursor-grab bg-white transition-all">
+              <i class="pi pi-chart-pie text-orange-500 text-xl mb-2"></i>
+              <span class="text-[10px] font-semibold text-slate-600 text-center leading-tight">Donut Chart</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Canvas Area -->
+    <div class="flex-1 overflow-hidden relative flex flex-col bg-slate-50">
+      
+      <!-- Canvas Toolbar -->
+      <div class="h-14 bg-white/80 backdrop-blur border-b border-slate-200 px-6 flex items-center justify-between z-10">
+        <div>
+          <h3 class="font-bold text-slate-800 text-sm m-0">Dashboard Canvas</h3>
+          <p class="text-[11px] text-slate-500 m-0">Drag widgets, resize, and configure your dashboard</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-600">Grid</span>
+            <div class="w-8 h-4 bg-indigo-500 rounded-full relative cursor-pointer">
+              <div class="w-3 h-3 bg-white rounded-full absolute top-0.5 right-0.5 shadow-sm"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-600">Columns:</span>
+            <select class="text-xs border border-slate-200 rounded p-1"><option>12</option><option>24</option></select>
+          </div>
+          <div class="w-px h-6 bg-slate-200 mx-1"></div>
+          <button class="text-xs font-medium text-slate-600 flex items-center gap-1 hover:text-indigo-600"><i class="pi pi-undo"></i> Undo</button>
+          <button class="text-xs font-medium text-slate-400 flex items-center gap-1 cursor-not-allowed"><i class="pi pi-refresh"></i> Redo</button>
+        </div>
+      </div>
+
+      <!-- The Gridster Canvas -->
+      <div class="flex-1 overflow-auto relative p-6" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px;">
+        <gridster [options]="options" class="bg-transparent h-full w-full">
+          <gridster-item [item]="item" *ngFor="let item of dashboard" 
+            (click)="selectItem(item)"
+            [class.border-indigo-500]="selectedItem === item"
+            [class.shadow-md]="selectedItem === item"
+            class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden hover:border-indigo-300 transition-colors group cursor-pointer">
+            
+            <!-- Widget Header (Drag Handle) -->
+            <div class="h-8 border-b border-slate-100 flex items-center justify-between px-3 cursor-move bg-slate-50/50 opacity-0 group-hover:opacity-100 transition-opacity">
+              <i class="pi pi-arrows-alt text-slate-400 text-xs"></i>
+              <div class="flex gap-2">
+                <button class="text-slate-400 hover:text-indigo-600"><i class="pi pi-pencil text-xs"></i></button>
+                <button class="text-slate-400 hover:text-red-500" (click)="removeItem($event, item)"><i class="pi pi-trash text-xs"></i></button>
+              </div>
+            </div>
+            
+            <!-- Widget Content Rendering -->
+            <div class="flex-1 p-4 flex flex-col justify-between overflow-hidden">
+              
+              <!-- Case 1: KPI / STAT Cards -->
+              <ng-container *ngIf="item['type'] === 'KPI' || item['type'] === 'STAT'">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{item['title']}}</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-1 mb-0">{{item['value']}}</h2>
+                  </div>
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center" 
+                    [class.bg-indigo-50]="item['color'] === 'indigo'" [class.text-indigo-600]="item['color'] === 'indigo'"
+                    [class.bg-emerald-50]="item['color'] === 'emerald'" [class.text-emerald-600]="item['color'] === 'emerald'"
+                    [class.bg-red-50]="item['color'] === 'red'" [class.text-red-600]="item['color'] === 'red'"
+                    [class.bg-orange-50]="item['color'] === 'orange'" [class.text-orange-600]="item['color'] === 'orange'">
+                    <i [class]="item['icon'] || 'pi pi-chart-bar'" class="text-lg"></i>
+                  </div>
+                </div>
+                
+                <div class="flex items-center gap-1.5 text-xs font-medium mt-3" *ngIf="item['trend']">
+                  <span class="flex items-center font-bold" 
+                    [class.text-emerald-500]="item['trend'].startsWith('+')" 
+                    [class.text-rose-500]="item['trend'].startsWith('-')">
+                    <i class="pi mr-0.5 text-[10px]" 
+                      [class.pi-arrow-up]="item['trend'].startsWith('+')" 
+                      [class.pi-arrow-down]="item['trend'].startsWith('-')"></i>
+                    {{item['trend']}}
+                  </span>
+                  <span class="text-slate-400">{{item['trendText']}}</span>
+                </div>
+              </ng-container>
+
+              <!-- Case 2: Area / Line Charts (Employee Trend) -->
+              <ng-container *ngIf="item['type'] === 'AREA' || item['type'] === 'LINE'">
+                <div class="flex items-center justify-between mb-2">
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-800 m-0">{{item['title']}}</h4>
+                    <p class="text-[10px] text-slate-400 m-0">{{item['subtitle']}}</p>
+                  </div>
+                  <span class="text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Monthly</span>
+                </div>
+                
+                <!-- Mock SVG Line/Area Chart -->
+                <div class="flex-1 w-full relative mt-1 min-h-[120px]">
+                  <svg viewBox="0 0 300 120" class="w-full h-full">
+                    <defs>
+                      <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#6366f1" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#6366f1" stop-opacity="0.00"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Grid Lines -->
+                    <line x1="0" y1="30" x2="300" y2="30" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4"/>
+                    <line x1="0" y1="60" x2="300" y2="60" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4"/>
+                    <line x1="0" y1="90" x2="300" y2="90" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4"/>
+                    
+                    <!-- Area Path -->
+                    <path d="M 0 100 Q 40 80 80 90 T 160 50 T 240 30 T 300 40 L 300 120 L 0 120 Z" fill="url(#areaGrad)" />
+                    <!-- Line Path -->
+                    <path d="M 0 100 Q 40 80 80 90 T 160 50 T 240 30 T 300 40" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+                    
+                    <!-- Plot Dots -->
+                    <circle cx="80" cy="90" r="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                    <circle cx="160" cy="50" r="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                    <circle cx="240" cy="30" r="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                  </svg>
+                  
+                  <!-- Custom Axis Labels -->
+                  <div class="absolute bottom-0 left-0 right-0 flex justify-between px-1 text-[9px] font-semibold text-slate-400">
+                    <span>Jan</span>
+                    <span>Mar</span>
+                    <span>May</span>
+                    <span>Jul</span>
+                    <span>Sep</span>
+                    <span>Nov</span>
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- Case 3: Donut / Pie Charts (Department Distribution) -->
+              <ng-container *ngIf="item['type'] === 'DONUT' || item['type'] === 'PIE'">
+                <div class="flex items-center justify-between mb-2">
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-800 m-0">{{item['title']}}</h4>
+                    <p class="text-[10px] text-slate-400 m-0">{{item['subtitle']}}</p>
+                  </div>
+                </div>
+                
+                <div class="flex-1 flex items-center justify-between gap-4 mt-2">
+                  <!-- Mock Donut SVG -->
+                  <div class="w-24 h-24 flex-shrink-0 relative">
+                    <svg viewBox="0 0 100 100" class="w-full h-full transform -rotate-90">
+                      <!-- Grey base circle -->
+                      <circle cx="50" cy="50" r="36" fill="transparent" stroke="#f1f5f9" stroke-width="12" />
+                      <!-- Slice 1 (Engineering 45%) -->
+                      <circle cx="50" cy="50" r="36" fill="transparent" stroke="#4f46e5" stroke-width="12" stroke-dasharray="226" stroke-dashoffset="101" />
+                      <!-- Slice 2 (HR 15%) -->
+                      <circle cx="50" cy="50" r="36" fill="transparent" stroke="#06b6d4" stroke-width="12" stroke-dasharray="226" stroke-dashoffset="192" />
+                      <!-- Slice 3 (Finance 12%) -->
+                      <circle cx="50" cy="50" r="36" fill="transparent" stroke="#f59e0b" stroke-width="12" stroke-dasharray="226" stroke-dashoffset="219" />
+                    </svg>
+                    <!-- Center Counter -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span class="text-sm font-bold text-slate-800">1,248</span>
+                      <span class="text-[8px] text-slate-400 uppercase font-semibold">Staff</span>
+                    </div>
+                  </div>
+                  
+                  <!-- Legend Grid -->
+                  <div class="flex-1 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[10px] font-semibold text-slate-600">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#4f46e5]"></span>
+                      <span class="truncate">Eng (45%)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#06b6d4]"></span>
+                      <span class="truncate">HR (15%)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>
+                      <span class="truncate">Fin (12%)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#ec4899]"></span>
+                      <span class="truncate">Sales (10%)</span>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- Case 4: Lists (Recent Joiners) -->
+              <ng-container *ngIf="item['type'] === 'LIST'">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-800 m-0">{{item['title']}}</h4>
+                    <p class="text-[10px] text-slate-400 m-0">{{item['subtitle']}}</p>
+                  </div>
+                </div>
+                
+                <div class="flex-1 flex flex-col gap-2.5 overflow-hidden">
+                  <div class="flex items-center justify-between text-[11px] font-medium border-b border-slate-100 pb-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center font-bold text-xs">RS</div>
+                      <div>
+                        <div class="font-bold text-slate-700">Rohit Sharma</div>
+                        <div class="text-[9px] text-slate-400">Software Engineer</div>
+                      </div>
+                    </div>
+                    <span class="text-slate-400">May 28</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] font-medium border-b border-slate-100 pb-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xs">MW</div>
+                      <div>
+                        <div class="font-bold text-slate-700">Mike Wilson</div>
+                        <div class="text-[9px] text-slate-400">Product Manager</div>
+                      </div>
+                    </div>
+                    <span class="text-slate-400">May 27</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] font-medium">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-xs">PS</div>
+                      <div>
+                        <div class="font-bold text-slate-700">Priya Sharma</div>
+                        <div class="text-[9px] text-slate-400">UX Designer</div>
+                      </div>
+                    </div>
+                    <span class="text-slate-400">May 25</span>
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- Case 5: Circular Progress (Leave Summary) -->
+              <ng-container *ngIf="item['type'] === 'PROGRESS'">
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="text-sm font-bold text-slate-800 m-0">{{item['title']}}</h4>
+                </div>
+                
+                <div class="flex-1 flex flex-col items-center justify-center">
+                  <div class="w-20 h-20 relative flex items-center justify-center">
+                    <svg viewBox="0 0 36 36" class="w-full h-full transform -rotate-90">
+                      <path class="text-slate-100" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="text-indigo-600" stroke-width="3" stroke-dasharray="71, 100" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span class="text-base font-bold text-slate-800">71%</span>
+                      <span class="text-[8px] text-slate-400 font-semibold uppercase">Approved</span>
+                    </div>
+                  </div>
+                  
+                  <div class="flex gap-4 mt-3 text-[10px] font-semibold text-slate-500">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-600"></span> 102 Approved</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-300"></span> 32 Pending</span>
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- Case 6: Timeline (Upcoming Birthdays) -->
+              <ng-container *ngIf="item['type'] === 'TIMELINE'">
+                <div class="flex items-center justify-between mb-2">
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-800 m-0">{{item['title']}}</h4>
+                    <p class="text-[10px] text-slate-400 m-0">{{item['subtitle']}}</p>
+                  </div>
+                  <i class="pi pi-gift text-indigo-500 text-sm"></i>
+                </div>
+                
+                <div class="flex-1 flex flex-col gap-2.5 overflow-hidden mt-1">
+                  <div class="flex items-center gap-2.5 text-[11px] font-medium border-l-2 border-indigo-200 pl-3 relative">
+                    <div class="w-2.5 h-2.5 rounded-full bg-indigo-600 absolute -left-[6px] top-[10px] border border-white"></div>
+                    <div class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-[10px]">AM</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-slate-700 truncate">Arjun Mehta</div>
+                      <div class="text-[8px] text-indigo-500 font-bold">Tomorrow • 28 Years</div>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-center gap-2.5 text-[11px] font-medium border-l-2 border-slate-100 pl-3 relative">
+                    <div class="w-2.5 h-2.5 rounded-full bg-slate-300 absolute -left-[6px] top-[10px] border border-white"></div>
+                    <div class="w-6 h-6 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center font-bold text-[10px]">VR</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-slate-700 truncate">Vikram Rao</div>
+                      <div class="text-[8px] text-slate-400">June 1 • 32 Years</div>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-center gap-2.5 text-[11px] font-medium pl-3 relative">
+                    <div class="w-2.5 h-2.5 rounded-full bg-slate-300 absolute -left-[4px] top-[10px] border border-white"></div>
+                    <div class="w-6 h-6 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center font-bold text-[10px]">SP</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-slate-700 truncate">Sneha Patil</div>
+                      <div class="text-[8px] text-slate-400">June 5 • 26 Years</div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+            </div>
+
+          </gridster-item>
+        </gridster>
+      </div>
+    </div>
+
+    <!-- Right Settings Sidebar -->
+    <app-widget-settings-panel 
+      [selectedItem]="selectedItem" 
+      (closePanel)="selectedItem = null" 
+      (settingsChanged)="changedOptions()">
+    </app-widget-settings-panel>
+  </div>
+</div>

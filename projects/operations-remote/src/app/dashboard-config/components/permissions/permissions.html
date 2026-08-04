@@ -1,0 +1,83 @@
+<div class="p-6 bg-slate-50 h-full overflow-y-auto flex justify-center">
+  <div class="w-full max-w-4xl bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+    <!-- Header -->
+    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800 m-0">Permissions Matrix</h2>
+        <p class="text-xs text-slate-500 m-0 mt-0.5">Configure widget level security permissions for selected role</p>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg text-xs font-semibold text-slate-500">
+        <span class="px-2.5 py-1">Layout</span>
+        <span class="px-2.5 py-1">Widgets</span>
+        <span class="px-2.5 py-1">Data & Filters</span>
+        <span class="px-2.5 py-1 bg-white text-indigo-700 rounded shadow-sm">Permissions</span>
+      </div>
+    </div>
+
+    <!-- Select Role dropdown section -->
+    <div class="px-6 pt-6 pb-2 flex items-center gap-3">
+      <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Select Role:</span>
+      <select [(ngModel)]="selectedRole" class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 outline-none cursor-pointer">
+        <option *ngFor="let role of roles" [value]="role">{{role}}</option>
+      </select>
+    </div>
+
+    <!-- Table -->
+    <div class="flex-1 p-6 pt-2">
+      <div class="border border-slate-100 rounded-xl overflow-hidden">
+        <table class="w-full border-collapse text-left text-xs font-semibold text-slate-600">
+          <thead>
+            <tr class="bg-slate-50/75 border-b border-slate-100 text-slate-400 uppercase tracking-wider text-[10px]">
+              <th class="p-4 pl-6">Widget Name</th>
+              <th class="p-4 text-center">View</th>
+              <th class="p-4 text-center">Edit</th>
+              <th class="p-4 text-center">Delete</th>
+              <th class="p-4 text-center">Export</th>
+              <th class="p-4 text-center pr-6">Drill Down</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr *ngFor="let item of permissions; let i = index" class="hover:bg-slate-50/50 transition-colors">
+              <td class="p-4 pl-6 font-bold text-slate-800">{{item.widget}}</td>
+              <!-- View Checkbox -->
+              <td class="p-4 text-center">
+                <input type="checkbox" [checked]="item.view" (change)="togglePermission(i, 'view')" 
+                  class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+              </td>
+              <!-- Edit Checkbox -->
+              <td class="p-4 text-center">
+                <input type="checkbox" [checked]="item.edit" (change)="togglePermission(i, 'edit')" 
+                  class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+              </td>
+              <!-- Delete Checkbox -->
+              <td class="p-4 text-center">
+                <input type="checkbox" [checked]="item.delete" (change)="togglePermission(i, 'delete')" 
+                  class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+              </td>
+              <!-- Export Checkbox -->
+              <td class="p-4 text-center">
+                <input type="checkbox" [checked]="item.export" (change)="togglePermission(i, 'export')" 
+                  class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+              </td>
+              <!-- Drill Down Checkbox -->
+              <td class="p-4 text-center pr-6">
+                <input type="checkbox" [checked]="item.drillDown" (change)="togglePermission(i, 'drillDown')" 
+                  class="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="p-6 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+      <button class="px-5 py-2 text-xs font-bold rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 transition-all shadow-sm">
+        Back
+      </button>
+      <button class="px-5 py-2 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-md flex items-center gap-2">
+        Publish Dashboard <i class="pi pi-check text-[10px]"></i>
+      </button>
+    </div>
+  </div>
+</div>

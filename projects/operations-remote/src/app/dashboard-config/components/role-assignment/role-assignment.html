@@ -1,0 +1,63 @@
+<div class="p-6 bg-slate-50 h-full overflow-y-auto flex justify-center">
+  <div class="w-full max-w-4xl bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+    <!-- Header -->
+    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-slate-800 m-0">Role Assignment</h2>
+        <p class="text-xs text-slate-500 m-0 mt-0.5">Assign this dashboard view to specific user roles</p>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg text-xs font-semibold text-slate-500">
+        <span class="px-2.5 py-1">Layout</span>
+        <span class="px-2.5 py-1">Widgets</span>
+        <span class="px-2.5 py-1">Data & Filters</span>
+        <span class="px-2.5 py-1 bg-white text-indigo-700 rounded shadow-sm">Role Assignment</span>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="flex-1 p-6">
+      <div class="border border-slate-100 rounded-xl overflow-hidden">
+        <table class="w-full border-collapse text-left text-xs font-semibold text-slate-600">
+          <thead>
+            <tr class="bg-slate-50/75 border-b border-slate-100 text-slate-400 uppercase tracking-wider text-[10px]">
+              <th class="p-4 pl-6">Role Name</th>
+              <th class="p-4">Users</th>
+              <th class="p-4">Status</th>
+              <th class="p-4 text-center pr-6 w-28">Assign</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr *ngFor="let role of roles; let i = index" class="hover:bg-slate-50/50 transition-colors">
+              <td class="p-4 pl-6 font-bold text-slate-800">{{role.name}}</td>
+              <td class="p-4 text-slate-500">{{role.users | number}}</td>
+              <td class="p-4">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  {{role.status}}
+                </span>
+              </td>
+              <td class="p-4 text-center pr-6">
+                <div class="flex justify-center">
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" [checked]="role.assigned" (change)="toggleAssignment(i)" class="sr-only peer">
+                    <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                  </label>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="p-6 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+      <button class="px-5 py-2 text-xs font-bold rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 transition-all shadow-sm">
+        Cancel
+      </button>
+      <button class="px-5 py-2 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-md flex items-center gap-2">
+        Next: Permissions <i class="pi pi-arrow-right text-[10px]"></i>
+      </button>
+    </div>
+  </div>
+</div>

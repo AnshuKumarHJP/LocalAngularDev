@@ -53,6 +53,10 @@ export const routes: Routes = [
       {
         path: 'import',
         loadComponent: () => loadRemoteModule('operations', './ImportMaster').then(m => m.ImportMasterComponent)
+      },
+      {
+        path: 'dashboard-builder',
+        loadChildren: () => loadRemoteModule('operations', './DashboardBuilderRoutes').then(m => m.routes)
       }
     ]
   },

@@ -24,6 +24,18 @@ export class SidebarComponent implements OnInit, OnDestroy {
   
   menuItems = signal([
     { id: 1, label: 'Dashboard', icon: 'pi pi-home', route: '/dashboard' },
+    { 
+      id: 2, 
+      label: 'Dashboard Builder', 
+      icon: 'pi pi-cog', 
+      children: [
+        { id: 21, label: 'Layout', icon: 'pi pi-desktop', route: '/dashboard-builder/layout' },
+        { id: 22, label: 'Widgets', icon: 'pi pi-box', route: '/dashboard-builder/widgets' },
+        { id: 23, label: 'Data & Filters', icon: 'pi pi-database', route: '/dashboard-builder/data-filters' },
+        { id: 24, label: 'Role Assignment', icon: 'pi pi-users', route: '/dashboard-builder/role-assignment' },
+        { id: 25, label: 'Permissions', icon: 'pi pi-lock', route: '/dashboard-builder/permissions' }
+      ]
+    },
     { id: 11, label: 'Employee Master', icon: 'pi pi-users', route: '/emp-master' },
     { id: 12, label: 'Attrition Analysis', icon: 'pi pi-chart-line', route: '/attrition-analysis' },
     { id: 13, label: 'Retention', icon: 'pi pi-star', route: '/retention' },

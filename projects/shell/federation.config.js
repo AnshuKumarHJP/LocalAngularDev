@@ -16,5 +16,6 @@ module.exports = withNativeFederation({
     'rxjs/fetch',
     'rxjs/testing',
     'rxjs/webSocket',
+    '@local-angular-dev/shared-lib',
   ]
 });

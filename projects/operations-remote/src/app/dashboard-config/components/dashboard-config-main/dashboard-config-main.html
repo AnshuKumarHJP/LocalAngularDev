@@ -1,0 +1,40 @@
+<div class="dashboard-config-container">
+  <!-- Top Navigation Header - Row 1 (Title and Actions) -->
+  <header class="config-header">
+    <div class="header-left">
+      <div class="app-brand">
+        <div class="brand-logo">
+          <i class="pi pi-th-large"></i>
+        </div>
+        <div class="brand-text">
+          <h1>Dashboard Configuration</h1>
+          <p>Drag, drop and customize dashboards for different roles</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <div class="role-selector">
+        <span class="label">Role</span>
+        <select class="custom-select">
+          <option>HR Manager</option>
+          <option>Employee</option>
+          <option>Super Admin</option>
+        </select>
+      </div>
+      <div class="device-preview">
+        <button class="device-btn active" title="Desktop View"><i class="pi pi-desktop"></i></button>
+        <button class="device-btn" title="Tablet View"><i class="pi pi-tablet"></i></button>
+        <button class="device-btn" title="Mobile View"><i class="pi pi-mobile"></i></button>
+      </div>
+      <button class="btn-outline"><i class="pi pi-eye"></i> Preview</button>
+      <button class="btn-outline"><i class="pi pi-save"></i> Save Draft</button>
+      <button class="btn-primary">Publish <i class="pi pi-angle-down"></i></button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="config-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
