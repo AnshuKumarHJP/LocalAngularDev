@@ -1,40 +1,180 @@
-<div class="dashboard-config-container">
-  <!-- Top Navigation Header - Row 1 (Title and Actions) -->
-  <header class="config-header">
-    <div class="header-left">
-      <div class="app-brand">
-        <div class="brand-logo">
-          <i class="pi pi-th-large"></i>
-        </div>
-        <div class="brand-text">
-          <h1>Dashboard Configuration</h1>
-          <p>Drag, drop and customize dashboards for different roles</p>
-        </div>
+<div class="h-screen overflow-hidden bg-[#f8fafc] text-slate-800 font-sans flex flex-col relative">
+
+  <!-- Premium Toast Notification Alert -->
+  <div 
+    *ngIf="showToast()"
+    class="fixed top-5 right-5 bg-emerald-600 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 z-[100] transition-all duration-300 animate-slide-in">
+    <div class="w-8 h-8 rounded-full bg-emerald-500/50 flex items-center justify-center text-white">
+      <i class="pi pi-check text-sm font-bold"></i>
+    </div>
+    <div>
+      <span class="text-sm font-bold block">Layout Saved Successfully</span>
+      <span class="text-[11px] text-emerald-100 font-medium">Your customized role layout has been auto-applied.</span>
+    </div>
+  </div>
+
+  <!-- Top Action Header -->
+  <div class="bg-white border-b border-slate-200 px-6 py-3.5 flex justify-between items-center shadow-sm z-10 relative">
+    <div class="flex items-center space-x-3 shrink-0">
+      <div>
+        <h1 class="text-base font-bold text-slate-900 tracking-tight">Dashboard Configuration</h1>
+        <p class="text-[11px] text-slate-500 font-medium mt-0.5">Design and customize dashboards for different roles</p>
       </div>
     </div>
     
-    <div class="header-right">
-      <div class="role-selector">
-        <span class="label">Role</span>
-        <select class="custom-select">
-          <option>HR Manager</option>
-          <option>Employee</option>
-          <option>Super Admin</option>
-        </select>
-      </div>
-      <div class="device-preview">
-        <button class="device-btn active" title="Desktop View"><i class="pi pi-desktop"></i></button>
-        <button class="device-btn" title="Tablet View"><i class="pi pi-tablet"></i></button>
-        <button class="device-btn" title="Mobile View"><i class="pi pi-mobile"></i></button>
-      </div>
-      <button class="btn-outline"><i class="pi pi-eye"></i> Preview</button>
-      <button class="btn-outline"><i class="pi pi-save"></i> Save Draft</button>
-      <button class="btn-primary">Publish <i class="pi pi-angle-down"></i></button>
-    </div>
-  </header>
+    <div class="flex items-center space-x-5 shrink-0">
 
-  <!-- Main Content Area -->
-  <main class="config-content">
-    <router-outlet></router-outlet>
-  </main>
+      <!-- Device Toggles -->
+      <div class="flex items-center bg-slate-50 p-1 rounded-lg border border-slate-200/80 shadow-inner">
+        <button 
+          (click)="viewMode.set('desktop')"
+          class="p-1.5 rounded transition-all flex items-center justify-center text-lg w-8 h-8 cursor-pointer"
+          [class.bg-white]="viewMode() === 'desktop'"
+          [class.text-indigo-600]="viewMode() === 'desktop'"
+          [class.shadow-sm]="viewMode() === 'desktop'"
+          [class.text-slate-400]="viewMode() !== 'desktop'">
+          <i class="pi pi-desktop"></i>
+        </button>
+        <button 
+          (click)="viewMode.set('tablet')"
+          class="p-1.5 rounded transition-all flex items-center justify-center text-lg w-8 h-8 cursor-pointer"
+          [class.bg-white]="viewMode() === 'tablet'"
+          [class.text-indigo-600]="viewMode() === 'tablet'"
+          [class.shadow-sm]="viewMode() === 'tablet'"
+          [class.text-slate-400]="viewMode() !== 'tablet'">
+          <i class="pi pi-tablet"></i>
+        </button>
+        <button 
+          (click)="viewMode.set('mobile')"
+          class="p-1.5 rounded transition-all flex items-center justify-center text-lg w-8 h-8 cursor-pointer"
+          [class.bg-white]="viewMode() === 'mobile'"
+          [class.text-indigo-600]="viewMode() === 'mobile'"
+          [class.shadow-sm]="viewMode() === 'mobile'"
+          [class.text-slate-400]="viewMode() !== 'mobile'">
+          <i class="pi pi-mobile"></i>
+        </button>
+      </div>
+
+      <div class="w-px h-6 bg-slate-200"></div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button 
+          (click)="togglePreview()"
+          class="px-4 py-2 text-[12px] font-bold text-slate-700 bg-white border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <i class="pi pi-eye"></i> Preview
+        </button>
+        <button 
+          (click)="saveLayout()"
+          class="px-4 py-2 text-[12px] font-bold text-slate-700 bg-white border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50 transition-colors flex items-center gap-1.5 cursor-pointer">
+          <i class="pi pi-save"></i> Save Draft
+        </button>
+        
+        <div class="relative flex">
+          <button 
+            class="px-4 py-2 text-[12px] font-bold text-white bg-indigo-600 border border-indigo-600 rounded-l-lg shadow-sm hover:bg-indigo-700 transition-colors flex items-center gap-1.5 cursor-pointer">
+            Publish
+          </button>
+          <button 
+            class="px-2 py-2 text-[12px] font-bold text-white bg-indigo-700 border border-indigo-700 rounded-r-lg shadow-sm hover:bg-indigo-800 transition-colors flex items-center justify-center cursor-pointer border-l-indigo-500">
+            <i class="pi pi-angle-down"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workspace Container (Layout Designer) -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <!-- Left Sidebar Slide Container -->
+    <div 
+      [class.w-72]="showLibrary()"
+      [class.opacity-100]="showLibrary()"
+      [class.w-0]="!showLibrary()"
+      [class.opacity-0]="!showLibrary()"
+      [class.border-r]="showLibrary()"
+      class="absolute md:static left-0 top-0 bottom-0 bg-white border-slate-200 flex flex-col z-[60] shadow-2xl md:shadow-sm h-full overflow-hidden transition-all duration-300 ease-in-out shrink-0">
+      <app-widget-library
+        class="w-72 flex flex-col h-full min-h-0 shrink-0"
+        [libraryCategory]="libraryCategory()"
+        [libraryCategories]="libraryCategories"
+        [filteredLibraryWidgets]="filteredLibraryWidgets"
+        (setCategory)="libraryCategory.set($event)"
+        (addWidget)="addWidgetToCanvas($event)"
+        (libraryDragStart)="onLibraryDragStart($event)"
+        (closeLibrary)="showLibrary.set(false)">
+      </app-widget-library>
+    </div>
+
+    <app-layout-canvas
+      class="flex-1 flex flex-col min-w-0 h-full"
+      [canvasWidgets]="canvasWidgets()"
+      [selectedWidget]="selectedWidget()"
+      [selectedWidgetIds]="selectedWidgetIds()"
+      [viewMode]="viewMode()"
+      [showGrid]="showGrid()"
+      [canvasPadding]="canvasPadding()"
+      [canvasGap]="canvasGap()"
+      [canvasBg]="canvasBg()"
+      [libraryWidgets]="libraryWidgets"
+      [showLibrary]="showLibrary()"
+      [showSettings]="showSettings()"
+      (selectWidget)="selectWidget($event.widget, $event.event)"
+      (removeWidget)="removeWidget($event)"
+      (dragStart)="onDragStart($event)"
+      (drop)="onDrop($event)"
+      (quickAddWidget)="addWidgetToCanvas($event)"
+      (toggleLibrary)="showLibrary.set(!showLibrary())"
+      (toggleSettings)="showSettings.set(!showSettings())"
+      (toggleGrid)="showGrid.set(!showGrid())"
+      (viewModeChange)="viewMode.set($event)">
+    </app-layout-canvas>
+
+    <!-- Right Sidebar Slide Container -->
+    <div 
+      [class.w-[360px]]="showSettings()"
+      [class.opacity-100]="showSettings()"
+      [class.w-0]="!showSettings()"
+      [class.opacity-0]="!showSettings()"
+      [class.border-l]="showSettings()"
+      class="absolute md:static right-0 top-0 bottom-0 bg-white border-slate-200 flex flex-col z-[60] shadow-2xl md:shadow-sm h-full overflow-hidden transition-all duration-300 ease-in-out shrink-0">
+      <app-widget-settings
+        class="w-[360px] block h-full shrink-0"
+        [selectedWidget]="selectedWidget()"
+        [settingsTab]="settingsTab()"
+        [settingsTabs]="settingsTabs"
+        [availableIcons]="availableIcons"
+        [dataSources]="dataSources"
+        [metricsList]="metricsList"
+        [widthOptions]="widthOptions"
+        [canvasPadding]="canvasPadding()"
+        [canvasGap]="canvasGap()"
+        [canvasBg]="canvasBg()"
+        (settingsTabChange)="settingsTab.set($event)"
+        (removeWidget)="removeWidget($event)"
+        (ungroupWidget)="ungroupWidget($event)"
+        (closeSettings)="showSettings.set(false)"
+        (canvasPaddingChange)="canvasPadding.set($event)"
+        (canvasGapChange)="canvasGap.set($event)"
+        (canvasBgChange)="canvasBg.set($event)">
+      </app-widget-settings>
+    </div>
+
+  </div>
+
+  <!-- Bottom Tip Footer Status Bar -->
+  <div class="bg-white border-t border-slate-200 px-8 py-3 flex justify-between items-center text-[11px] text-slate-500 font-medium">
+    <div class="flex items-center space-x-2 w-1/3">
+      <i class="pi pi-lightbulb text-amber-500 text-sm"></i>
+      <span><strong>Tip:</strong> Drag, drop and resize widgets. Use grid toggle for precise alignment.</span>
+    </div>
+    <div class="w-1/3 text-center">
+      <span>Changes will apply to all users with this role.</span>
+    </div>
+    <div class="w-1/3 flex justify-end">
+      <span>Need help? <a href="#" class="text-indigo-600 font-bold hover:underline ml-0.5">View Documentation <i class="pi pi-external-link text-[9px] ml-0.5"></i></a></span>
+    </div>
+  </div>
+
 </div>

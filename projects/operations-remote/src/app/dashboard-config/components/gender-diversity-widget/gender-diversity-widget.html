@@ -1,0 +1,64 @@
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-full transition-all duration-300 flex flex-col diversity-card" [ngClass]="layout">
+  <h3 class="card-title text-lg font-bold">Gender Diversity</h3>
+  
+  @if (!isWidgetLoading) {
+  <div class="flex flex-grow"
+       [ngClass]="layout === 'horizontal' ? 'flex-row flex-wrap items-center justify-center gap-6 w-full' : 'flex-col items-center mt-2'">
+    
+    <!-- Chart Section -->
+    <div class="chart-wrapper shrink-0">
+      <div class="relative z-10">
+        <p-chart type="doughnut" [data]="pChartData" [options]="chartOptions" height="156px" width="156px"></p-chart>
+      </div>
+      <div class="chart-center z-0">
+        <span class="total-number">{{ chartData?.totEmp }}</span>
+        <span class="total-label">Total Employees</span>
+      </div>
+    </div>
+    
+    <!-- Status Cards Section -->
+    <div class="status-cards"
+         [ngClass]="layout === 'horizontal' ? 'flex flex-col gap-2.5 flex-grow' : 'flex flex-row gap-3 w-full justify-between mt-4'">
+      
+      <!-- Dynamic Cards -->
+      <div *ngFor="let item of chartData?.datasets" class="status-card" [ngClass]="[layout === 'horizontal' ? 'flex justify-between items-center w-full px-4 py-2.5' : 'flex flex-col items-center text-center p-2.5 flex-grow', item.label.toLowerCase()]">
+        <p class="label mb-0 flex items-center gap-1 justify-center">
+          <i class="pi text-[11px]" [ngClass]="{'pi-mars': item.label.toLowerCase() === 'male', 'pi-venus': item.label.toLowerCase() === 'female', 'pi-user': item.label.toLowerCase() === 'others'}"></i> {{ item.label }}
+        </p>
+        <p class="value mb-0 font-bold">
+          {{ item.value }} <span class="percentage text-xs opacity-75 font-normal">({{ getPercentage(item.value) }}%)</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+  } @else {
+  <!-- Skeleton Loader -->
+  <div class="flex flex-grow"
+       [ngClass]="layout === 'horizontal' ? 'flex-row flex-wrap items-center justify-center gap-6 w-full' : 'flex-col items-center mt-2'">
+    
+    <!-- Chart Skeleton -->
+    <div class="chart-wrapper shrink-0 flex items-center justify-center" style="width: 156px; height: 156px;">
+      <p-skeleton shape="circle" size="156px"></p-skeleton>
+    </div>
+    
+    <!-- Status Cards Skeleton -->
+    <div class="status-cards w-full"
+         [ngClass]="layout === 'horizontal' ? 'flex flex-col gap-2.5 flex-grow' : 'flex flex-row gap-3 justify-between mt-4'">
+      
+      <div class="status-card border border-gray-100" [ngClass]="layout === 'horizontal' ? 'flex justify-between items-center w-full px-4 py-2.5' : 'flex flex-col items-center p-2.5 flex-grow'">
+        <p-skeleton width="40px" height="15px" [styleClass]="layout === 'horizontal' ? '' : 'mb-2'"></p-skeleton>
+        <p-skeleton width="50px" height="20px"></p-skeleton>
+      </div>
+      <div class="status-card border border-gray-100" [ngClass]="layout === 'horizontal' ? 'flex justify-between items-center w-full px-4 py-2.5' : 'flex flex-col items-center p-2.5 flex-grow'">
+        <p-skeleton width="40px" height="15px" [styleClass]="layout === 'horizontal' ? '' : 'mb-2'"></p-skeleton>
+        <p-skeleton width="50px" height="20px"></p-skeleton>
+      </div>
+      <div class="status-card border border-gray-100" [ngClass]="layout === 'horizontal' ? 'flex justify-between items-center w-full px-4 py-2.5' : 'flex flex-col items-center p-2.5 flex-grow'">
+        <p-skeleton width="40px" height="15px" [styleClass]="layout === 'horizontal' ? '' : 'mb-2'"></p-skeleton>
+        <p-skeleton width="50px" height="20px"></p-skeleton>
+      </div>
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,61 @@
+<div class="metrics-bar-container relative transition-all duration-300 z-40 group"
+     [ngClass]="isCollapsed ? 'collapsed-mode shadow-md' : 'expanded-mode w-full'">
+     
+  <!-- Left Scroll Button -->
+  <button (click)="scrollLeft()" 
+          [class.disabled]="!showLeftArrow"
+          class="scroll-btn btn-left">
+    <i class="pi pi-chevron-left text-sm"></i>
+  </button>
+
+  <div #scrollContainer 
+       (scroll)="checkScroll()"
+       class="metrics-cards-row flex gap-3 overflow-x-auto mx-[12px] scrollbar-hide py-1 scroll-smooth">
+    <div *ngFor="let item of items"
+         class="metric-card-item gap-y-6 flex-1 min-w-[150px] flex-shrink-0 transition-all duration-300 cursor-pointer rounded-lg flex flex-col justify-between border"
+         [ngClass]="{
+           'shadow-sm': selectedCode === item.code,
+           'text-white': selectedCode === item.code,
+           'text-color-secondary': selectedCode !== item.code
+         }"
+         [style.background-color]="selectedCode === item.code ? (item.code === 'ALL' ? '#4aa4ff' : item.color) : '#ffffff'"
+         [style.border-color]="selectedCode === item.code ? 'transparent' : 'var(--p-content-border-color, #e2e8f0)'"
+         (click)="selectItem(item.code)">
+      
+      <!-- Top Section (Badge/Label) -->
+      <div class="card-header flex items-center justify-start transition-all duration-300">
+        <span class="badge text-[11px] font-semibold px-2 py-0.5 rounded-md transition-all duration-300 shadow-sm"
+              [style.background-color]="selectedCode === item.code ? '#ffffff' : (item.code === 'ALL' ? '#e0f2fe' : item.color + '25')"
+              [style.color]="selectedCode === item.code ? (item.code === 'ALL' ? '#4aa4ff' : item.color) : (item.code === 'ALL' ? '#0369a1' : item.color)">
+          {{ item.label }}
+        </span>
+      </div>
+      
+      <!-- Bottom Section (Details - Locations & Employees) -->
+      <div class="card-details flex justify-between items-center transition-all duration-300"
+           [class.hidden-details]="isCollapsed"
+           [ngClass]="selectedCode === item.code ? 'text-white' : 'text-[#59596C]'">
+        <!-- Locations -->
+        <div class="flex items-center gap-1.5 text-xs">
+          <i class="pi pi-map-marker text-[13px]"
+             [ngClass]="selectedCode === item.code ? 'opacity-90' : 'text-[#9CA3AF]'"></i>
+          <span class="font-medium">{{ item.locationsCount }}</span>
+        </div>
+        <!-- Employees -->
+        <div class="flex items-center gap-1.5 text-xs">
+          <i class="pi pi-users text-[15px]"
+             [ngClass]="selectedCode === item.code ? 'opacity-90' : 'text-[#9CA3AF]'"></i>
+          <span class="font-medium">{{ item.employeesCount }}</span>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Right Scroll Button -->
+  <button (click)="scrollRight()" 
+          [class.disabled]="!showRightArrow"
+          class="scroll-btn btn-right">
+    <i class="pi pi-chevron-right text-sm"></i>
+  </button>
+</div>

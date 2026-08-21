@@ -1,0 +1,205 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.metrics-bar-container {
+  border-radius: var(--border-radius-xl, 12px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+
+  &.expanded-mode {
+    background: transparent;
+    padding: 0;
+  }
+
+  &.collapsed-mode {
+    background-image: url('/assets/images/dashboard/top-bg.png');
+    background-size: 120% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100px; // Fixed height for the sticky bar container
+    display: flex;
+    align-items: center; // Vertically center the cards row perfectly
+    padding: 0; // Symmetrical space handled by height & flex centering
+    border-radius: 0;
+    position: fixed;
+    top: 40px; // header height offset
+    left: 0; // Default for mobile/tablet viewports
+    right: 0;
+    width: auto;
+    z-index: 998; // Ensure it stacks above page widgets (which may be z-10/z-20) but below header (999)
+
+    // Account for sidebar on desktop
+    @media (min-width: 769px) {
+      left: 64px; // collapsed sidebar width offset
+      // Transition margin-left if sidebar expands/collapses
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1), left 0.25s ease;
+    }
+  }
+}
+
+// Global layout adjusts left offset when sidebar is open (desktop only)
+:host-context(.sidebar-open) .metrics-bar-container.collapsed-mode {
+  @media (min-width: 769px) {
+    left: 220px;
+  }
+}
+
+// Cards row
+.metrics-cards-row {
+  display: flex;
+  align-items: center;
+  /* Vertically center the cards inside the row */
+
+  .expanded-mode & {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .collapsed-mode & {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  &::-webkit-scrollbar {
+    display: none; // Safari and Chrome
+  }
+
+  -ms-overflow-style: none; // IE and Edge
+}
+
+// Individual card item
+.metric-card-item {
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+
+  // Transition heights, paddings, styles
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  .expanded-mode & {
+    height: 94px;
+    padding: 12px 14px;
+  }
+
+  .collapsed-mode & {
+    height: 45px;
+    padding: 0 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Vertically center the badge */
+    align-items: center;
+    /* Center the badge horizontally */
+    border-radius: 8px;
+  }
+}
+
+// Active and Inactive Card States
+.active-card {
+  .card-details {
+    color: inherit;
+  }
+}
+
+.inactive-card {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Details visibility transitions
+.card-details {
+  opacity: 1;
+  max-height: 40px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+
+  .collapsed-mode & {
+    display: none !important;
+    /* Prevent spacing distortion in collapsed mode */
+  }
+
+  &.hidden-details {
+    opacity: 0;
+    max-height: 0;
+    margin-top: 0;
+    pointer-events: none;
+  }
+}
+
+// Card header centering adjustment in collapsed mode
+.card-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  /* Left-aligned badge as in mockup */
+  align-items: center;
+
+  .collapsed-mode & {
+    margin: 0;
+    // justify-content: center;
+  }
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999 !important;
+  /* Force to top */
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.8) !important;
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  /* Hidden by default, show on container hover */
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: all 0.3s ease-in-out;
+
+  .metrics-bar-container:hover & {
+    opacity: 1 !important;
+    pointer-events: auto;
+
+    &.disabled {
+      opacity: 0.5 !important;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+  }
+
+  &:hover {
+    background: rgba(15, 23, 42, 1) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  &:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  &.btn-left {
+    left: 0px !important;
+
+    .collapsed-mode & {
+      left: 10px !important;
+    }
+  }
+
+  &.btn-right {
+    right: 0px !important;
+    .collapsed-mode & {
+      right: 10px !important;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { Component, inject, CUSTOM_ELEMENTS_SCHEMA, HostListener, ViewChild } from '@angular/core';
+import { Component, inject, CUSTOM_ELEMENTS_SCHEMA, HostListener, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Button } from 'primeng/button';
 import { Select } from 'primeng/select';
@@ -18,12 +18,12 @@ import { ThemeSettingsComponent } from '../theme-settings/theme-settings.compone
   styleUrl: './header.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   globalStore = inject(GlobalStoreService);
   
   showBackButton = false;
   pageTitle$ = of('Dashboard');
-  LstAccessRoles = [{ Id: 1, Name: 'Manager Head' }, { Id: 2, Name: 'Employee' }];
+  LstAccessRoles = [{ Id: 1, Name: 'Manager Head' },{Id:2,Name:"HR Manager"},{Id:3,Name:"Area Manager"},{Id:4,Name:"Regional Manager"},];
   selectedRole = 1;
   isLanguageSwitcherEnabled = false;
 
@@ -37,14 +37,30 @@ export class HeaderComponent {
   ];
   isScrolled = false;
 
+  ngOnInit() {
+    const savedRole = sessionStorage.getItem('activeRole');
+    if (savedRole) {
+      this.selectedRole = parseInt(savedRole, 10);
+    }
+    this.onChangeRole(this.selectedRole);
+  }
+
   @HostListener('window:scroll')
   onWindowScroll() {
     this.isScrolled = window.scrollY > 10;
   }
 
   goBack() {}
-  onChangeRole(val: any) {}
-
+  onChangeRole(val: any) {
+    const selectedRoleObj = this.LstAccessRoles.find(r => r.Id === val);
+    if (selectedRoleObj) {
+      sessionStorage.setItem('activeRole', val.toString());
+      const currentUser = this.globalStore.user() || { name: 'Admin User' };
+      this.globalStore.updateState({
+        user: { ...currentUser, role: selectedRoleObj.Name }
+      });
+    }
+  }
   openThemeSettings() {
     console.log('Opening theme settings! ViewChild:', this.themeSettings);
     if (this.themeSettings) {

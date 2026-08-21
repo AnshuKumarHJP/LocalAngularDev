@@ -1,0 +1,148 @@
+.diversity-card {
+  padding: 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+
+  .card-title {
+    font-weight: 600;
+    color: #130F40;
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .chart-wrapper {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+
+    .chart-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+
+      .total-number {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #181a40;
+      }
+
+      .total-label {
+        font-size: 11px;
+        color: #6b7280;
+        font-weight: 500;
+        text-align: center;
+      }
+    }
+  }
+
+  .status-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: auto;
+
+    .status-card {
+      flex: 1 1 76px;
+      min-width: 76px;
+      border-radius: 8px;
+      padding: 0.625rem;
+      text-align: center;
+
+      &.male {
+        background-color: #f2f8ff;
+        border: 1px solid #d6eaff;
+        
+        .label {
+          color: #3ba3ff;
+        }
+      }
+
+      &.female {
+        background-color: #fff0f6;
+        border: 1px solid #ffd6ea;
+        
+        .label {
+          color: #f75da6;
+        }
+      }
+
+      &.others {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        
+        .label {
+          color: #56597a;
+        }
+      }
+
+      .label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+      }
+
+      .value {
+        font-size: 0.875rem;
+        font-weight: 800;
+        color: #464968;
+        margin: 0;
+
+        .percentage {
+          font-weight: 500;
+          font-size: 0.75rem;
+          color: #6b7280;
+        }
+      }
+    }
+  }
+
+  &.horizontal {
+    .chart-wrapper {
+      flex: 0 0 auto !important;
+      margin: 0;
+    }
+
+    .status-cards {
+      flex-direction: column;
+      flex: 1 1 0% !important;
+      min-width: 160px;
+      gap: 0.625rem;
+      margin-top: 0 !important;
+
+      .status-card {
+        flex: 1 1 auto;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        padding: 0.625rem 1.25rem;
+
+        .label {
+          margin: 0;
+          justify-content: flex-start;
+        }
+
+        .value {
+          text-align: right;
+        }
+      }
+    }
+  }
+}

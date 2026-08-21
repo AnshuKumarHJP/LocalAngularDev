@@ -19,7 +19,7 @@
     <div class="header-right">
 
       <p-select *ngIf="LstAccessRoles.length > 1" class="role-select" [options]="LstAccessRoles" optionLabel="Name"
-        optionValue="Id" [(ngModel)]="selectedRole" (onChange)="onChangeRole($event.value)" placeholder="Manager">
+        optionValue="Id" [(ngModel)]="selectedRole" (onChange)="onChangeRole($event.value)" placeholder="Manager" [panelStyle]="{'z-index': '99999'}">
         <ng-template #dropdownicon>
           <i class="pi pi-user"></i>
         </ng-template>

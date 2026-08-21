@@ -1,0 +1,267 @@
+<!-- Welcome Header Section -->
+<div class="dashboard-header mb-10 relative z-20 px-4 pt-10">
+  <h3 class="text-lg font-semibold text-white mb-4">Welcome back, {{ userName }}!</h3>
+
+  <!-- Top Metrics Row Skeleton (only show if not manager since manager metrics collapsible bar loads separately) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 px-2" *ngIf="!IsManager">
+    @for (i of [1,2,3,4,5]; track i) {
+      <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-xl p-4 flex flex-col justify-between h-[96px]">
+        <div class="flex justify-between items-start">
+          <div class="flex flex-col gap-2 w-2/3">
+            <p-skeleton width="75%" height="12px" borderRadius="3px" styleClass="!bg-white/15"></p-skeleton>
+            <p-skeleton width="45%" height="9px" borderRadius="2px" styleClass="!bg-white/10"></p-skeleton>
+          </div>
+          <p-skeleton width="28px" height="28px" borderRadius="6px" styleClass="!bg-white/15"></p-skeleton>
+        </div>
+        <p-skeleton width="35%" height="22px" borderRadius="4px" styleClass="!bg-white/20"></p-skeleton>
+      </div>
+    }
+  </div>
+
+  <!-- Top Metrics Row Skeleton for Manager (Collapsible metrics bar style) -->
+  <div class="flex gap-3 overflow-x-auto px-2 mb-4 w-full" *ngIf="IsManager">
+    @for (i of [1,2,3,4,5,6]; track i) {
+      <div class="bg-white/10 backdrop-blur-md border border-white/10 rounded-xl p-4 flex flex-col justify-between h-[84px] flex-1 min-w-[130px] md:min-w-0">
+        <p-skeleton width="70px" height="20px" borderRadius="4px" styleClass="!bg-white/15"></p-skeleton>
+        <div class="flex justify-between items-center w-full mt-2">
+          <div class="flex items-center gap-1">
+            <i class="pi pi-map-marker text-[10px] text-white/50"></i>
+            <p-skeleton width="20px" height="12px" borderRadius="2px" styleClass="!bg-white/10"></p-skeleton>
+          </div>
+          <div class="flex items-center gap-1">
+            <i class="pi pi-users text-[10px] text-white/50"></i>
+            <p-skeleton width="20px" height="12px" borderRadius="2px" styleClass="!bg-white/10"></p-skeleton>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Dashboard Content Wrapper (mimics the loaded wrapper for exact alignment) -->
+<div class="relative mt-10 px-4">
+  <!-- Main Grid Layout (60% / 40%) -->
+  <div class="dashboard-grid grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
+    <!-- Attendance Widget Skeleton -->
+    <div class="col-span-1 md:col-span-3">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[400px] flex flex-col justify-between">
+        <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+          <div class="flex flex-col gap-2 w-1/3">
+            <p-skeleton width="120px" height="20px" borderRadius="4px"></p-skeleton>
+            <p-skeleton width="80px" height="12px" borderRadius="3px"></p-skeleton>
+          </div>
+          <p-skeleton width="150px" height="32px" borderRadius="8px"></p-skeleton>
+        </div>
+        <div class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-6 items-center pt-4">
+          <div class="flex justify-center">
+            <div class="relative w-40 h-40 flex items-center justify-center">
+              <p-skeleton shape="circle" size="150px" styleClass="opacity-40"></p-skeleton>
+              <div class="absolute w-[100px] h-[100px] bg-white rounded-full z-10"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-4">
+            @for (item of [1,2,3,4]; track item) {
+              <div class="flex items-center gap-3">
+                <p-skeleton shape="circle" size="14px" styleClass="flex-shrink-0"></p-skeleton>
+                <div class="flex-grow flex flex-col gap-2">
+                  <p-skeleton width="40%" height="12px" borderRadius="3px"></p-skeleton>
+                  <p-skeleton width="25%" height="8px" borderRadius="2px"></p-skeleton>
+                </div>
+                <p-skeleton width="40px" height="14px" borderRadius="3px" styleClass="ml-auto"></p-skeleton>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Widget Skeleton -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="bg-[#CBD8FF] rounded-xl shadow-sm border border-[color:var(--color-pastel-periwinkle)] p-5 h-[400px] flex flex-col justify-between">
+        <div class="flex justify-between items-center pb-3 border-b border-white/20">
+          <p-skeleton width="140px" height="22px" borderRadius="4px" styleClass="!bg-white/30"></p-skeleton>
+          <p-skeleton width="90px" height="28px" borderRadius="6px" styleClass="!bg-white/30"></p-skeleton>
+        </div>
+        <div class="grid grid-cols-3 gap-3 my-4">
+          @for (item of [1,2,3]; track item) {
+            <div class="bg-white/40 rounded-lg p-3 flex flex-col gap-3">
+              <p-skeleton shape="circle" size="24px" styleClass="!bg-white/50"></p-skeleton>
+              <p-skeleton width="80%" height="16px" styleClass="!bg-white/50" borderRadius="3px"></p-skeleton>
+              <p-skeleton width="50%" height="10px" styleClass="!bg-white/30" borderRadius="2px"></p-skeleton>
+            </div>
+          }
+        </div>
+        <div class="flex-grow bg-white/30 rounded-lg p-3 flex flex-col justify-between">
+          <p-skeleton width="80px" height="14px" styleClass="!bg-white/40" borderRadius="3px"></p-skeleton>
+          <div class="flex flex-col gap-3 mt-2">
+            @for (item of [1,2,3]; track item) {
+              <div class="flex justify-between items-center">
+                <p-skeleton width="35%" height="12px" styleClass="!bg-white/40" borderRadius="3px"></p-skeleton>
+                <p-skeleton width="15%" height="12px" styleClass="!bg-white/40" borderRadius="3px"></p-skeleton>
+                <p-skeleton width="15%" height="12px" styleClass="!bg-white/40" borderRadius="3px"></p-skeleton>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Middle Layout Skeleton -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <!-- Heat Map Widget Skeleton -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[400px] flex flex-col justify-between">
+      <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+        <p-skeleton width="110px" height="20px" borderRadius="4px"></p-skeleton>
+        <p-skeleton width="90px" height="32px" borderRadius="6px"></p-skeleton>
+      </div>
+      <div class="flex-grow flex items-center justify-center py-4">
+        <div class="grid grid-cols-8 gap-2 justify-center w-full max-w-[320px]">
+          @for (cell of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32]; track cell) {
+            <p-skeleton width="28px" height="28px" borderRadius="4px" styleClass="opacity-60"></p-skeleton>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Store Status Widget Skeleton -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[400px] flex flex-col justify-between">
+      <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+        <div class="flex flex-col gap-2 w-1/3">
+          <p-skeleton width="130px" height="20px" borderRadius="4px"></p-skeleton>
+          <p-skeleton width="90px" height="12px" borderRadius="3px"></p-skeleton>
+        </div>
+        <p-skeleton width="80px" height="20px" borderRadius="4px"></p-skeleton>
+      </div>
+      <div class="flex-grow flex flex-col gap-5 py-4 justify-center">
+        @for (bar of [1,2,3,4,5]; track bar) {
+          <div class="flex items-center gap-4">
+            <p-skeleton width="90px" height="14px" borderRadius="3px" styleClass="flex-shrink-0"></p-skeleton>
+            <div class="flex-grow h-3 bg-gray-50 rounded-full overflow-hidden relative">
+              <p-skeleton width="60%" height="100%" borderRadius="9999px"></p-skeleton>
+            </div>
+            <p-skeleton width="30px" height="14px" borderRadius="3px" styleClass="flex-shrink-0"></p-skeleton>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget & Hire vs Exit Skeleton -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <!-- Budget List Widget Skeleton -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[300px] flex flex-col justify-between">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+        <p-skeleton width="120px" height="20px" borderRadius="4px"></p-skeleton>
+        <p-skeleton width="70px" height="24px" borderRadius="6px"></p-skeleton>
+      </div>
+      <div class="flex-grow flex flex-col gap-4 py-4 justify-center">
+        @for (item of [1,2,3]; track item) {
+          <div class="flex justify-between items-center">
+            <div class="flex flex-col gap-2 w-1/2">
+              <p-skeleton width="75%" height="14px" borderRadius="3px"></p-skeleton>
+              <p-skeleton width="50%" height="10px" borderRadius="2px"></p-skeleton>
+            </div>
+            <p-skeleton width="50px" height="22px" borderRadius="12px"></p-skeleton>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Hire Vs Exit Widget Skeleton -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[300px] flex flex-col justify-between">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+        <p-skeleton width="110px" height="20px" borderRadius="4px"></p-skeleton>
+        <div class="flex gap-2">
+          <p-skeleton width="45px" height="14px" borderRadius="3px"></p-skeleton>
+          <p-skeleton width="45px" height="14px" borderRadius="3px"></p-skeleton>
+        </div>
+      </div>
+      <div class="flex-grow flex flex-end gap-6 justify-center pt-8 pb-2">
+        @for (h of [50, 95, 70, 120, 80, 100]; track h) {
+          <div class="flex flex-col items-center gap-3 flex-grow max-w-[24px]">
+            <p-skeleton width="100%" [height]="h + 'px'" borderRadius="4px 4px 0 0"></p-skeleton>
+            <p-skeleton width="24px" height="10px" borderRadius="2px"></p-skeleton>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Payout Overview Skeleton -->
+  <div class="w-full mb-6">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[250px] flex flex-col justify-between">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+        <p-skeleton width="140px" height="20px" borderRadius="4px"></p-skeleton>
+        <p-skeleton width="110px" height="32px" borderRadius="6px"></p-skeleton>
+      </div>
+      <div class="flex-grow grid grid-cols-4 gap-6 items-center py-4">
+        @for (box of [1,2,3,4]; track box) {
+          <div class="flex flex-col gap-3">
+            <p-skeleton width="60%" height="12px" borderRadius="2px"></p-skeleton>
+            <p-skeleton width="40%" height="24px" borderRadius="4px"></p-skeleton>
+            <p-skeleton width="70%" height="12px" borderRadius="2px"></p-skeleton>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Widgets Skeleton -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+    <!-- Pending Requests Chart Skeleton -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[320px] flex flex-col justify-between">
+      <div class="flex justify-between items-center pb-3 border-b border-gray-100">
+        <p-skeleton width="160px" height="20px" borderRadius="4px"></p-skeleton>
+        <p-skeleton width="60px" height="24px" borderRadius="6px"></p-skeleton>
+      </div>
+      <div class="flex-grow flex items-center justify-center py-4">
+        <div class="relative w-32 h-32 flex items-center justify-center">
+          <p-skeleton shape="circle" size="120px" styleClass="opacity-45"></p-skeleton>
+          <div class="absolute w-[80px] h-[80px] bg-white rounded-full z-10"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employee Retention Widget Skeleton -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[320px] flex flex-col justify-between">
+      <p-skeleton width="130px" height="20px" borderRadius="4px" styleClass="pb-3 border-b border-gray-100"></p-skeleton>
+      <div class="flex-grow grid grid-cols-2 gap-4 items-center py-4">
+        <div class="flex justify-center">
+          <div class="relative w-28 h-28 flex items-center justify-center">
+            <p-skeleton shape="circle" size="100px" styleClass="opacity-45"></p-skeleton>
+            <div class="absolute w-[60px] h-[60px] bg-white rounded-full z-10"></div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3">
+          @for (item of [1,2,3,4]; track item) {
+            <div class="flex items-center gap-2">
+              <p-skeleton shape="circle" size="10px" styleClass="flex-shrink-0"></p-skeleton>
+              <p-skeleton width="70%" height="12px" borderRadius="3px"></p-skeleton>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Gender Diversity Widget Skeleton -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[320px] flex flex-col justify-between">
+      <p-skeleton width="120px" height="20px" borderRadius="4px" styleClass="pb-3 border-b border-gray-100"></p-skeleton>
+      <div class="flex-grow flex flex-col justify-around py-4">
+        <div class="flex justify-around items-center">
+          <div class="flex flex-col items-center gap-2">
+            <p-skeleton shape="circle" size="44px"></p-skeleton>
+            <p-skeleton width="40px" height="12px" borderRadius="2px"></p-skeleton>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <p-skeleton shape="circle" size="44px"></p-skeleton>
+            <p-skeleton width="40px" height="12px" borderRadius="2px"></p-skeleton>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-gray-50 rounded-full overflow-hidden relative">
+          <p-skeleton width="65%" height="100%" borderRadius="9999px"></p-skeleton>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

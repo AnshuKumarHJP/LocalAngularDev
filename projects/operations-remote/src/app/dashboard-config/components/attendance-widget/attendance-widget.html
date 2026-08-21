@@ -1,0 +1,300 @@
+<ng-template #contentTemplate let-isPopup="isPopup">
+  <div class="widget-inner-content">
+    <!-- Header Info Row -->
+  <div class="flex justify-between items-start mb-4 w-full flex-shrink-0">
+    <div class="flex flex-col">
+      <app-custom-datepicker [dateValue]="selectedDate" (dateValueChange)="selectedDate = $event; refreshData()" view="date" dateFormat="dd M yy" displayFormat="dd MMM yyyy"
+        labelClass="text-[16px] font-semibold text-color cursor-pointer hover:text-[color:var(--color-primary)] transition-colors"
+        iconClass="text-[14px] text-color">
+      </app-custom-datepicker>
+      <p class="text-[10px] text-[#59596C] mt-1 flex gap-2 items-center">
+        {{ activeTab === 'ARM' ? 'Attendance Overview' : 'Attendance as on ' + (currentTime | date:'shortTime' |
+        lowercase) }}
+        <i class="pi pi-sync text-xs text-[#5C67FD] cursor-pointer hover:rotate-180 transition-transform duration-300"
+          *ngIf="activeTab !== 'ARM'" (click)="refreshData()"></i>
+      </p>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <i class="pi cursor-pointer text-color text-[14px] hover:text-[color:var(--color-primary)] transition-colors"
+         [ngClass]="isPopup ? 'pi-window-minimize' : 'pi-window-maximize'" 
+         (click)="toggleExpand()"></i>
+      @if (tabs.length > 1) {
+      <div class="tabs-wrapper">
+        @for (tab of tabs; track tab.id) {
+        <span class="tab-item" [ngClass]="{ 'active': activeTab === tab.id }" (click)="setTab(tab.id)">{{ tab.label
+          }}</span>
+        }
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Tab Contents Wrapper -->
+  @if (!isWidgetLoading) {
+  <!-- Tab Content: Overall View -->
+  <div *ngIf="activeTab === 'Overall'"
+    class="flex-grow flex flex-col lg:flex-row items-center justify-center gap-10 w-full px-4">
+    <!-- Donut Chart Area -->
+    <div class="flex flex-col items-center gap-6"
+      [ngClass]="isPopup ? 'w-auto' : 'w-full'">
+      <div class="relative w-fit mx-auto h-52 flex-shrink-0 flex justify-center items-center">
+        <div class="relative z-10">
+          <p-chart type="doughnut" [data]="chartData" [options]="chartOptions" height="208px" width="208px"></p-chart>
+        </div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-0">
+          <span class="text-3xl font-extrabold text-color">{{ currentData.total }}</span>
+          <span class="text-sm text-color-secondary font-medium mt-1">Total Employees</span>
+        </div>
+      </div>
+
+      <div class="cursor-pointer flex items-center gap-2 group" (click)="openDrawer()">
+        <span
+          class="text-sm font-medium text-color group-hover:text-[color:var(--color-primary)] transition-colors">Detailed
+          View</span>
+        <i
+          class="pi pi-arrow-right text-xs text-color group-hover:text-[color:var(--color-primary)] transition-colors mt-0.5"></i>
+      </div>
+    </div>
+
+    <!-- Legend List -->
+    <div class="flex-grow flex flex-col gap-3"
+      [ngClass]="isPopup ? 'max-w-md w-full' : 'w-full'">
+      @for (item of legendItems; track item.label) {
+      <div class="flex justify-between items-center px-4 py-3.5 rounded-lg border shadow-sm transition-all duration-200"
+        [style.border-color]="item.borderColor"
+        [style.background-color]="item.bgColor">
+        <span class="text-sm font-medium flex items-center gap-3"
+          [style.color]="item.lableColor">
+          @if (item.icon && item.icon.includes('.svg')) {
+            <img [src]="'/assets/images/dashboard/' + item.icon" alt="icon" class="w-5 h-5 object-contain" />
+          } @else {
+            <i [class]="item.icon + ' text-lg'"></i>
+          }
+          {{ item.label }}
+        </span>
+        <span class="text-sm font-semibold text-color">
+          {{ item.value }}
+          <span class="text-xs font-normal text-color-secondary ml-0.5">({{ item.percentage }}%)</span>
+        </span>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Tab Content: RM, ARM or State Views -->
+  <div *ngIf="activeTab === 'RM' || activeTab === 'ARM' || activeTab === 'State'"
+    class="flex-grow flex flex-col w-full min-h-0">
+    <!-- Filter Selectors Row -->
+    <div class="filter-bar">
+      <div class="dropdown-selectors flex items-center text-[#31314D] gap-4">
+        <!-- Unified RM Dropdown for RM & ARM Tabs -->
+        <ng-container *ngIf="activeTab === 'RM' || activeTab === 'ARM'">
+          <div class="flex items-center gap-1.5">
+            <span *ngIf="activeTab === 'ARM'" class="text-[#31314D] font-medium text-[13px]">Choose RM:</span>
+            <p-select 
+              [options]="activeTab === 'ARM' ? rmListWithAll : datasets.rmList" 
+              [ngModel]="activeTab === 'ARM' ? selectedRmFilterForArm : selectedRm" 
+              (ngModelChange)="onSharedRmChange($event)" 
+              optionLabel="rmName" 
+              optionValue="rmCode"
+              [styleClass]="'border-none shadow-none bg-transparent text-[#181a40] font-medium px-1.5 py-0.5 rounded flex items-center cursor-pointer !w-auto ' + (activeTab === 'ARM' ? 'text-[13px]' : 'text-[11px]')"
+              panelStyleClass="text-[12px] shadow-md border-gray-100">
+              <ng-template pTemplate="dropdownicon">
+                <i class="pi pi-sort-down-fill text-[#181a40] text-[11px] -ml-4"></i>
+              </ng-template>
+            </p-select>
+          </div>
+        </ng-container>
+
+        <!-- ARM Tab Selectors -->
+        <ng-container *ngIf="activeTab === 'ARM'">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[#31314D] font-medium text-[13px]">ARM:</span>
+            <p-select [options]="filteredArmList" [(ngModel)]="selectedArm" (onChange)="onFilterChange()" optionLabel="armName" optionValue="armCode"
+              styleClass="border-none shadow-none bg-transparent text-[#181a40] text-[13px] px-1.5 py-0.5 rounded flex items-center cursor-pointer !w-auto"
+              panelStyleClass="text-[12px] shadow-md border-gray-100">
+              <ng-template pTemplate="dropdownicon">
+                <i class="pi pi-sort-down-fill text-[#181a40] text-[11px] -ml-4"></i>
+              </ng-template>
+            </p-select>
+          </div>
+        </ng-container>
+      </div>
+
+      <button class="detailed-view-link" (click)="openDrawer()">
+        <span>Detailed View</span>
+        <i class="pi pi-arrow-right text-[10px] mt-0.5"></i>
+      </button>
+    </div>
+
+    <!-- 5 Horizontal Stats Box Row -->
+    <div class="horizontal-stats-grid">
+      @for (item of legendItems; track item.label) {
+      <div class="stat-box transition-all duration-200"
+        [style.background-color]="item.bgColor"
+        [style.border-color]="item.borderColor">
+        <span class="box-label" [style.color]="item.lableColor">
+          @if (item.icon && item.icon.includes('.svg')) {
+            <img [src]="'/assets/images/dashboard/' + item.icon" alt="icon" class="w-[12px] h-[12px] object-contain mr-1" />
+          } @else {
+            <i [class]="item.icon + ' text-[10px] mr-1'"></i>
+          }
+          {{ item.label }}
+        </span>
+        <span class="box-value">
+          {{ item.value }}
+          <span class="percentage">({{ item.percentage }}%)</span>
+        </span>
+      </div>
+      }
+    </div>
+
+    <!-- RM or State Cards List -->
+    <ng-container *ngIf="activeTab === 'RM' || activeTab === 'State'">
+      <div class="cards-list-container relative">
+        @if ((activeTab === 'RM' ? activeRmStates : allStates)?.length) {
+          <div class="state-data-card" *ngFor="let state of (activeTab === 'RM' ? activeRmStates : allStates)">
+            <h4 class="card-header-title">{{ state.stateName || state.name }}</h4>
+            <div class="card-body-row">
+              <!-- Left: Employees Progress Segment -->
+              <div class="employees-progress-block">
+                <div class="progress-label-row">
+                  <span>Employees</span>
+                  <span><strong>{{ state.total }}</strong> Total</span>
+                </div>
+                <div class="segmented-progress-bar">
+                  <div class="bg-[#21c586]" [style.width.%]="(state.punchedIn / (state.total || 1)) * 100"
+                    title="Punched In"></div>
+                  <div class="bg-[#ff6b6b]" [style.width.%]="(state.yetToPunch / (state.total || 1)) * 100"
+                    title="Yet to Punch"></div>
+                  <div class="bg-[#ECECEC]" [style.width.%]="(state.onLeave / (state.total || 1)) * 100" title="On Leave">
+                  </div>
+                  <div class="bg-[#ECECEC]" [style.width.%]="(state.holiday / (state.total || 1)) * 100" title="Holiday">
+                  </div>
+                  <div class="bg-[#ECECEC]" [style.width.%]="(state.weekOff / (state.total || 1)) * 100" title="Week Off">
+                  </div>
+                </div>
+                <div class="legend-row-counts">
+                  <span class="legend-item-count"><span class="dot bg-[#21c586]"></span>{{ state.punchedIn }} Punched
+                    In</span>
+                  <span class="legend-item-count"><span class="dot bg-[#ff6b6b]"></span>{{ state.yetToPunch }} Yet to
+                    Punch</span>
+                  <span class="legend-item-count"><span class="dot bg-[#ECECEC]"></span>{{ state.onLeave }} On Leave</span>
+                  <span class="legend-item-count"><span class="dot bg-[#ECECEC]"></span>{{ state.holiday }} Holiday</span>
+                  <span class="legend-item-count"><span class="dot bg-[#ECECEC]"></span>{{ state.weekOff }} Week Off</span>
+                </div>
+              </div>
+              <!-- Right: Stores Progress -->
+              <div class="stores-progress-block">
+                <div class="progress-label-row">
+                  <span class="flex items-center gap-1.5"><i class="pi pi-shop"></i> Stores</span>
+                  <span><strong>{{ state.storesOpened }}/{{ state.storesTotal }}</strong></span>
+                </div>
+                <div class="segmented-progress-bar bg-gray-200">
+                  <div class="bg-[#9988FF] h-full"
+                    [style.width.%]="(state.storesOpened / (state.storesTotal || 1)) * 100"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="flex flex-col items-center justify-center h-full min-h-[150px] text-center text-gray-400">
+            <i class="pi pi-inbox text-3xl mb-2 opacity-50"></i>
+            <p class="text-xs font-medium">No states available</p>
+          </div>
+        }
+      </div>
+    </ng-container>
+
+    <!-- ARM Store Cards List -->
+    <ng-container *ngIf="activeTab === 'ARM'">
+      <p class="text-xs font-semibold text-color-secondary mb-3">
+        Stores <span class="text-[#21c586]">Opened {{ activeArmData.storesOpened }}</span> &bull; <span
+          class="text-[#ff6b6b]">Yet to Open {{ activeArmData.storesYetToOpen }}</span>
+      </p>
+      <div class="cards-list-container relative">
+        @if (activeArmData?.stores?.length) {
+          <div class="store-data-card" *ngFor="let store of activeArmData.stores">
+            <div class="store-card-content-row">
+              <!-- Left: Store Meta Block -->
+              <div class="store-meta-block">
+                <p class="store-code">{{ store.storeCode || store.code }}</p>
+                <h5 class="store-name">{{ store.storeName || store.name }} <span class="text-[10px] text-gray-500 font-normal" *ngIf="store.city"><i class="pi pi-map-marker text-[9px]"></i> {{ store.city }}</span></h5>
+              </div>
+  
+              <!-- Right: Employees Progress Block -->
+              <div class="employees-progress-block">
+                <div class="progress-label-row">
+                  <span>Employees</span>
+                  <span><strong>{{ store.total || (store.punchedIn + store.yetToPunch + store.onLeave + store.holiday + store.weekOff) }}</strong> Total</span>
+                </div>
+                <div class="segmented-progress-bar">
+                  <div class="bg-[#21c586]" [style.width.%]="(store.punchedIn / (store.total || store.punchedIn + store.yetToPunch + store.onLeave + store.holiday + store.weekOff || 1)) * 100"
+                    title="Punched In"></div>
+                  <div class="bg-[#ff6b6b]" [style.width.%]="(store.yetToPunch / (store.total || store.punchedIn + store.yetToPunch + store.onLeave + store.holiday + store.weekOff || 1)) * 100"
+                    title="Yet to Punch"></div>
+                  <div class="bg-[#ECECEC]" [style.width.%]="(store.onLeave / (store.total || store.punchedIn + store.yetToPunch + store.onLeave + store.holiday + store.weekOff || 1)) * 100" title="On Leave">
+                  </div>
+                  <div class="bg-[#ECECEC]" [style.width.%]="(store.holiday / (store.total || store.punchedIn + store.yetToPunch + store.onLeave + store.holiday + store.weekOff || 1)) * 100" title="Holiday">
+                  </div>
+                  <div class="bg-[#ECECEC]" [style.width.%]="(store.weekOff / (store.total || store.punchedIn + store.yetToPunch + store.onLeave + store.holiday + store.weekOff || 1)) * 100" title="Week Off">
+                  </div>
+                </div>
+                <div class="legend-row-counts">
+                  <span class="legend-item-count"><span class="dot bg-[#21c586]"></span>{{ store.punchedIn }} Punched
+                    In</span>
+                  <span class="legend-item-count"><span class="dot bg-[#ff6b6b]"></span>{{ store.yetToPunch }} Yet to
+                    Punch</span>
+                  <span class="legend-item-count"><span class="dot bg-[#ECECEC]"></span>{{ store.onLeave }} On Leave</span>
+                  <span class="legend-item-count"><span class="dot bg-[#ECECEC]"></span>{{ store.holiday }} Holiday</span>
+                  <span class="legend-item-count"><span class="dot bg-[#ECECEC]"></span>{{ store.weekOff }} Week Off</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="flex flex-col items-center justify-center h-full min-h-[150px] text-center text-gray-400">
+            <i class="pi pi-inbox text-3xl mb-2 opacity-50"></i>
+            <p class="text-xs font-medium">No stores available for this ARM</p>
+          </div>
+        }
+      </div>
+    </ng-container>
+  </div>
+  } @else {
+  <!-- Local Skeleton Loader for Attendance Widget -->
+  <div class="flex-grow grid grid-cols-1 md:grid-cols-2 gap-6 items-center pt-4 w-full animate-pulse">
+    <div class="flex justify-center">
+      <div class="relative w-40 h-40 flex items-center justify-center">
+        <!-- Outer ring skeleton -->
+        <p-skeleton shape="circle" size="150px" styleClass="opacity-40"></p-skeleton>
+        <!-- Inner cutout to simulate donut -->
+        <div class="absolute w-[100px] h-[100px] bg-white rounded-full z-10"></div>
+      </div>
+    </div>
+    <div class="flex flex-col gap-4">
+      @for (item of [1,2,3,4]; track item) {
+      <div class="flex items-center gap-3">
+        <p-skeleton shape="circle" size="14px" styleClass="flex-shrink-0"></p-skeleton>
+        <div class="flex-grow flex flex-col gap-2">
+          <p-skeleton width="40%" height="12px" borderRadius="3px"></p-skeleton>
+          <p-skeleton width="25%" height="8px" borderRadius="2px"></p-skeleton>
+        </div>
+        <p-skeleton width="40px" height="14px" borderRadius="3px" styleClass="ml-auto"></p-skeleton>
+      </div>
+      }
+    </div>
+  </div>
+  }
+    <app-attendance-drawer [(visible)]="isDrawerVisible" [selectedDate]="selectedDate" [rmCode]="drawerRmCode" [armCode]="drawerArmCode" [functionId]="FunctionId"></app-attendance-drawer>
+  </div>
+</ng-template>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-full flex flex-col attendance-widget-container">
+  <ng-container *ngTemplateOutlet="contentTemplate; context: { isPopup: false }"></ng-container>
+</div>
+
+<app-overview-popup [(visible)]="isExpanded">
+  <ng-container *ngTemplateOutlet="contentTemplate; context: { isPopup: true }"></ng-container>
+</app-overview-popup>

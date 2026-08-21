@@ -1,0 +1,114 @@
+<ng-template #heatMapContent let-isPopup="isPopup">
+    <div class="w-full h-full flex flex-col overflow-hidden">
+      <div class="flex justify-between items-center mb-4 w-full">
+        <h4 class="font-semibold text-color text-lg flex items-center gap-4">
+          Heat Map
+        </h4>
+        <div class="flex items-center justify-end gap-4 text-xs font-medium text-[#130F40] ml-auto">
+          <!-- Custom Metric Select -->
+          <div class="relative flex items-center cursor-pointer hover:opacity-80 transition-opacity whitespace-nowrap flex-shrink-0">
+            <div class="absolute inset-0 opacity-0 z-10 w-full h-full cursor-pointer">
+              <p-select [options]="metrics" optionLabel="label" optionValue="value" [(ngModel)]="selectedMetric" (onChange)="onFilterChange()" appendTo="body"
+                        styleClass="w-full h-full" panelStyleClass="min-w-[170px]" scrollHeight="400px">
+              </p-select>
+            </div>
+            <span class="text-[15px] whitespace-nowrap">{{ getSelectedMetricLabel() }}</span>
+            <i class="pi pi-chevron-down text-[10px] ml-1.5 opacity-80"></i>
+          </div>
+
+          <!-- Custom Month Picker -->
+          <div class="relative flex items-center cursor-pointer hover:opacity-80 transition-opacity whitespace-nowrap flex-shrink-0">
+            <div class="absolute inset-0 opacity-0 z-10 w-full h-full cursor-pointer">
+              <p-datepicker [(ngModel)]="selectedMonth" (ngModelChange)="onFilterChange()" view="month" dateFormat="M yy" 
+                            appendTo="body" panelStyleClass="min-w-[280px]"
+                            styleClass="w-full h-full"></p-datepicker>
+            </div>
+            <span class="text-[15px] whitespace-nowrap">{{ selectedMonth | date:'MMM yyyy' }}</span>
+            <i class="pi pi-chevron-down text-[10px] ml-1.5 opacity-80"></i>
+          </div>
+          <button (click)="toggleExpand()" class="relative z-20 h-8 w-8 hover:bg-gray-100 active:bg-gray-200 rounded-lg transition-all duration-200 outline-none flex items-center justify-center border-none bg-transparent cursor-pointer ml-1">
+            <i class="pi" [ngClass]="isPopup ? 'pi-window-minimize text-[14px] font-semibold' : 'pi-window-maximize text-base font-semibold'"></i>
+          </button>
+        </div>
+      </div>
+      
+      @if (!isWidgetLoading) {
+
+        @if( IsManagerHead || IsHrManager){
+        <!-- Map Container -->
+        <div class="flex-grow flex items-center justify-center relative min-h-[250px] w-full pt-4 pb-2 overflow-hidden">
+          <svg [attr.viewBox]="indiaMap.viewBox" class="w-full h-full max-h-[360px] drop-shadow-sm transition-all duration-500 scale-[1.1] origin-center">
+            <g>
+              @for (location of indiaMap.locations; track location.id) {
+                <path [attr.d]="location.path" [attr.id]="location.id"
+                      [attr.fill]="getStateColor(location.id)"
+                      stroke="#ffffff" stroke-width="0.8"
+                      class="transition-colors duration-500 cursor-pointer hover:opacity-80">
+                  <title>{{ location.name }}</title>
+                </path>
+              }
+            </g>
+          </svg>
+        </div>
+        }
+        @if(IsRegionalManager){
+        <!-- Grid Container -->
+        <div class="flex-grow grid-layout w-full pt-2 pb-2">
+          <div *ngFor="let item of currentGridData" class="grid-card h-[85px] flex flex-col justify-center items-center" [style.background-color]="item.color">
+            <span class="grid-value">{{ item.value }}</span>
+            <span class="grid-name">{{ item.name }}</span>
+          </div>
+        </div>
+        }
+        
+        <!-- Legend -->
+        <div class="flex items-center justify-center gap-3 mt-4">
+          <span class="text-xs text-color-secondary font-medium">Low</span>
+          <div class="flex h-2.5 w-40 rounded-full overflow-hidden">
+            <div class="flex-1" [style.background-color]="selectedMetricColors[0]"></div>
+            <div class="flex-1" [style.background-color]="selectedMetricColors[1]"></div>
+            <div class="flex-1" [style.background-color]="selectedMetricColors[2]"></div>
+            <div class="flex-1" [style.background-color]="selectedMetricColors[3]"></div>
+            <div class="flex-1" [style.background-color]="selectedMetricColors[4]"></div>
+          </div>
+          <span class="text-xs text-color-secondary font-medium">High</span>
+        </div>
+      } @else {
+        <!-- Local Skeleton Loader for Heat Map -->
+          @if(IsManagerHead || IsHrManager){
+            <!-- Shimmer for Map: Heatmap grid pattern -->
+            <div class="flex-grow flex items-center justify-center py-6 w-full h-[360px] animate-pulse">
+              <div class="grid grid-cols-8 gap-3 justify-center w-full max-w-[280px]">
+                @for (cell of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]; track cell) {
+                  <p-skeleton width="24px" height="24px" borderRadius="4px" styleClass="opacity-40"></p-skeleton>
+                }
+              </div>
+            </div>
+            } @else {
+            <!-- Shimmer for Grid -->
+            <div class="flex-grow grid-layout w-full pt-2 pb-2 animate-pulse">
+              @for (item of [1,2,3,4,5,6,7,8,9,10,11,12]; track item) {
+                <div class="grid-card bg-gray-50 border border-gray-100 flex flex-col items-center justify-center gap-2 h-[100px]">
+                  <p-skeleton width="40%" height="16px" borderRadius="3px"></p-skeleton>
+                  <p-skeleton width="60%" height="10px" borderRadius="2px"></p-skeleton>
+                </div>
+              }
+            </div>
+          }
+        <!-- Legend Skeleton -->
+        <div class="flex items-center justify-center gap-3 mt-4 w-full animate-pulse">
+          <p-skeleton width="30px" height="12px" borderRadius="2px"></p-skeleton>
+          <p-skeleton width="160px" height="10px" borderRadius="9999px"></p-skeleton>
+          <p-skeleton width="30px" height="12px" borderRadius="2px"></p-skeleton>
+        </div>
+      }
+    </div>
+</ng-template>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[400px] flex flex-col">
+  <ng-container *ngTemplateOutlet="heatMapContent; context: { isPopup: false }"></ng-container>
+</div>
+
+<app-overview-popup [(visible)]="isExpanded">
+  <ng-container *ngTemplateOutlet="heatMapContent; context: { isPopup: true }"></ng-container>
+</app-overview-popup>

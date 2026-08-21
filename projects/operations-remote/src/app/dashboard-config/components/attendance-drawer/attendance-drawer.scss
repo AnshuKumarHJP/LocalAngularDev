@@ -1,0 +1,140 @@
+::ng-deep .attendance-drawer-sidebar {
+  /* Hide the default primeNG header which takes up empty space */
+  .p-drawer-header {
+    display: none !important;
+  }
+  
+  /* Override default PrimeNG padding and background */
+  .p-drawer-content {
+    padding: 0 !important;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+::ng-deep .custom-attendance-table {
+  /* Header styling */
+  .p-datatable-thead > tr > th {
+    background-color: transparent !important;
+    color: #31314D !important;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    border: none !important;
+    border-bottom: 1px solid #e4e4e7 !important;
+    text-align: left !important;
+    
+    .p-column-header-content {
+      justify-content: flex-start !important;
+    }
+  }
+
+  /* Body styling */
+  .p-datatable-tbody > tr {
+    transition: background-color 0.2s;
+    border: none !important;
+    border-radius: 0 !important;
+    
+    > td {
+      border: none !important;
+      border-bottom: 1px solid #e4e4e7 !important;
+      padding: 0.75rem 1rem;
+      color: #31314D;
+      font-size: 12px;
+      text-align: left !important;
+    }
+
+    &:hover {
+      background-color: #f8fafc;
+    }
+  }
+
+  /* Paginator Styling to match second mockup */
+  .p-paginator {
+    background: transparent;
+    border: none;
+    justify-content: flex-end;
+    padding-top: 1rem;
+
+    /* Base buttons style */
+    .p-paginator-first,
+    .p-paginator-prev,
+    .p-paginator-next,
+    .p-paginator-last,
+    .p-paginator-pages .p-paginator-page {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      margin: 0 4px;
+      font-size: 12px;
+      color: #59596C;
+      transition: all 0.2s;
+      border: none;
+      background: transparent !important;
+    }
+
+    /* Active Page Number Style Override */
+    .p-paginator-pages .p-paginator-page.p-highlight,
+    .p-paginator-pages .p-paginator-page[aria-selected="true"],
+    .p-paginator-pages .p-paginator-page[aria-current="page"],
+    .p-paginator-pages .p-paginator-page[data-p-highlight="true"],
+    .p-paginator-pages .p-paginator-page.p-paginator-page-selected {
+      background: #1e1b4b !important;
+      background-color: #1e1b4b !important;
+      color: white !important;
+      font-weight: 700 !important;
+      border: none !important;
+      
+      &:hover {
+        background: #1e1b4b !important;
+        background-color: #1e1b4b !important;
+        color: white !important;
+      }
+    }
+
+    /* Page Numbers Style */
+    .p-paginator-pages .p-paginator-page {
+      &:hover {
+        background-color: #f1f5f9 !important;
+        color: #130F40;
+      }
+    }
+
+    /* Prev/Next arrows style (transparent background) */
+    .p-paginator-prev,
+    .p-paginator-next {
+      &:not(.p-disabled):hover {
+        background-color: #f1f5f9 !important;
+        color: #130F40;
+      }
+    }
+    
+    /* First/Last buttons match the dark box style */
+    .p-paginator-first, .p-paginator-last {
+      background-color: #1e1b4b !important; /* Dark indigo */
+      color: white !important;
+      width: 24px !important;
+      min-width: 24px !important;
+      height: 24px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      
+      &.p-disabled {
+        opacity: 0.5 !important;
+        cursor: not-allowed !important;
+      }
+      
+      &:not(.p-disabled):hover {
+        background-color: #312e81 !important; /* Slightly lighter indigo on hover */
+      }
+    }
+    
+    .p-paginator-current {
+      margin-right: auto;
+      font-size: 12px;
+      color: #59596C;
+    }
+  }
+}

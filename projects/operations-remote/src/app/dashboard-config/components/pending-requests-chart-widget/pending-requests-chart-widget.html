@@ -1,0 +1,32 @@
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-full transition-all duration-300 flex flex-col">
+  <div class="flex flex-wrap lg:flex-nowrap justify-between items-start lg:items-center gap-4 mb-6">
+    <p class="card-title">Pending Requests</p>
+    
+    <div class="flex items-center gap-4 flex-wrap sm:flex-nowrap" *ngIf="!IsAreaManager">
+      <div class="flex items-center gap-2 cursor-pointer" (click)="selectType('my')">
+        <div class="w-[16px] h-[16px] rounded-full border-2 flex items-center justify-center transition-colors"
+             [ngClass]="selectedType === 'my' ? 'border-[#130F40]' : 'border-[#e5e7eb]'">
+          <div class="w-[8px] h-[8px] rounded-full bg-[#130F40]" *ngIf="selectedType === 'my'"></div>
+        </div>
+        <span class="text-[11px] transition-colors whitespace-nowrap" [ngClass]="selectedType === 'my' ? 'text-[#130F40] font-medium' : 'text-[#59596C] font-normal'">My Request</span>
+      </div>
+      
+      <div class="flex items-center gap-2 cursor-pointer" (click)="selectType('reportees')">
+        <div class="w-[16px] h-[16px] rounded-full border-2 flex items-center justify-center transition-colors"
+             [ngClass]="selectedType === 'reportees' ? 'border-[#130F40]' : 'border-[#e5e7eb]'">
+          <div class="w-[8px] h-[8px] rounded-full bg-[#130F40]" *ngIf="selectedType === 'reportees'"></div>
+        </div>
+        <span class="text-[11px] transition-colors whitespace-nowrap" [ngClass]="selectedType === 'reportees' ? 'text-[#130F40] font-medium' : 'text-[#59596C] font-normal'">All Other Request</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="flex-grow w-full mt-auto relative min-h-[250px] flex flex-col justify-center">
+    <ng-container *ngIf="hasData(); else emptyState">
+      <p-chart class="w-full block" type="bar" [data]="chartData" [options]="chartOptions" [plugins]="chartPlugins" height="250px"></p-chart>
+    </ng-container>
+    <ng-template #emptyState>
+      <app-empty-state></app-empty-state>
+    </ng-template>
+  </div>
+</div>

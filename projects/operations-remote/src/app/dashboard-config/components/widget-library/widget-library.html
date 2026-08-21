@@ -1,0 +1,63 @@
+<div class="flex flex-col h-full w-full bg-white border-r border-slate-100 overflow-hidden">
+  <div class="p-5 pb-3 border-b border-slate-100 flex items-center justify-between">
+    <div>
+      <h2 class="text-[15px] font-bold text-slate-900 tracking-tight">Widget Library</h2>
+      <p class="text-[11px] text-slate-500 mt-1 font-medium">Drag and drop widgets to canvas</p>
+    </div>
+    <button (click)="closeLibrary.emit()" class="text-slate-400 hover:text-slate-600 transition-colors p-1 cursor-pointer">
+      <i class="pi pi-times"></i>
+    </button>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="px-5 py-4 relative">
+    <div class="absolute inset-y-0 left-5 pl-3 flex items-center pointer-events-none">
+      <i class="pi pi-search text-slate-400 text-[11px]"></i>
+    </div>
+    <input 
+      type="text" 
+      [(ngModel)]="searchQuery"
+      placeholder="Search widgets..." 
+      class="w-full pl-8 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-[12px] font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+    <div class="absolute inset-y-0 right-5 pr-3 flex items-center pointer-events-none">
+      <i class="pi pi-sliders-h text-slate-400 text-[11px]"></i>
+    </div>
+  </div>
+
+  <!-- Categories Tabs -->
+  <div class="px-5 pb-4 flex space-x-4 overflow-x-auto scrollbar-hide border-b border-slate-100">
+    <button 
+      *ngFor="let cat of libraryCategories"
+      (click)="setCategory.emit(cat)"
+      class="text-[11px] font-semibold transition-colors whitespace-nowrap"
+      [class.text-indigo-600]="libraryCategory === cat"
+      [class.text-slate-400]="libraryCategory !== cat"
+      [class.hover:text-slate-600]="libraryCategory !== cat">
+      {{ cat }}
+    </button>
+  </div>
+
+  <!-- Widgets List Grouped -->
+  <div class="flex-1 min-h-0 overflow-y-auto scrollbar-hide px-5 pt-4 pb-6">
+    <div *ngFor="let group of searchedAndGroupedWidgets" class="mb-6">
+      <p class="text-[9px] font-bold text-slate-400 tracking-wider mb-3 uppercase">{{ group.category }}</p>
+      
+      <div class="grid grid-cols-2 gap-3 content-start">
+        <div 
+          *ngFor="let libWidget of group.widgets"
+          draggable="true"
+          (dragstart)="libraryDragStart.emit(libWidget)"
+          (click)="addWidget.emit(libWidget)"
+          class="bg-white border border-slate-100 rounded-xl p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 shadow-sm hover:shadow-md hover:border-indigo-100 group">
+          <div 
+            class="w-10 h-10 rounded-lg flex items-center justify-center mb-2 transition-transform group-hover:scale-105 shrink-0 shadow-sm"
+            [style.backgroundColor]="libWidget.bg"
+            [style.color]="libWidget.color">
+            <i [class]="libWidget.icon + ' text-[18px]'"></i>
+          </div>
+          <span class="text-[10px] font-bold text-slate-700 tracking-tight leading-tight">{{ libWidget.name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="pending-card shadow-sm rounded-xl p-4 flex justify-between items-center relative transition-all duration-300 h-full"
+     [ngClass]="value === 0 ? 'success-state' : 'pending-state'"
+     (mouseenter)="isHovered = true"
+     (mouseleave)="isHovered = false">
+  <div class="metric-info flex flex-col gap-1 z-10">
+    <span class="text-xl font-semibold">{{ value }}</span>
+    <span class="text-sm font-medium opacity-90">{{ label }}</span>
+  </div>
+  
+  <!-- 3D Avatar Illustration -->
+  <img class="avatar-img" 
+       [ngClass]="value === 0 ? 'success-avatar' : 'pending-avatar'"
+       [src]="value === 0 ? 'assets/images/dashboard/approved_avatar.png' : 'assets/images/dashboard/pendding_avatar.png'" 
+       alt="Pending requests" />
+
+  <!-- Floating Portal Overlay Dropdown -->
+  <div *ngIf="isHovered && value > 0"
+       class="absolute top-[calc(100%+8px)] -left-16 w-80 bg-white rounded-xl shadow-xl border border-slate-100 p-2 z-50 flex flex-col transition-all duration-200 ease-out pointer-events-auto">
+    
+    <!-- Pointer Arrow -->
+    <div class="absolute -top-2 left-20 w-4 h-4 bg-white rotate-45 border-l border-t border-slate-100"></div>
+    
+    <!-- List of Items -->
+    <div class="flex flex-col gap-1 relative z-10">
+      <div *ngFor="let item of items"
+           class="flex justify-between items-center bg-[#f4f6fa]/60 hover:bg-[#e9effd] p-2 px-3 rounded-lg cursor-pointer transition-colors duration-150 text-slate-700"
+           (click)="itemClick.emit(item.label); $event.stopPropagation()">
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <span class="text-sm font-bold text-slate-800">{{ item.count }}</span>
+          <span>{{ item.label }}</span>
+        </div>
+        <i class="pi pi-arrow-right text-xs opacity-75"></i>
+      </div>
+    </div>
+  </div>
+</div>

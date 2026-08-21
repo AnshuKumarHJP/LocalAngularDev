@@ -1,0 +1,9 @@
+<!-- Dynamic Real Component Renderer -->
+<ng-container *ngComponentOutlet="componentType; inputs: componentInputs"></ng-container>
+
+<!-- Fallback for unknown widgets -->
+<div *ngIf="!componentType" class="flex flex-col items-center justify-center h-full text-slate-400 p-6 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+  <i class="pi pi-exclamation-triangle text-2xl mb-2 opacity-50"></i>
+  <span class="text-xs font-medium">Widget Type Not Found</span>
+  <span class="text-[9px] mt-1 opacity-70">{{ widget.type }}</span>
+</div>

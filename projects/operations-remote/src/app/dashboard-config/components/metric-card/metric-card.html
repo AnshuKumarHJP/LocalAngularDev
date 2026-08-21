@@ -1,0 +1,26 @@
+    <div class="metric-card flex-1 w-full shadow-sm bg-surface-0 rounded-xl p-2 px-3 flex justify-between items-center border border-surface">
+      <div class="metric-info flex flex-col items-start text-left gap-1">
+        <span class="text-xl font-bold text-color">{{ value }}</span>
+        <span class="text-sm text-[#59596C] font-medium">{{ label }}</span>
+        @if (subLabel) {
+          <span class="text-[12px] text-[#130F40] font-medium mt-1">
+            <i class="pi pi-at mr-1"></i> {{ subLabel }}
+          </span>
+        }
+      </div>
+      <div class="metric-icon rounded-full h-10 w-10 flex items-center justify-center" [ngStyle]="{ 'background-color': color }">
+        @if (icon.includes('.svg')) {
+          <div class="w-5 h-5" 
+               [ngStyle]="{ 
+                 'background-color': iconColor, 
+                 '-webkit-mask': 'url(/assets/images/dashboard/' + icon + ') no-repeat center', 
+                 'mask': 'url(/assets/images/dashboard/' + icon + ') no-repeat center',
+                 '-webkit-mask-size': 'contain',
+                 'mask-size': 'contain'
+               }">
+          </div>
+        } @else {
+          <i [class]="icon + ' text-lg'" [ngStyle]="{ 'color': iconColor }"></i>
+        }
+      </div>
+    </div>

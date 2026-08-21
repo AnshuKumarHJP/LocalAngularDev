@@ -1,0 +1,34 @@
+:host ::ng-deep {
+    .store-status-detail-drawer {
+      .p-drawer-header {
+        padding: 0 !important;
+      }
+      .p-drawer-content {
+        padding: 0 !important;
+      }
+      
+      /* Remove border from select component */
+      .p-select {
+        border: 1px solid #D5D1D1 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        
+        .p-select-label {
+          padding-left: 0 !important;
+        }
+      }
+    }
+  }
+
+::ng-deep .hide-scroll {
+  .p-select-list-container, 
+  .p-select-list-wrapper, 
+  .p-select-list {
+    -ms-overflow-style: none !important;  /* IE and Edge */
+    scrollbar-width: none !important;  /* Firefox */
+    
+    &::-webkit-scrollbar {
+      display: none !important; /* Chrome, Safari and Opera */
+    }
+  }
+}

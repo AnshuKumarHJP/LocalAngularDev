@@ -1,0 +1,567 @@
+<div class="flex flex-col h-full w-[360px] bg-white border-l border-slate-100">
+  <!-- Enhanced Header -->
+  <div class="p-4 border-b border-slate-100">
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Settings</span>
+      <button (click)="closeSettings.emit()" class="w-6 h-6 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all cursor-pointer">
+        <i class="pi pi-times text-[10px]"></i>
+      </button>
+    </div>
+
+    <ng-container *ngIf="selectedWidget; else noWidgetHeader">
+      <!-- Widget Identity Card -->
+      <div class="flex items-center gap-3 bg-gradient-to-r from-indigo-50/80 to-slate-50/50 rounded-xl p-3 border border-indigo-100/60">
+        <!-- Widget Icon -->
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 shadow-sm"
+          [style.backgroundColor]="selectedWidget.iconBg || '#EEF2FF'">
+          <i [class]="(selectedWidget.icon || 'pi pi-box') + ' text-base'" [style.color]="selectedWidget.iconColor || '#6366F1'"></i>
+        </div>
+        <!-- Widget Info -->
+        <div class="flex-1 min-w-0">
+          <h3 class="text-[13px] font-bold text-slate-900 truncate leading-tight">
+            {{ selectedWidget.title || 'Untitled Widget' }}
+          </h3>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-600">
+              {{ selectedWidget.type | titlecase }}
+            </span>
+            <span class="text-[9px] text-slate-400 font-mono truncate">{{ selectedWidget.id | slice:0:8 }}</span>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #noWidgetHeader>
+      <div class="flex items-center gap-3 bg-slate-50 rounded-xl p-3 border border-slate-100">
+        <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
+          <i class="pi pi-arrow-left text-slate-400 text-sm"></i>
+        </div>
+        <div>
+          <h3 class="text-[13px] font-semibold text-slate-500">No Widget Selected</h3>
+          <p class="text-[10px] text-slate-400 mt-0.5">Click a widget on the canvas</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+  <ng-container *ngIf="selectedWidget">
+    <!-- Enhanced Tab Bar -->
+    <div class="px-4 pt-3 pb-0 border-b border-slate-100 flex gap-1">
+      <button 
+        *ngFor="let tab of settingsTabs"
+        (click)="settingsTabChange.emit(tab)"
+        class="pb-2.5 text-[11px] font-semibold tracking-tight transition-all relative flex-1 text-center rounded-t-lg cursor-pointer"
+        [class.text-indigo-600]="settingsTab === tab"
+        [class.bg-indigo-50/60]="settingsTab === tab"
+        [class.text-slate-400]="settingsTab !== tab"
+        [class.hover:text-slate-600]="settingsTab !== tab"
+        [class.hover:bg-slate-50]="settingsTab !== tab">
+        <i [class]="(tab === 'Content' ? 'pi pi-pencil' : tab === 'Data' ? 'pi pi-database' : tab === 'Style' ? 'pi pi-palette' : 'pi pi-cog') + ' text-[9px] mr-1'"></i>
+        {{ tab }}
+        <div *ngIf="settingsTab === tab" class="absolute bottom-0 left-2 right-2 h-[2px] bg-indigo-600 rounded-t-full"></div>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto scrollbar-hide p-5 space-y-6">
+      
+      <!-- TAB 1: CONTENT -->
+      <div *ngIf="settingsTab === 'Content'" class="space-y-5">
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Title</label>
+          <input 
+            type="text" 
+            [(ngModel)]="selectedWidget.title"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-medium text-slate-700 shadow-sm transition-all">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Subtitle</label>
+          <input 
+            type="text" 
+            [(ngModel)]="selectedWidget.subtitle"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-medium text-slate-700 shadow-sm transition-all">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Icon</label>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center border border-indigo-100 bg-indigo-50 text-indigo-600 text-lg">
+              <i [class]="selectedWidget.icon"></i>
+            </div>
+            <select 
+              [(ngModel)]="selectedWidget.icon"
+              class="flex-1 px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+              <option *ngFor="let icon of availableIcons" [value]="icon.value">{{ icon.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Icon Color</label>
+          <div class="flex gap-2">
+            <input 
+              type="color" 
+              [(ngModel)]="selectedWidget.iconColor"
+              class="w-10 h-10 border border-slate-200 rounded-lg cursor-pointer shrink-0">
+            <input 
+              type="text" 
+              [(ngModel)]="selectedWidget.iconColor"
+              class="flex-1 px-3.5 py-2.5 text-sm font-mono border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-700 shadow-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Value</label>
+          <input 
+            type="text" 
+            [(ngModel)]="selectedWidget.value"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:outline-none font-mono text-slate-700 shadow-inner"
+            placeholder="e.g. 1,248">
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Change</label>
+          <div class="flex gap-2">
+            <select 
+              [(ngModel)]="selectedWidget.changeType"
+              class="flex-1 px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+              <option value="Percentage">Percentage</option>
+              <option value="Absolute">Finance</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Change Format</label>
+          <input 
+            type="text" 
+            [(ngModel)]="selectedWidget.change"
+            class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-700 shadow-sm">
+        </div>
+
+        <div class="flex items-center justify-between py-1">
+          <label class="text-[12px] font-semibold text-slate-700">Show Trend</label>
+          <!-- Toggle -->
+          <div 
+            (click)="selectedWidget.change = selectedWidget.change ? '' : '+12.5%'"
+            class="w-9 h-5 rounded-full relative cursor-pointer transition-colors"
+            [class.bg-indigo-600]="selectedWidget.change"
+            [class.bg-slate-200]="!selectedWidget.change">
+            <div 
+              class="w-4 h-4 bg-white rounded-full absolute top-[2px] transition-all shadow-sm"
+              [class.left-[18px]]="selectedWidget.change"
+              [class.left-0.5]="!selectedWidget.change"></div>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center justify-between">
+            SIZE &amp; LAYOUT
+            <i class="pi pi-arrows-alt text-slate-300"></i>
+          </label>
+          
+          <!-- Width -->
+          <div class="mb-4">
+            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Width</label>
+            <div class="flex gap-2">
+              <select 
+                [(ngModel)]="selectedWidget.widthUnit"
+                class="w-[80px] px-2 py-2 border border-slate-200 rounded-lg text-[12px] bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+                <option value="auto">Auto</option>
+                <option value="col">Columns</option>
+                <option value="%">%</option>
+                <option value="px">px</option>
+              </select>
+              <div *ngIf="selectedWidget.widthUnit && selectedWidget.widthUnit !== 'auto'" class="flex-1 flex items-center gap-1.5 border border-slate-200 rounded-lg px-3 py-2 shadow-sm bg-slate-50/50">
+                <input 
+                  type="number" 
+                  [(ngModel)]="selectedWidget.widthValue" 
+                  [placeholder]="selectedWidget.widthUnit === 'col' ? '3' : selectedWidget.widthUnit === '%' ? '50' : '300'"
+                  [min]="selectedWidget.widthUnit === 'col' ? 1 : 0"
+                  [max]="selectedWidget.widthUnit === 'col' ? 12 : selectedWidget.widthUnit === '%' ? 100 : 9999"
+                  class="w-full bg-transparent border-none text-sm font-semibold text-slate-700 focus:outline-none text-center">
+                <span class="text-[11px] text-slate-400 shrink-0">{{ selectedWidget.widthUnit === 'col' ? '/12' : selectedWidget.widthUnit }}</span>
+              </div>
+              <div *ngIf="!selectedWidget.widthUnit || selectedWidget.widthUnit === 'auto'" class="flex-1 flex items-center justify-center border border-slate-200 rounded-lg px-3 py-2 shadow-sm bg-slate-50/50">
+                <span class="text-[12px] text-slate-400 font-medium">Fills available space</span>
+              </div>
+            </div>
+            <!-- Quick width presets -->
+            <div class="flex gap-1.5 mt-2">
+              <button (click)="selectedWidget.widthUnit = 'col'; selectedWidget.widthValue = 3" 
+                class="px-2 py-1 text-[10px] font-bold rounded-md border transition-all cursor-pointer"
+                [class.bg-indigo-50]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 3"
+                [class.border-indigo-200]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 3"
+                [class.text-indigo-600]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 3"
+                [class.border-slate-200]="!(selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 3)"
+                [class.text-slate-500]="!(selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 3)">
+                25%
+              </button>
+              <button (click)="selectedWidget.widthUnit = 'col'; selectedWidget.widthValue = 4" 
+                class="px-2 py-1 text-[10px] font-bold rounded-md border transition-all cursor-pointer"
+                [class.bg-indigo-50]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 4"
+                [class.border-indigo-200]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 4"
+                [class.text-indigo-600]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 4"
+                [class.border-slate-200]="!(selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 4)"
+                [class.text-slate-500]="!(selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 4)">
+                33%
+              </button>
+              <button (click)="selectedWidget.widthUnit = 'col'; selectedWidget.widthValue = 6" 
+                class="px-2 py-1 text-[10px] font-bold rounded-md border transition-all cursor-pointer"
+                [class.bg-indigo-50]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 6"
+                [class.border-indigo-200]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 6"
+                [class.text-indigo-600]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 6"
+                [class.border-slate-200]="!(selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 6)"
+                [class.text-slate-500]="!(selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 6)">
+                50%
+              </button>
+              <button (click)="selectedWidget.widthUnit = 'col'; selectedWidget.widthValue = 12" 
+                class="px-2 py-1 text-[10px] font-bold rounded-md border transition-all cursor-pointer"
+                [class.bg-indigo-50]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 12"
+                [class.border-indigo-200]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 12"
+                [class.text-indigo-600]="selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 12"
+                [class.border-slate-200]="!(selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 12)"
+                [class.text-slate-500]="!(selectedWidget.widthUnit === 'col' && selectedWidget.widthValue === 12)">
+                100%
+              </button>
+              <button (click)="selectedWidget.widthUnit = 'auto'; selectedWidget.widthValue = undefined" 
+                class="px-2 py-1 text-[10px] font-bold rounded-md border transition-all cursor-pointer"
+                [class.bg-indigo-50]="!selectedWidget.widthUnit || selectedWidget.widthUnit === 'auto'"
+                [class.border-indigo-200]="!selectedWidget.widthUnit || selectedWidget.widthUnit === 'auto'"
+                [class.text-indigo-600]="!selectedWidget.widthUnit || selectedWidget.widthUnit === 'auto'"
+                [class.border-slate-200]="selectedWidget.widthUnit && selectedWidget.widthUnit !== 'auto'"
+                [class.text-slate-500]="selectedWidget.widthUnit && selectedWidget.widthUnit !== 'auto'">
+                Auto
+              </button>
+            </div>
+          </div>
+
+          <!-- Height -->
+          <div class="mb-3">
+            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Height</label>
+            <div class="flex gap-2">
+              <select 
+                [(ngModel)]="selectedWidget.heightUnit"
+                class="w-[80px] px-2 py-2 border border-slate-200 rounded-lg text-[12px] bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+                <option value="auto">Auto</option>
+                <option value="px">px</option>
+                <option value="%">%</option>
+              </select>
+              <div *ngIf="selectedWidget.heightUnit && selectedWidget.heightUnit !== 'auto'" class="flex-1 flex items-center gap-1.5 border border-slate-200 rounded-lg px-3 py-2 shadow-sm bg-slate-50/50">
+                <input 
+                  type="number" 
+                  [(ngModel)]="selectedWidget.heightValue" 
+                  [placeholder]="selectedWidget.heightUnit === 'px' ? '300' : '100'"
+                  min="0"
+                  class="w-full bg-transparent border-none text-sm font-semibold text-slate-700 focus:outline-none text-center">
+                <span class="text-[11px] text-slate-400 shrink-0">{{ selectedWidget.heightUnit }}</span>
+              </div>
+              <div *ngIf="!selectedWidget.heightUnit || selectedWidget.heightUnit === 'auto'" class="flex-1 flex items-center justify-center border border-slate-200 rounded-lg px-3 py-2 shadow-sm bg-slate-50/50">
+                <span class="text-[12px] text-slate-400 font-medium">Fits content</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: DATA -->
+      <div *ngIf="settingsTab === 'Data'" class="space-y-6">
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Data Source</label>
+          <select 
+            [(ngModel)]="selectedWidget.dataSource"
+            class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+            <option *ngFor="let source of dataSources" [value]="source">{{ source }}</option>
+            <option value="HRMS - Employees API">HRMS - Employees API</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Metric</label>
+          <select 
+            [(ngModel)]="selectedWidget.metric"
+            class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+            <option *ngFor="let m of metricsList" [value]="m">{{ m }}</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Aggregation</label>
+          <select 
+            [(ngModel)]="selectedWidget.aggregation"
+            class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+            <option value="Count">Count</option>
+            <option value="Sum">Sum</option>
+            <option value="Average">Average</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Time Range</label>
+          <select 
+            [(ngModel)]="selectedWidget.timeRange"
+            class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+            <option value="Last 6 Months">Last 6 Months</option>
+            <option value="Last Year">Last Year</option>
+            <option value="YTD">YTD</option>
+          </select>
+        </div>
+
+        <div class="pt-2">
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3 block">Filters</label>
+          
+          <div class="space-y-2 mb-3">
+            <div *ngFor="let filter of selectedWidget.filters; let i = index" class="flex items-center justify-between border border-slate-200 rounded-lg px-3 py-2.5 bg-white shadow-sm">
+              <span class="text-[13px] font-medium text-slate-700">{{ filter.field }}</span>
+              <button (click)="removeFilter(i)" class="text-slate-400 hover:text-red-500 transition-colors">
+                <i class="pi pi-arrows-alt"></i>
+              </button>
+            </div>
+          </div>
+          
+          <button (click)="addFilter()" class="text-[13px] font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5 mt-1">
+            <i class="pi pi-plus text-[10px]"></i> Add Filter
+          </button>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+          <div>
+            <label class="text-[10px] font-bold text-slate-500 block mb-1">Refresh Interval</label>
+            <select 
+              [(ngModel)]="selectedWidget.refreshInterval"
+              class="bg-transparent border-none text-[13px] font-medium text-slate-700 p-0 focus:outline-none cursor-pointer">
+              <option value="30 Minutes">30 Minutes</option>
+              <option value="1 Hour">1 Hour</option>
+              <option value="Real-time">Real-time</option>
+            </select>
+          </div>
+          <button (click)="saveWidgetData()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold rounded-lg shadow-sm transition-colors">
+            Save
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: STYLE -->
+      <div *ngIf="settingsTab === 'Style'" class="space-y-6">
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Theme Style</label>
+          <div class="flex p-1 bg-slate-100 rounded-xl">
+            <button 
+              (click)="selectedWidget.themeStyle = 'Light'"
+              class="flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all"
+              [class.bg-white]="selectedWidget.themeStyle === 'Light'"
+              [class.shadow-sm]="selectedWidget.themeStyle === 'Light'"
+              [class.text-indigo-600]="selectedWidget.themeStyle === 'Light'"
+              [class.text-slate-500]="selectedWidget.themeStyle !== 'Light'">
+              Light
+            </button>
+            <button 
+              (click)="selectedWidget.themeStyle = 'Dark'"
+              class="flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all"
+              [class.bg-white]="selectedWidget.themeStyle === 'Dark'"
+              [class.shadow-sm]="selectedWidget.themeStyle === 'Dark'"
+              [class.text-indigo-600]="selectedWidget.themeStyle === 'Dark'"
+              [class.text-slate-500]="selectedWidget.themeStyle !== 'Dark'">
+              Dark
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3 block">Colors</label>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <input type="color" [(ngModel)]="selectedWidget.bg" class="w-5 h-5 rounded cursor-pointer border-none p-0 bg-transparent shrink-0">
+                <span class="text-[12px] font-mono text-slate-600">{{selectedWidget.bg | uppercase}}</span>
+              </div>
+              <span class="text-[10px] text-slate-400">Background</span>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <input type="color" [(ngModel)]="selectedWidget.iconBg" class="w-5 h-5 rounded cursor-pointer border-none p-0 bg-transparent shrink-0">
+                <span class="text-[12px] font-mono text-slate-600">{{selectedWidget.iconBg | uppercase}}</span>
+              </div>
+              <span class="text-[10px] text-slate-400">Icon Background</span>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <input type="color" [(ngModel)]="selectedWidget.iconColor" class="w-5 h-5 rounded cursor-pointer border-none p-0 bg-transparent shrink-0">
+                <span class="text-[12px] font-mono text-slate-600">{{selectedWidget.iconColor | uppercase}}</span>
+              </div>
+              <span class="text-[10px] text-slate-400">Icon Color</span>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <input type="color" [(ngModel)]="selectedWidget.textColor" class="w-5 h-5 rounded cursor-pointer border-none p-0 bg-transparent shrink-0">
+                <span class="text-[12px] font-mono text-slate-600">{{selectedWidget.textColor | uppercase}}</span>
+              </div>
+              <span class="text-[10px] text-slate-400">Value Color</span>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <input type="color" [(ngModel)]="selectedWidget.trendColorPos" class="w-5 h-5 rounded cursor-pointer border-none p-0 bg-transparent shrink-0">
+                <span class="text-[12px] font-mono text-slate-600">{{selectedWidget.trendColorPos | uppercase}}</span>
+              </div>
+              <span class="text-[10px] text-slate-400">Change Positive</span>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <input type="color" [(ngModel)]="selectedWidget.trendColorNeg" class="w-5 h-5 rounded cursor-pointer border-none p-0 bg-transparent shrink-0">
+                <span class="text-[12px] font-mono text-slate-600">{{selectedWidget.trendColorNeg | uppercase}}</span>
+              </div>
+              <span class="text-[10px] text-slate-400">Change Negative</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Border Radius</label>
+          <div class="flex items-center gap-4">
+            <input 
+              type="range" 
+              min="0" 
+              max="48" 
+              [(ngModel)]="selectedWidget.radius" 
+              class="flex-1 h-1 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            <div class="flex items-center gap-1.5 border border-slate-200 rounded-lg px-2 py-1 shadow-sm w-[60px]">
+              <input type="text" [(ngModel)]="selectedWidget.radius" class="w-full bg-transparent border-none text-[13px] font-semibold text-slate-700 focus:outline-none text-right">
+              <span class="text-[11px] text-slate-400">px</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Shadow</label>
+          <select 
+            [(ngModel)]="selectedWidget.shadow"
+            class="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+            <option value="shadow-none">None</option>
+            <option value="shadow-sm">Small</option>
+            <option value="shadow">Medium</option>
+            <option value="shadow-md">Large</option>
+            <option value="shadow-lg">Extra Large</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3 block">Padding</label>
+          
+          <div class="relative w-40 h-28 mx-auto">
+            <!-- Center Box -->
+            <div class="absolute inset-8 border-2 border-slate-200 rounded-lg flex items-center justify-center bg-slate-50/50">
+              <i class="pi pi-stop text-slate-300"></i>
+            </div>
+            
+            <!-- Top Input -->
+            <input type="number" [(ngModel)]="selectedWidget.paddingTop" class="absolute top-0 left-1/2 -translate-x-1/2 w-8 bg-transparent text-xs font-semibold text-slate-600 text-center focus:outline-none">
+            <!-- Bottom Input -->
+            <input type="number" [(ngModel)]="selectedWidget.paddingBottom" class="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 bg-transparent text-xs font-semibold text-slate-600 text-center focus:outline-none">
+            <!-- Left Input -->
+            <input type="number" [(ngModel)]="selectedWidget.paddingLeft" class="absolute left-0 top-1/2 -translate-y-1/2 w-8 bg-transparent text-xs font-semibold text-slate-600 text-center focus:outline-none">
+            <!-- Right Input -->
+            <input type="number" [(ngModel)]="selectedWidget.paddingRight" class="absolute right-0 top-1/2 -translate-y-1/2 w-8 bg-transparent text-xs font-semibold text-slate-600 text-center focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Border</label>
+          <div class="flex gap-2">
+            <div class="flex items-center gap-1.5 border border-slate-200 rounded-xl px-3 py-2 shadow-sm w-20">
+              <input type="number" [(ngModel)]="selectedWidget.borderWidth" class="w-full bg-transparent border-none text-sm font-semibold text-slate-700 focus:outline-none text-center">
+              <span class="text-[11px] text-slate-400">px</span>
+            </div>
+            <select 
+              [(ngModel)]="selectedWidget.borderStyle"
+              class="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white font-semibold text-slate-700 focus:outline-none shadow-sm cursor-pointer">
+              <option value="solid">Solid</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ADVANCED -->
+      <div *ngIf="settingsTab === 'Advanced'" class="space-y-6">
+        <div class="text-center py-10">
+          <div class="w-12 h-12 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center mx-auto mb-3">
+            <i class="pi pi-cog text-slate-400 text-xl"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slate-700">Advanced Settings</h3>
+          <p class="text-xs text-slate-500 mt-1">Custom CSS and advanced lifecycle hooks will appear here.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="p-4 border-t border-slate-100 bg-slate-50/50 mt-auto space-y-2">
+      <button 
+        *ngIf="selectedWidget.isContainer"
+        (click)="ungroupWidget.emit(selectedWidget.id)"
+        class="w-full py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-[13px] rounded-lg shadow-sm transition-all duration-150 flex items-center justify-center gap-1.5">
+        <i class="pi pi-th-large"></i> Ungroup Elements
+      </button>
+      <button 
+        (click)="removeWidget.emit(selectedWidget.id)"
+        class="w-full py-2 bg-white hover:bg-red-50 text-red-600 border border-slate-200 hover:border-red-200 font-semibold text-[13px] rounded-lg shadow-sm transition-all duration-150 flex items-center justify-center gap-1.5">
+        <i class="pi pi-trash"></i> Remove Widget
+      </button>
+    </div>
+  </ng-container>
+
+  <!-- Global Canvas Settings -->
+  <div *ngIf="!selectedWidget" class="flex-1 flex flex-col p-5 space-y-5 overflow-y-auto scrollbar-hide">
+    <div class="bg-indigo-50/50 p-4 border border-indigo-100 rounded-xl">
+      <span class="text-xs font-bold text-indigo-700 flex items-center gap-1.5">
+        <i class="pi pi-th-large"></i> Canvas Layout Settings
+      </span>
+      <p class="text-[10px] text-slate-400 leading-normal mt-1.5">Configure global padding, gap spacing, and overall backgrounds for the dashboard grid layout.</p>
+    </div>
+
+    <div>
+      <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Canvas Padding ({{ canvasPadding }}px)</label>
+      <input 
+        type="range" 
+        min="8" 
+        max="64" 
+        [ngModel]="canvasPadding" 
+        (ngModelChange)="canvasPaddingChange.emit($event)"
+        class="w-full h-1 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+    </div>
+
+    <div>
+      <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Widget Spacing Gap ({{ canvasGap }}px)</label>
+      <input 
+        type="range" 
+        min="4" 
+        max="48" 
+        [ngModel]="canvasGap" 
+        (ngModelChange)="canvasGapChange.emit($event)"
+        class="w-full h-1 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+    </div>
+
+    <div>
+      <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Canvas Background Color</label>
+      <div class="flex gap-2">
+        <input 
+          type="color" 
+          [ngModel]="canvasBg" 
+          (ngModelChange)="canvasBgChange.emit($event)"
+          class="w-10 h-10 border border-slate-200 rounded-lg cursor-pointer shrink-0">
+        <input 
+          type="text" 
+          [ngModel]="canvasBg" 
+          (ngModelChange)="canvasBgChange.emit($event)"
+          class="flex-1 px-3.5 py-2.5 text-sm font-mono border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-700 shadow-sm">
+      </div>
+    </div>
+  </div>
+</div>

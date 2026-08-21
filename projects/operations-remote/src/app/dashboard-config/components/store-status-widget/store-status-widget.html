@@ -1,0 +1,126 @@
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[350px] flex flex-col">
+  <!-- Header -->
+  <div class="flex justify-between items-start mb-1">
+    <div class="flex items-center gap-2">
+      <app-custom-datepicker [dateValue]="currentDate" (dateValueChange)="currentDate = $event; refreshData()" view="date" dateFormat="dd M yy" displayFormat="dd MMM yyyy"
+        labelClass="text-[16px] font-semibold text-[#130F40] cursor-pointer hover:opacity-80 transition-opacity"
+        iconClass="text-[#130F40] cursor-pointer hover:opacity-80 transition-opacity">
+      </app-custom-datepicker>
+    </div>
+    <div class="flex items-center text-[#31314D] gap-1 cursor-pointer hover:opacity-80 transition-opacity" (click)="toggleSort()">
+      <span class="text-[13px] font-medium">{{ sortOrder === 'asc' ? 'Lowest First' : 'Highest First' }}</span>
+      <i class="pi text-[12px]" [ngClass]="sortOrder === 'asc' ? 'pi-filter' : 'pi-filter'"></i>
+    </div>
+  </div>
+
+  <!-- Subheader -->
+  <div class="flex justify-between items-center mb-6">
+    <div class="flex items-center gap-2">
+      <span class="text-[12px] font-semibold text-[#797979]">Store opened as on {{ currentTime }}</span>
+      <i class="pi pi-sync text-[10px] text-[#5C67FD] font-bold hover:rotate-90 transition-300 cursor-pointer hover:opacity-80 transition-opacity"
+        (click)="refreshData()"></i>
+    </div>
+
+    @if (IsAreaManager) {
+    <div class="text-[11px] font-medium text-[#797979]">
+      Opened <span class="text-[#25B480]">{{ openedCount }}</span> • Yet to Open <span class="text-[#FE6C6C]">{{
+        yetToOpenCount }}</span>
+    </div>
+    }
+  </div>
+
+  @if (!isWidgetLoading) {
+  @if (!IsAreaManager) {
+  <!-- Chart Body -->
+  <div class="flex-grow flex flex-col gap-4 mb-2 relative">
+    <div *ngFor="let item of storeData" class="flex items-center gap-3 w-full cursor-pointer hover:bg-slate-50 transition-colors rounded p-1 -ml-1" (click)="openDrawer(item)">
+      <div class="w-[140px] flex-shrink-0 text-[13px] text-color whitespace-nowrap overflow-hidden text-ellipsis"
+        [title]="item.name">
+        {{ item.name }}
+      </div>
+
+      <!-- Stacked Bar -->
+      <div class="flex-grow flex items-center h-[14px] relative bg-transparent">
+        <div class="flex h-full rounded-r-full overflow-hidden" [style.width.%]="(item.total / maxStoreTotal) * 100">
+          <div *ngIf="item.opened > 0" class="h-full bg-blue-bar transition-all duration-500"
+            [style.width.%]="(item.opened / item.total) * 100"></div>
+          <div *ngIf="item.total > item.opened" class="h-full bg-pink-bar transition-all duration-500"
+            [style.width.%]="((item.total - item.opened) / item.total) * 100">
+          </div>
+        </div>
+      </div>
+
+      <div class="w-[30px] flex-shrink-0 text-[12px] text-color-secondary text-right">
+        {{ item.opened }}/{{ item.total }}
+      </div>
+    </div>
+  </div>
+
+  <!-- X-Axis -->
+  <div class="mt-2 border-t border-[#E5E7EB] pt-2 flex relative" style="margin-left: 152px; margin-right: 42px;">
+    <span *ngFor="let step of storeAxisSteps" class="text-[10px] text-color-secondary absolute translate-x-[-50%]"
+      [style.left.%]="(step / maxStoreTotal) * 100">{{ step }}</span>
+  </div>
+  } @else {
+  <!-- Manager View: Store Attendance -->
+  <div class="flex-grow flex flex-col gap-3 mb-2 overflow-y-auto min-h-0 pr-2">
+    <div *ngFor="let store of managerStoreData" class="rounded p-3 flex w-full flex-shrink-0 border border-gray-100">
+      <div class="w-1/4 flex flex-col justify-center pr-2">
+        <span class="text-[11px] text-[#59596C] mb-0.5">{{ store.code }}</span>
+        <span class="text-[13px] font-medium text-[#31314D] whitespace-nowrap overflow-hidden text-ellipsis"
+          [title]="store.name">{{ store.name }}</span>
+      </div>
+      <div class="flex-grow flex flex-col justify-center pl-4">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-[13px] text-[#31314D]">Employees</span>
+          <span class="text-[13px] text-[#31314D]"><span class="font-bold text-color">{{ store.total }}</span>
+            Total</span>
+        </div>
+        <!-- Outer Container: 100% width of the card -->
+        <div class="w-full flex h-[6px] rounded-r-full overflow-hidden mb-1.5 bg-[#F3F4F6]">
+          <div *ngIf="store.punchedIn > 0" class="h-full bg-[#25B480]" [style.width.%]="(store.punchedIn / store.total) * 100"></div>
+          <div *ngIf="store.yetToPunch > 0" class="h-full bg-[#FE6C6C]" [style.width.%]="(store.yetToPunch / store.total) * 100"></div>
+          <div *ngIf="store.onLeave > 0" class="h-full bg-[#E5E7EB]" [style.width.%]="(store.onLeave / store.total) * 100"></div>
+          <div *ngIf="store.holiday > 0" class="h-full bg-[#E5E7EB]" [style.width.%]="(store.holiday / store.total) * 100"></div>
+          <div *ngIf="store.weekOff > 0" class="h-full bg-[#E5E7EB]" [style.width.%]="(store.weekOff / store.total) * 100"></div>
+        </div>
+        <!-- Legend -->
+        <div class="flex gap-2.5 items-center text-[11px] text-[#59596C] whitespace-nowrap">
+          <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-sm bg-[#25B480]"></span>{{
+            store.punchedIn }} Punched In</div>
+          <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-sm bg-[#FE6C6C]"></span>{{
+            store.yetToPunch }} Yet to Punch</div>
+          <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-sm bg-[#ECECEC]"></span>{{ store.onLeave
+            }} On Leave</div>
+          <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-sm bg-[#ECECEC]"></span>{{ store.holiday
+            }} Holiday</div>
+          <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-sm bg-[#ECECEC]"></span>{{ store.weekOff
+            }} Week Off</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+  } @else {
+  <!-- Local Skeleton Loader for Store Status Widget -->
+  <div class="flex-grow flex flex-col gap-5 py-4 justify-center animate-pulse w-full">
+    @for (bar of [1,2,3,4,5]; track bar) {
+    <div class="flex items-center gap-4 w-full">
+      <p-skeleton width="90px" height="14px" borderRadius="3px" styleClass="flex-shrink-0"></p-skeleton>
+      <div class="flex-grow h-3 bg-gray-50 rounded-full overflow-hidden relative">
+        <p-skeleton width="60%" height="100%" borderRadius="9999px"></p-skeleton>
+      </div>
+      <p-skeleton width="30px" height="14px" borderRadius="3px" styleClass="flex-shrink-0"></p-skeleton>
+    </div>
+    }
+  </div>
+  }
+</div>
+
+<!-- Standalone Store Status Drawer -->
+<app-store-status-drawer 
+  [(visible)]="isDrawerVisible" 
+  [initialArm]="selectedArm"
+  [employeeStoreData]="datasets.employeeStoreData"
+  [managerStoreData]="datasets.managerStoreData">
+</app-store-status-drawer>

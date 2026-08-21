@@ -1,0 +1,88 @@
+<p-drawer [(visible)]="visible" position="right" (onHide)="closeDrawer()" styleClass="!w-[1100px] max-w-[95vw] !p-0 attendance-drawer-sidebar" [showCloseIcon]="false">
+  
+  <div class="flex flex-col h-full bg-white px-2">
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+      <p class="text-xl md:text-2xl font-bold text-[#31314D]">
+        {{ selectedDate | date:'dd MMM yyyy' }} - Attendance 
+      </p>
+      <button class="text-gray-400 hover:text-gray-700 transition-colors cursor-pointer" (click)="closeDrawer()">
+        <i class="pi pi-times text-lg"></i>
+      </button>
+    </div>
+
+    <div class="px-2 py-4 border-b border-gray-50 flex gap-3 shadow-inner overflow-x-auto bg-white">
+      <div *ngFor="let stat of stats" (click)="setFilter(stat.label)"
+           class="flex-grow flex-shrink-0 md:flex-auto min-w-[160px] flex items-center gap-2 p-3 rounded-lg border transition-all duration-200 cursor-pointer hover:shadow-sm"
+           [style.background-color]="selectedFilter === stat.label ? stat.bgColor : '#ffffff'"
+           [style.border-color]="selectedFilter === stat.label ? stat.color : '#e4e4e7'">
+        <i [class]="stat.icon" [style.color]="stat.color" class="text-base"></i>
+        <span class="text-xs font-semibold text-[#130F40] whitespace-nowrap">{{ stat.label }}</span>
+        <ng-container *ngIf="employees !== null; else statSkeleton">
+          <span class="text-xs font-bold text-[#130F40] ml-1">{{ stat.count }}</span>
+          <span class="text-[10px] text-[#9797A7]">({{ stat.percentage }}%)</span>
+        </ng-container>
+        <ng-template #statSkeleton>
+          <p-skeleton width="20px" height="1rem" styleClass="ml-1"></p-skeleton>
+          <p-skeleton width="30px" height="0.8rem" styleClass="ml-1"></p-skeleton>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="flex-1 overflow-hidden flex flex-col p-2">
+      
+      <!-- Table Toolbar -->
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-sm font-bold text-[#130F40]">
+          <ng-container *ngIf="employees !== null">{{ employees.length }} Employees</ng-container>
+          <p-skeleton *ngIf="employees === null" width="100px" height="1.2rem"></p-skeleton>
+        </span>
+        
+        <p-iconField iconPosition="right">
+          <p-inputIcon styleClass="pi pi-search" />
+          <input pInputText type="text" (input)="applyFilterGlobal($event, 'contains')" placeholder="Search..." class="w-64 p-inputtext-sm text-sm border-gray-100 rounded-md shadow-sm" />
+        </p-iconField>
+      </div>
+
+      <!-- Dynamic Table Component -->
+      <app-dynamic-table 
+        class="flex-1 flex flex-col overflow-hidden"
+        [data]="tableValue" 
+        [columns]="tableColumns" 
+        [rows]="10" 
+        [paginator]="true"
+        [scrollable]="true"
+        [scrollHeight]="'flex'"
+        [showSearch]="false" 
+        [loading]="employees === null"
+        [globalFilterFields]="['name', 'role', 'storeCode', 'storeName', 'city', 'state', 'region', 'function']">
+        <!-- Custom Cell Templates -->
+        <ng-template #bodyTemplate let-emp let-col="col">
+          <!-- Employee Column -->
+          <ng-container *ngIf="col.field === 'name'">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 flex items-center justify-center border border-[#e4e4e7] shadow-sm bg-white">
+                <img *ngIf="emp.avatar" [src]="emp.avatar" alt="{{ emp.name }}" class="w-full h-full object-cover">
+                <span *ngIf="!emp.avatar" class="text-xs font-bold text-[#5C67FD]">{{ getInitials(emp.name) }}</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-[13px] font-bold text-[#130F40]">{{ emp.name }}</span>
+                <span class="text-[11px] text-[#59596C]">{{ emp.role }}</span>
+              </div>
+            </div>
+          </ng-container>
+          
+          <!-- Store Column -->
+          <ng-container *ngIf="col.field === 'storeCode'">
+            <div class="flex flex-col">
+              <span class="text-[12px] text-[#59596C]">{{ emp.storeCode }} - {{ emp.storeName }}</span>
+            </div>
+          </ng-container>
+        </ng-template>
+        
+      </app-dynamic-table>
+
+    </div>
+  </div>
+</p-drawer>

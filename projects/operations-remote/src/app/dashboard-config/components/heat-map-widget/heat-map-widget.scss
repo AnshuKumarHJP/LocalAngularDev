@@ -1,0 +1,82 @@
+
+
+// Tabs layout
+.tabs-wrapper {
+  background-color: #f3f4f6;
+  border-radius: 6px;
+  display: flex;
+  padding: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 1rem;
+
+  .tab-item {
+    padding: 0.25rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #6b7280;
+
+    &:hover {
+      color: #374151;
+    }
+
+    &.active {
+      background-color: var(--p-content-background);
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      color: #181a40;
+    }
+  }
+}
+
+// Grid Layout
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  align-content: start;
+  overflow-y: auto;
+  max-height: 360px;
+  min-height: 0;
+
+  scrollbar-width: none; /* Firefox */
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+  }
+}
+
+.expanded-widget {
+  .grid-layout {
+    max-height: calc(90vh - 120px);
+  }
+}
+
+.grid-card {
+  border-radius: 4px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+
+  .grid-value {
+    font-size: 18px;
+    font-weight: 500;
+    color: #181a40;
+    line-height: 1;
+  }
+
+  .grid-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #464968;
+    text-align: center;
+  }
+}

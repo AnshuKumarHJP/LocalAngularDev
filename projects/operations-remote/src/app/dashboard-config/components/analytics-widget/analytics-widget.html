@@ -1,0 +1,105 @@
+<div class="bg-[#CBD8FF] rounded-lg shadow-sm border border-[color:var(--color-pastel-periwinkle)] p-4 h-full flex flex-col analytics-widget-container">
+  <div class="mb-4">
+    <h4 class="text-lg font-bold text-[#130F40]">Analytics & Insights</h4>
+  </div>
+
+  <div class="flex justify-between items-center mb-4">
+    <div class="flex items-center gap-2">
+    @if(IsManagerHead){
+      <span class="text-sm text-[#31314D]">Choose RM:</span>
+      <p-select [options]="datasets.rmList" [(ngModel)]="selectedRm" (onChange)="onFilterChange()" optionLabel="rmName" optionValue="rmCode"
+        styleClass="border-none shadow-none bg-transparent text-[#181a40] font-medium text-[13px] px-1.5 py-0.5 rounded flex items-center cursor-pointer !w-auto"
+        panelStyleClass="text-[14px] shadow-md border-gray-100">
+        <ng-template pTemplate="dropdownicon">
+          <i class="pi pi-sort-down-fill text-[#181a40] text-[11px] -ml-4"></i>
+        </ng-template>
+      </p-select>
+    }
+    </div>
+
+    <app-custom-datepicker [dateValue]="selectedDate" (dateValueChange)="selectedDate = $event; onFilterChange()" view="month" dateFormat="M yy" displayFormat="MMM yyyy"
+      labelClass="text-sm text-[#31314D] font-medium cursor-pointer hover:text-color transition-colors"
+      iconClass="text-sm text-[#31314D]">
+    </app-custom-datepicker>
+  </div>
+
+  <!-- Top 3 Stats -->
+  <div class="grid grid-cols-3 gap-4 mb-4">
+    @for (stat of topStats; track stat.label) {
+      <div class="bg-surface-0 rounded-lg p-3 shadow-sm flex flex-col gap-2">
+        <div class="flex justify-between text-xl">
+          @if (stat.icon.includes('.svg')) {
+            <div class="w-5 h-5" [ngClass]="stat.iconColorClass"
+                 [ngStyle]="{ 
+                   '-webkit-mask': 'url(/assets/images/dashboard/' + stat.icon + ') no-repeat center', 
+                   'mask': 'url(/assets/images/dashboard/' + stat.icon + ') no-repeat center',
+                   '-webkit-mask-size': 'contain',
+                   'mask-size': 'contain'
+                 }">
+            </div>
+          } @else {
+            <i class="pi" [ngClass]="[stat.icon, stat.iconColorClass]"></i>
+          }
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-lg font-medium text-color">{{ stat.value }}</span>
+          <span class="text-xs text-[#31314D]">{{ stat.label }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Tabs or Title -->
+  @if (IsHrManager) {
+    <div class="text-sm font-semibold text-[#130F40] mb-4 px-1">
+      State Wise
+    </div>
+  } @else if (IsAreaManager) {
+    <div class="text-sm font-semibold text-[#130F40] mb-4 px-1">
+      Store Wise
+    </div>
+  } @else {
+    <div class="bg-[#BACBF6] rounded-md flex p-1 text-sm font-medium mb-4 shadow-inner">
+      @for (tab of visibleTabs; track tab.id) {
+        <span class="flex-1 py-1.5 text-center rounded cursor-pointer transition-all outline-none"
+          [ngClass]="activeTab === tab.id ? 'bg-white shadow-sm text-[#59596C] font-bold' : 'text-[#59596C] hover:text-[#59596C]'"
+          (click)="setTab(tab.id)">{{ tab.label }}</span>
+      }
+    </div>
+  }
+
+  <!-- Table -->
+  <div class="bg-surface-0 rounded-lg shadow-sm p-2 overflow-x-auto table-scroll-container">
+    <table class="w-full text-left border-collapse text-[#59596C] text-[13px]">
+      <thead>
+        <tr>
+          <th class="py-2 px-2 font-medium border-b border-surface">
+            {{ activeTab === 'State' ? 'State' : (activeTab === 'AreaManager' ? 'Area Manager' : 'Store') }}
+          </th>
+          <th class="py-2 px-2 font-medium border-b border-surface text-center">New Hiring</th>
+          <th class="py-2 px-2 font-medium border-b border-surface text-center">Exits</th>
+          <th class="py-2 px-2 font-medium border-b border-surface text-center">Transfers</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of currentTableData; track row.label) {
+        <tr class="hover:bg-indigo-50/30 transition-colors">
+          <td class="py-2 px-4 font-medium">{{ row.label }}</td>
+          <td class="py-2 px-4 text-center">{{ row.newHiring }}</td>
+          <td class="py-2 px-4 text-center">{{ row.exits }}</td>
+          <td class="py-2 px-4 text-center">{{ row.transfers }}</td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="4" class="py-10">
+            <div class="flex flex-col items-center justify-center text-[#59596C] opacity-80 gap-2">
+              <i class="pi pi-inbox text-3xl text-gray-300"></i>
+              <p class="text-[13px] font-medium">No data available for the selected filters.</p>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

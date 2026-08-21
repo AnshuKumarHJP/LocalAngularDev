@@ -1,0 +1,26 @@
+.bg-blue-bar {
+  background-color: #799BFF;
+}
+
+.bg-pink-bar {
+  background-color: #FEA1A1;
+}
+
+.text-ellipsis {
+  text-overflow: ellipsis;
+}
+
+/* Custom Scrollbar for overflow areas */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent; 
+}
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: var(--color-stroke-gray);
+  border-radius: 4px;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray); 
+}

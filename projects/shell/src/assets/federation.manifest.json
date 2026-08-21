@@ -1,5 +1,5 @@
 {
-  "analytics": "http://localhost:4202/remoteEntry.json",
-  "onboarding": "http://localhost:4203/remoteEntry.json",
-  "operations": "http://localhost:4204/remoteEntry.json"
+  "analytics": "http://localhost:5001/remoteEntry.json",
+  "onboarding": "http://localhost:5002/remoteEntry.json",
+  "operations": "http://localhost:5003/remoteEntry.json"
 }

@@ -1,0 +1,73 @@
+<p-drawer 
+  [visible]="visible" 
+  (visibleChange)="onVisibleChange($event)"
+  position="right" 
+  [closable]="true"
+  [style]="{width:'420px'}" 
+  styleClass="p-0 shadow-2xl store-status-detail-drawer" 
+  appendTo="body">
+  
+  <ng-template pTemplate="header">
+    <div class="w-full flex items-center px-2 pt-2 pb-2">
+      <h3 class="text-[18px] font-medium text-[#31314D] m-0 tracking-wide">Store Opened & Yet to Open</h3>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="content">
+    <div class="flex flex-col h-full bg-[#f9fafb]">
+      <!-- ABM Dropdown Section -->
+      <div class="px-5 py-4 bg-white border-b border-gray-100">
+        <label class="block text-[11px] font-medium text-[#31314D] mb-1">ARM</label>
+        <div class="flex gap-2">
+          <p-select [options]="armOptions" [(ngModel)]="selectedArm" optionLabel="label" optionValue="value"
+                      styleClass="w-full" [filter]="false" appendTo="body" panelStyleClass="min-w-[180px] hide-scroll">
+          </p-select>
+          <button class="bg-primary text-white px-4 py-2 rounded text-[13px] font-medium transition-colors flex-shrink-0 flex items-center gap-2"
+                  (click)="applyFilter()">
+            <i class="pi pi-search text-[12px]"></i> Get Results
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-6 bg-white border-b border-gray-100 flex w-full">
+        <div class="w-1/2 py-3 text-[13px] font-medium border-b-2 cursor-pointer flex justify-center gap-1.5 items-center transition-colors pb-2"
+             [ngClass]="activeDrawerTab === 'opened' ? 'text-[#1a125b] border-[#1a125b]' : 'text-[#797979] border-transparent hover:text-[#31314D]'"
+             (click)="activeDrawerTab = 'opened'">
+          <i class="pi pi-check-circle text-[14px]"></i> Opened ({{ openedCount }})
+        </div>
+        <div class="w-1/2 py-3 text-[13px] font-medium border-b-2 cursor-pointer flex justify-center gap-1.5 items-center transition-colors pb-2"
+             [ngClass]="activeDrawerTab === 'yetToOpen' ? 'text-[#1a125b] border-[#1a125b]' : 'text-[#797979] border-transparent hover:text-[#31314D]'"
+             (click)="activeDrawerTab = 'yetToOpen'">
+          <i class="pi pi-exclamation-circle text-[14px]"></i> Yet to Open ({{ yetToOpenCount }})
+        </div>
+      </div>
+
+      <!-- Table Header -->
+      <div class="px-6 py-4 bg-white flex text-[11px] font-semibold text-[#1a125b] uppercase tracking-wider">
+        <div class="w-[30%]">STORE CODE</div>
+        <div class="w-[70%] pl-2">STORE NAME & ADDRESS</div>
+      </div>
+
+      <!-- List -->
+      <div class="flex-grow overflow-y-auto bg-white px-6 pb-5">
+        <div *ngFor="let store of filteredDrawerStores; let last = last" class="py-4 flex border-b border-gray-100 items-start cursor-pointer hover:bg-slate-50 transition-colors" [ngClass]="{'border-none': last}">
+          <div class="w-[30%] text-[13px] font-medium text-[#31314D] mt-0.5">{{ store.code }}</div>
+          <div class="w-[70%] pl-2 flex justify-between items-start">
+            <div class="flex flex-col pr-4 leading-tight">
+              <span class="text-[13px] font-semibold text-[#31314D] mb-1">{{ store.name }}</span>
+              <span class="text-[11px] text-[#797979] leading-[1.4]">{{ store.address }}</span>
+            </div>
+            <button class="text-[#8890D0] hover:opacity-80 transition-opacity bg-transparent border-none cursor-pointer mt-0.5 p-1 flex-shrink-0">
+              <img src="assets/images/dashboard/trand.svg" class="w-[14px] h-[14px]" alt="Open" />
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="filteredDrawerStores.length === 0" class="py-10 text-center text-[#797979] text-[13px]">
+          No stores found in this category.
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</p-drawer>

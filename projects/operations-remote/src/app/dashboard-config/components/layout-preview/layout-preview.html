@@ -1,0 +1,56 @@
+<div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex flex-col transition-all duration-300 font-sans" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); z-index: 9999; display: flex; flex-direction: column; box-sizing: border-box;">
+  
+  <!-- Header Bar -->
+  <div class="bg-indigo-900 text-white px-8 py-4 flex justify-between items-center shadow-lg border-b border-indigo-950" 
+       style="background: #1e1b4b; color: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e1b4b; z-index: 10; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+    <div class="flex items-center" style="display: flex; align-items: center; gap: 12px;">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center" style="width: 32px; height: 32px; border-radius: 8px; background: #4f46e5; display: flex; align-items: center; justify-content: center; color: white;">
+        <i class="pi pi-desktop" style="font-size: 14px;"></i>
+      </div>
+      <div>
+        <span class="text-sm font-bold block" style="font-size: 14px; font-weight: 700; display: block; margin: 0;">Live Dashboard Preview Mode</span>
+        <span class="text-[10px] text-indigo-300 font-semibold" style="font-size: 10px; color: #a5b4fc; font-weight: 600; display: block;">Role: {{ selectedRole }} (Static View)</span>
+      </div>
+    </div>
+    
+    <button 
+      (click)="close.emit()"
+      class="px-4 py-2 bg-indigo-800 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition-all border border-indigo-700 shadow cursor-pointer"
+      style="padding: 8px 16px; background: #3730a3; border: 1px solid #4338ca; border-radius: 8px; color: white; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s;">
+      Exit Preview Mode
+    </button>
+  </div>
+
+  <!-- Mock Dashboard Inner Body -->
+  <div class="flex-1 relative overflow-y-auto" [style.padding.px]="canvasPadding" [style.backgroundColor]="canvasBg" style="flex: 1; position: relative; box-sizing: border-box; overflow-y: auto;">
+    
+    <!-- Blue header background -->
+    <div class="absolute left-0 top-0 w-full h-56 bg-indigo-900 z-0 shadow-inner"
+         style="position: absolute; left: 0; top: 0; width: 100%; height: 224px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); z-index: 0;">
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto" style="position: relative; z-index: 10; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; padding-bottom: 40px;">
+      
+      <!-- Welcome Greeting -->
+      <div class="text-white" style="color: white; padding-top: 24px;">
+        <h2 class="text-xl font-semibold" style="font-size: 20px; font-weight: 600; margin: 0;">Welcome back, User!</h2>
+        <p class="text-xs text-indigo-200 mt-1" style="font-size: 12px; color: #c7d2fe; margin: 4px 0 0 0;">Here is how your custom layout renders live on the dashboard.</p>
+      </div>
+
+      <!-- Active Widgets Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4" [style.gap.px]="canvasGap" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); box-sizing: border-box;">
+        
+        <div 
+          *ngFor="let widget of canvasWidgets"
+          class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm relative overflow-hidden transition-transform" 
+          [style]="getGridSpan(widget.widthClass)"
+          style="background: white; border: 1px solid #f1f5f9; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: relative; overflow: hidden; box-sizing: border-box;">
+          
+          <app-widget-card [widget]="widget"></app-widget-card>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
